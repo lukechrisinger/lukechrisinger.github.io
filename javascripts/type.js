@@ -1,7 +1,7 @@
 /* Font deal for lukechrisinger.com.
-   Each page's <head> runs window.lcDeal() before first paint: it shuffles the eleven faces and
-   deals seven of them into the seven role variables (--hero, --display, --data, --ui, --label,
-   --title, --pixel); four faces sit out. This file wires the Shuffle button and the footer credit. */
+   Each page's <head> runs window.lcDeal() before first paint. The name (--hero) is always
+   Sixtyfour Convergence; the other ten faces are shuffled and six are dealt into --display,
+   --data, --ui, --label, --title and --pixel; four sit out. This file wires the Shuffle button and the footer credit. */
 (function () {
   var ROLES = [
     ['hero', 'name'], ['display', 'headings'], ['data', 'numbers'], ['ui', 'interface'],
