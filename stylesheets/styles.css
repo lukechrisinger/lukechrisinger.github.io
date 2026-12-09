@@ -354,7 +354,6 @@ a:hover, a:focus-visible {
 }
 .nav section { padding: 18px 0 20px; }
 .nav section + section { padding-left: 24px; border-left: 1px solid var(--rule); }
-.nav section.wide { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
 .label {
   display: block;
   margin: 0 0 8px;
