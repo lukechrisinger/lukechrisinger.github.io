@@ -1,0 +1,148 @@
+# Collaborative releases.
+# One entry per release. The site lists them in this file's order.
+# format: EP, LP or SI (single). Add a project's link once, in _data/projects.yml.
+# Quick way to add one from the Terminal:  python3 tools/add-release.py --help
+
+- project: "Giant Travel Avant Garde"
+  title: "Self-Titled EP"
+  format: "EP"
+
+- project: "Giant Travel Avant Garde"
+  title: "Self-Titled LP"
+  format: "EP"
+
+- project: "Giant Travel Avant Garde"
+  title: "Apres"
+  format: "EP"
+
+- project: "Giant Travel Avant Garde"
+  title: "Anagramatic"
+  format: "LP"
+
+- project: "Giant Travel Avant Garde"
+  title: "La Maladie D'Amour"
+  format: "LP"
+
+- project: "Colour En Bloc"
+  title: "Winter in the Animal Kingdom"
+  format: "EP"
+
+- project: "Colour En Bloc"
+  title: "My Hands Are Clouds"
+  format: "LP"
+
+- project: "Colour En Bloc"
+  title: "Daylight Savages"
+  format: "EP"
+
+- project: "Colour En Bloc"
+  title: "Your Ultimate Psychosensual Distorter"
+  format: "EP"
+
+- project: "Colour En Bloc"
+  title: "Untitled/Unreleased"
+  format: "EP"
+
+- project: "Go Cats Go"
+  title: "Self-Titled"
+  format: "EP"
+
+- project: "Go Cats Go"
+  title: "Night Clubs and Neon Lights"
+  format: "EP"
+
+- project: "(5 Seconds of Silence)"
+  title: "The Secret to Success in Six Easy Steps"
+  format: "LP"
+
+- project: "(5 Seconds of Silence)"
+  title: "The 7th Step"
+  format: "LP"
+
+- project: "(5 Seconds of Silence)"
+  title: "8 Exercises in Success"
+  format: "LP"
+
+- project: "Chinese Death Room"
+  title: "The Light Through Which Christ Binds Us (to the Opposite)"
+  format: "LP"
+
+- project: "Chinese Death Room"
+  title: "The Corporation for Public Broadcasting"
+  format: "EP"
+
+- project: "Chinese Death Room"
+  title: "Septuninum"
+  format: "EP"
+
+- project: "Chinese Death Room"
+  title: "Theramenea"
+  format: "EP"
+
+- project: "Chinese Death Room"
+  title: "Hymne Du Singe"
+  format: "EP"
+
+- project: "Chinese Death Room"
+  title: "Vacation Oven"
+  format: "EP"
+
+- project: "Chinese Death Room"
+  title: "Fort/Da"
+  format: "EP"
+
+- project: "Chinese Death Room"
+  title: "B-Sides"
+  format: "EP"
+
+- project: "Chinese Death Room"
+  title: "Birth"
+  format: "EP"
+
+- project: "The Satin Tigers"
+  title: "Dance All Night"
+  format: "SI"
+
+- project: "The Satin Tigers"
+  title: "The Stain"
+  format: "SI"
+
+- project: "I Love Journal"
+  title: "A Big Not (from the Graveyard)"
+  format: "EP"
+
+- project: "I Love Journal"
+  title: "They Show the Bicycle Dead"
+  format: "EP"
+
+- project: "I Love Journal"
+  title: "Demons and Devils in the Dark"
+  format: "EP"
+
+- project: "I Love Journal"
+  title: "The Trap Mirage"
+  format: "EP"
+
+- project: "I Love Journal"
+  title: "Blue Book"
+  format: "EP"
+
+- project: "The Eggs"
+  title: "Self-Titled"
+  format: "LP"
+
+- project: "Pools"
+  title: "I’m Done"
+  format: "SI"
+
+- project: "Pools"
+  title: "The Distant Planet"
+  format: "EP"
+
+- project: "Emotional Service Animal"
+  title: "Attack This Song"
+  format: "SI"
+
+- project: "Emotional Service Animal"
+  title: "Capacity Pipes"
+  format: "SI"

@@ -1,0 +1,2069 @@
+# Solo releases, by LCC catalogue number.
+# One entry per release. Order in this file doesn't matter: the site lists them newest LCC number first.
+# format: EP, LP or SI (single). Add a project's link once, in _data/projects.yml.
+# Quick way to add one from the Terminal:  python3 tools/add-release.py --help
+
+- cat: "LCC349"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_001"
+  format: "EP"
+
+- cat: "LCC350"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_002"
+  format: "EP"
+
+- cat: "LCC351"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_003"
+  format: "EP"
+
+- cat: "LCC352"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_004"
+  format: "EP"
+
+- cat: "LCC353"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_005"
+  format: "EP"
+
+- cat: "LCC354"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_006"
+  format: "EP"
+
+- cat: "LCC355"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_007"
+  format: "EP"
+
+- cat: "LCC356"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_008"
+  format: "EP"
+
+- cat: "LCC357"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_009"
+  format: "EP"
+
+- cat: "LCC358"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_010"
+  format: "EP"
+
+- cat: "LCC359"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_011"
+  format: "EP"
+
+- cat: "LCC360"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_012"
+  format: "EP"
+
+- cat: "LCC361"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_013"
+  format: "EP"
+
+- cat: "LCC362"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_014"
+  format: "EP"
+
+- cat: "LCC363"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_015"
+  format: "EP"
+
+- cat: "LCC364"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_016"
+  format: "EP"
+
+- cat: "LCC365"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_017"
+  format: "EP"
+
+- cat: "LCC366"
+  project: "Prism Sleep"
+  title: "Prism_Sleep_018"
+  format: "EP"
+
+- cat: "LCC367"
+  project: "Prism Sleep"
+  title: "Prism Sleep 19"
+  format: "EP"
+
+- cat: "LCC368"
+  project: "Prism Sleep"
+  title: "Prism Sleep 20"
+  format: "EP"
+
+- cat: "LCC369"
+  project: "Prism Sleep"
+  title: "Prism Sleep 21"
+  format: "EP"
+
+- cat: "LCC370"
+  project: "Prism Sleep"
+  title: "Prism Sleep 22"
+  format: "EP"
+
+- cat: "LCC371"
+  project: "Prism Sleep"
+  title: "Prism Sleep 23"
+  format: "EP"
+
+- cat: "LCC372"
+  project: "Prism Sleep"
+  title: "Prism Sleep 24"
+  format: "EP"
+
+- cat: "LCC373"
+  project: "Prism Sleep"
+  title: "Prism Sleep 25"
+  format: "EP"
+
+- cat: "LCC374"
+  project: "Prism Sleep"
+  title: "Prism Sleep 26"
+  format: "EP"
+
+- cat: "LCC375"
+  project: "Prism Sleep"
+  title: "Prism Sleep 27"
+  format: "EP"
+
+- cat: "LCC001"
+  project: "Luke Chrisinger"
+  title: "Earth/Space"
+  format: "2 x LP"
+
+- cat: "LCC002"
+  project: "Luke Chrisinger"
+  title: "Autopsy on Decoy"
+  format: "LP"
+
+- cat: "LCC003"
+  project: "Luke Chrisinger"
+  title: "Anonymous Gospel 1"
+  format: "LP"
+
+- cat: "LCC004"
+  project: "Luke Chrisinger"
+  title: "Anonymous Gospel 2"
+  format: "LP"
+
+- cat: "LCC005"
+  project: "Luke Chrisinger"
+  title: "Anonymous Gospel 3"
+  format: "LP"
+
+- cat: "LCC006"
+  project: "Luke Chrisinger"
+  title: "Untitled Cassette Tape Songs"
+  format: "LP"
+
+- cat: "LCC007"
+  project: "Luke Chrisinger"
+  title: "A Dead Fly in the Bathtub"
+  format: "LP"
+
+- cat: "LCC008"
+  project: "Luke Chrisinger"
+  title: "A Tragedy in Four Parts"
+  format: "LP"
+
+- cat: "LCC009"
+  project: "Luke Chrisinger"
+  title: "Mathematician In Green"
+  format: "LP"
+
+- cat: "LCC010"
+  project: "Luke Chrisinger"
+  title: "The Nurse Who Surfs"
+  format: "LP"
+
+- cat: "LCC011"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples - 1"
+  format: "LP"
+
+- cat: "LCC012"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples - 4"
+  format: "LP"
+
+- cat: "LCC013"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples - 6"
+  format: "LP"
+
+- cat: "LCC014"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples - 7"
+  format: "LP"
+
+- cat: "LCC015"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples - 8"
+  format: "LP"
+
+- cat: "LCC016"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples - 10"
+  format: "LP"
+
+- cat: "LCC017"
+  project: "Luke Chrisinger"
+  title: "Father"
+  format: "LP"
+
+- cat: "LCC018"
+  project: "Luke Chrisinger"
+  title: "Son"
+  format: "LP"
+
+- cat: "LCC019"
+  project: "Luke Chrisinger"
+  title: "Holy Ghost"
+  format: "LP"
+
+- cat: "LCC020"
+  project: "Luke Chrisinger"
+  title: "Machinations"
+  format: "2 x LP"
+
+- cat: "LCC021"
+  project: "Luke Chrisinger"
+  title: "The Stars Burn Slowly"
+  format: "EP"
+
+- cat: "LCC022"
+  project: "Luke Chrisinger"
+  title: "Untitled Two Song EP"
+  format: "EP"
+
+- cat: "LCC023"
+  project: "Luke Chrisinger"
+  title: "Music for a Text"
+  format: "LP"
+
+- cat: "LCC024"
+  project: "Luke Chrisinger"
+  title: "Sermon on Fasting"
+  format: "LP"
+
+- cat: "LCC025"
+  project: "Luke Chrisinger"
+  title: "Untitled Sermon"
+  format: "LP"
+
+- cat: "LCC026"
+  project: "Luke Chrisinger"
+  title: "A Portrait of God"
+  format: "LP"
+
+- cat: "LCC027"
+  project: "Luke Chrisinger"
+  title: "Split-Second Transcendence Within the Limits of the Present"
+  format: "LP"
+
+- cat: "LCC028"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples 2"
+  format: "LP"
+
+- cat: "LCC029"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples 3"
+  format: "LP"
+
+- cat: "LCC030"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples 5"
+  format: "LP"
+
+- cat: "LCC031"
+  project: "Luke Chrisinger"
+  title: "L/R"
+  format: "LP"
+
+- cat: "LCC032"
+  project: "Luke Chrisinger"
+  title: "C"
+  format: "LP"
+
+- cat: "LCC033"
+  project: "Luke Chrisinger"
+  title: "Adiaphane"
+  format: "LP"
+
+- cat: "LCC034"
+  project: "Luke Chrisinger"
+  title: "Mor Tem"
+  format: "EP"
+
+- cat: "LCC035"
+  project: "Luke Chrisinger"
+  title: "Blue Dot"
+  format: "EP"
+
+- cat: "LCC036"
+  project: "Luke Chrisinger"
+  title: "Caverns"
+  format: "EP"
+
+- cat: "LCC037"
+  project: "Luke Chrisinger"
+  title: "Eneri"
+  format: "EP"
+
+- cat: "LCC038"
+  project: "Luke Chrisinger"
+  title: "The Death of Strangers"
+  format: "EP"
+
+- cat: "LCC039"
+  project: "Luke Chrisinger"
+  title: "Babylon"
+  format: "EP"
+
+- cat: "LCC040"
+  project: "Luke Chrisinger"
+  title: "Once Night Now Sun"
+  format: "SI"
+
+- cat: "LCC041"
+  project: "Luke Chrisinger"
+  title: "Treason"
+  format: "EP"
+
+- cat: "LCC042"
+  project: "Luke Chrisinger"
+  title: "London Bridge"
+  format: "SI"
+
+- cat: "LCC043"
+  project: "Miles Olender"
+  title: "Man Underground"
+  format: "LP"
+
+- cat: "LCC044"
+  project: "Miles Olender"
+  title: "Demitasse (or Today in Two Parts)"
+  format: "2 x LP"
+
+- cat: "LCC045"
+  project: "Miles Olender"
+  title: "Obstruction"
+  format: "EP"
+
+- cat: "LCC045b"
+  project: "Miles Olender"
+  title: "Obstruction Forester Remix"
+  format: "EP"
+
+- cat: "LCC046"
+  project: "Miles Olender"
+  title: "Fracture"
+  format: "EP"
+
+- cat: "LCC047"
+  project: "Iliac Suite"
+  title: "The Death of John in Four Parts"
+  format: "LP"
+
+- cat: "LCC048"
+  project: "Iliac Suite"
+  title: "They Celebrate Survival"
+  format: "LP"
+
+- cat: "LCC049"
+  project: "Iliac Suite"
+  title: "End of the Era"
+  format: "LP"
+
+- cat: "LCC050"
+  project: "Iliac Suite"
+  title: "Chimes"
+  format: "LP"
+
+- cat: "LCC051"
+  project: "Iliac Suite"
+  title: "One-Zero-Four-Six-Nine-Seven"
+  format: "LP"
+
+- cat: "LCC052"
+  project: "Iliac Suite"
+  title: "Ambient Boring More Noise Frequenting"
+  format: "LP"
+
+- cat: "LCC053"
+  project: "Iliac Suite"
+  title: "Input-Output"
+  format: "LP"
+
+- cat: "LCC054"
+  project: "Iliac Suite"
+  title: "Just When Larry Entered the Room, They"
+  format: "LP"
+
+- cat: "LCC055"
+  project: "Iliac Suite"
+  title: "Two Orange Men Building a Hen"
+  format: "LP"
+
+- cat: "LCC056"
+  project: "Iliac Suite"
+  title: "Malachi Constant"
+  format: "LP"
+
+- cat: "LCC057"
+  project: "Iliac Suite"
+  title: "A Symbol of a Sun"
+  format: "LP"
+
+- cat: "LCC058"
+  project: "Iliac Suite"
+  title: "13 Years of Autonomy"
+  format: "LP"
+
+- cat: "LCC059"
+  project: "Iliac Suite"
+  title: "12 St. Teresa’s Rapt with Ecstasy"
+  format: "LP"
+
+- cat: "LCC060"
+  project: "Iliac Suite"
+  title: "11 Roman Soldiers Occupying a Graveyard"
+  format: "LP"
+
+- cat: "LCC061"
+  project: "Luke Chrisinger"
+  title: "The Christmas Album"
+  format: "LP"
+
+- cat: "LCC062"
+  project: "Luke Chrisinger"
+  title: "Outside/Inside"
+  format: "LP"
+
+- cat: "LCC063"
+  project: "Luke Chrisinger"
+  title: "Square Symbol"
+  format: "LP"
+
+- cat: "LCC064"
+  project: "Luke Chrisinger"
+  title: "She"
+  format: "LP"
+
+- cat: "LCC065"
+  project: "Luke Chrisinger"
+  title: "Lampshade Phonetic"
+  format: "LP"
+
+- cat: "LCC066"
+  project: "Luke Chrisinger"
+  title: "Fifty-Seven Fifty-Eight"
+  format: "LP"
+
+- cat: "LCC067"
+  project: "Luke Chrisinger"
+  title: "Thirty Fifty-Two"
+  format: "LP"
+
+- cat: "LCC068"
+  project: "Luke Chrisinger"
+  title: "Forty-Three Seventeen"
+  format: "LP"
+
+- cat: "LCC069"
+  project: "Luke Chrisinger"
+  title: "Du Vide"
+  format: "LP"
+
+- cat: "LCC070"
+  project: "Luke Chrisinger"
+  title: "The Opening of an Eye"
+  format: "LP"
+
+- cat: "LCC071"
+  project: "Luke Chrisinger"
+  title: "The World, A Conglomerate of Souls"
+  format: "LP"
+
+- cat: "LCC072"
+  project: "Luke Chrisinger"
+  title: "Death Album"
+  format: "LP"
+
+- cat: "LCC073"
+  project: "Luke Chrisinger"
+  title: "Subject-Index to the Holy Scriptures"
+  format: "LP"
+
+- cat: "LCC074"
+  project: "Luke Chrisinger"
+  title: "That Elusive Thing Called Joy"
+  format: "LP"
+
+- cat: "LCC075"
+  project: "Luke Chrisinger"
+  title: "Thirteen Bodies in an Orchard"
+  format: "LP"
+
+- cat: "LCC076"
+  project: "Luke Chrisinger"
+  title: "Twelve Men Wrapped in an Orchard"
+  format: "LP"
+
+- cat: "LCC077"
+  project: "Luke Chrisinger"
+  title: "Eleven Disciples in Mourning"
+  format: "LP"
+
+- cat: "LCC078"
+  project: "Luke Chrisinger"
+  title: "Meister Eckhart"
+  format: "LP"
+
+- cat: "LCC079"
+  project: "Luke Chrisinger"
+  title: "The Republic"
+  format: "EP"
+
+- cat: "LCC080"
+  project: "Luke Chrisinger"
+  title: "The Fall of Albert Camus"
+  format: "LP"
+
+- cat: "LCC081"
+  project: "Luke Chrisinger"
+  title: "The Black of Weathersfield"
+  format: "LP"
+
+- cat: "LCC082"
+  project: "Luke Chrisinger"
+  title: "A Society of Mind"
+  format: "LP"
+
+- cat: "LCC083"
+  project: "Luke Chrisinger"
+  title: "The Obsequies"
+  format: "LP"
+
+- cat: "LCC084"
+  project: "Luke Chrisinger"
+  title: "The Festivities"
+  format: "LP"
+
+- cat: "LCC085"
+  project: "Luke Chrisinger"
+  title: "Crowd Statue"
+  format: "LP"
+
+- cat: "LCC086"
+  project: "Luke Chrisinger"
+  title: "Blue Sunday Songs"
+  format: "EP"
+
+- cat: "LCC087"
+  project: "Luke Chrisinger"
+  title: "The Red Wednesday Throngs"
+  format: "EP"
+
+- cat: "LCC088"
+  project: "Luke Chrisinger"
+  title: "Magnet Body Scopes"
+  format: "EP"
+
+- cat: "LCC089"
+  project: "Luke Chrisinger"
+  title: "The Catastrophe of Light"
+  format: "EP"
+
+- cat: "LCC090"
+  project: "Luke Chrisinger"
+  title: "Three Songs"
+  format: "EP"
+
+- cat: "LCC091"
+  project: "Luke Chrisinger"
+  title: "The Fire Spiral"
+  format: "EP"
+
+- cat: "LCC092"
+  project: "Luke Chrisinger"
+  title: "In Luminosities"
+  format: "EP"
+
+- cat: "LCC093"
+  project: "Luke Chrisinger"
+  title: "Set Phantom For"
+  format: "EP"
+
+- cat: "LCC094"
+  project: "Luke Chrisinger"
+  title: "Man and Space"
+  format: "EP"
+
+- cat: "LCC095"
+  project: "Luke Chrisinger"
+  title: "Shadow Animals"
+  format: "EP"
+
+- cat: "LCC096"
+  project: "Luke Chrisinger"
+  title: "The Mirror Nothing"
+  format: "EP"
+
+- cat: "LCC097"
+  project: "Luke Chrisinger"
+  title: "L’Intrude"
+  format: "EP"
+
+- cat: "LCC098"
+  project: "Luke Chrisinger"
+  title: "Dissident Stabbed at the Weekend"
+  format: "EP"
+
+- cat: "LCC099"
+  project: "Luke Chrisinger"
+  title: "Sun Songs"
+  format: "EP"
+
+- cat: "LCC100"
+  project: "Luke Chrisinger"
+  title: "Nudist Colony"
+  format: "EP"
+
+- cat: "LCC101"
+  project: "Luke Chrisinger"
+  title: "Sea Anemone"
+  format: "EP"
+
+- cat: "LCC102"
+  project: "Luke Chrisinger"
+  title: "Fugue"
+  format: "EP"
+
+- cat: "LCC103"
+  project: "Luke Chrisinger"
+  title: "Markings"
+  format: "EP"
+
+- cat: "LCC104"
+  project: "Luke Chrisinger"
+  title: "Folds"
+  format: "EP"
+
+- cat: "LCC105"
+  project: "Luke Chrisinger"
+  title: "Felsenau, Bern"
+  format: "EP"
+
+- cat: "LCC106"
+  project: "Luke Chrisinger"
+  title: "The Snake Head"
+  format: "EP"
+
+- cat: "LCC107"
+  project: "Luke Chrisinger"
+  title: "Comfort Touch"
+  format: "EP"
+
+- cat: "LCC108"
+  project: "Luke Chrisinger"
+  title: "The New"
+  format: "EP"
+
+- cat: "LCC109"
+  project: "Luke Chrisinger"
+  title: "Maps"
+  format: "EP"
+
+- cat: "LCC110"
+  project: "Luke Chrisinger"
+  title: "Attack Attack"
+  format: "EP"
+
+- cat: "LCC111"
+  project: "Luke Chrisinger"
+  title: "The Swim"
+  format: "EP"
+
+- cat: "LCC112"
+  project: "Luke Chrisinger"
+  title: "Elephants"
+  format: "EP"
+
+- cat: "LCC113"
+  project: "Luke Chrisinger"
+  title: "Doves"
+  format: "EP"
+
+- cat: "LCC114"
+  project: "Luke Chrisinger"
+  title: "Temples"
+  format: "EP"
+
+- cat: "LCC115"
+  project: "Luke Chrisinger"
+  title: "One"
+  format: "EP"
+
+- cat: "LCC116"
+  project: "Luke Chrisinger"
+  title: "South"
+  format: "EP"
+
+- cat: "LCC117"
+  project: "Luke Chrisinger"
+  title: "Sounds"
+  format: "EP"
+
+- cat: "LCC118"
+  project: "Luke Chrisinger"
+  title: "The Dead"
+  format: "EP"
+
+- cat: "LCC119"
+  project: "Luke Chrisinger"
+  title: "Reason"
+  format: "EP"
+
+- cat: "LCC120"
+  project: "Luke Chrisinger"
+  title: "Attractor"
+  format: "EP"
+
+- cat: "LCC121"
+  project: "Luke Chrisinger"
+  title: "The Weapon"
+  format: "EP"
+
+- cat: "LCC122"
+  project: "Luke Chrisinger"
+  title: "Sequences"
+  format: "EP"
+
+- cat: "LCC123"
+  project: "Luke Chrisinger"
+  title: "Transition"
+  format: "EP"
+
+- cat: "LCC124"
+  project: "Luke Chrisinger"
+  title: "Rendition"
+  format: "EP"
+
+- cat: "LCC125"
+  project: "Luke Chrisinger"
+  title: "Codes"
+  format: "EP"
+
+- cat: "LCC126"
+  project: "Luke Chrisinger"
+  title: "Mode Set"
+  format: "EP"
+
+- cat: "LCC127"
+  project: "Luke Chrisinger"
+  title: "Myriad"
+  format: "EP"
+
+- cat: "LCC128"
+  project: "Luke Chrisinger"
+  title: "The Herring"
+  format: "EP"
+
+- cat: "LCC129"
+  project: "Luke Chrisinger"
+  title: "Tunnels"
+  format: "EP"
+
+- cat: "LCC130"
+  project: "Luke Chrisinger"
+  title: "Connector"
+  format: "EP"
+
+- cat: "LCC131"
+  project: "Luke Chrisinger"
+  title: "Reading"
+  format: "EP"
+
+- cat: "LCC132"
+  project: "Luke Chrisinger"
+  title: "Heads"
+  format: "LP"
+
+- cat: "LCC133"
+  project: "Luke Chrisinger"
+  title: "The Tempest"
+  format: "EP"
+
+- cat: "LCC134"
+  project: "Luke Chrisinger"
+  title: "January"
+  format: "EP"
+
+- cat: "LCC135"
+  project: "Luke Chrisinger"
+  title: "Two"
+  format: "EP"
+
+- cat: "LCC136"
+  project: "Luke Chrisinger"
+  title: "Tyme"
+  format: "EP"
+
+- cat: "LCC137"
+  project: "Luke Chrisinger"
+  title: "Foyrer"
+  format: "EP"
+
+- cat: "LCC138"
+  project: "Luke Chrisinger"
+  title: "Red Sun"
+  format: "EP"
+
+- cat: "LCC139"
+  project: "Luke Chrisinger"
+  title: "Perimeters"
+  format: "EP"
+
+- cat: "LCC140"
+  project: "Luke Chrisinger"
+  title: "February"
+  format: "EP"
+
+- cat: "LCC141"
+  project: "Luke Chrisinger"
+  title: "Four"
+  format: "EP"
+
+- cat: "LCC142"
+  project: "Luke Chrisinger"
+  title: "In the Water"
+  format: "SI"
+
+- cat: "LCC143"
+  project: "Luke Chrisinger"
+  title: "Fives"
+  format: "SI"
+
+- cat: "LCC144"
+  project: "Luke Chrisinger"
+  title: "Streams"
+  format: "SI"
+
+- cat: "LCC145"
+  project: "Luke Chrisinger"
+  title: "Houses"
+  format: "EP"
+
+- cat: "LCC146"
+  project: "Luke Chrisinger"
+  title: "Some Other Day"
+  format: "SI"
+
+- cat: "LCC147"
+  project: "Luke Chrisinger"
+  title: "The Cells"
+  format: "SI"
+
+- cat: "LCC148"
+  project: "Luke Chrisinger"
+  title: "Night"
+  format: "SI"
+
+- cat: "LCC149"
+  project: "Luke Chrisinger"
+  title: "Aperture"
+  format: "SI"
+
+- cat: "LCC150"
+  project: "Luke Chrisinger"
+  title: "March"
+  format: "EP"
+
+- cat: "LCC151"
+  project: "Luke Chrisinger"
+  title: "Zodiac"
+  format: "SI"
+
+- cat: "LCC152"
+  project: "Luke Chrisinger"
+  title: "Circles"
+  format: "SI"
+
+- cat: "LCC153"
+  project: "Luke Chrisinger"
+  title: "Steps"
+  format: "SI"
+
+- cat: "LCC154"
+  project: "Luke Chrisinger"
+  title: "Recital"
+  format: "SI"
+
+- cat: "LCC155"
+  project: "Luke Chrisinger"
+  title: "Sides"
+  format: "SI"
+
+- cat: "LCC156"
+  project: "Luke Chrisinger"
+  title: "Sleep"
+  format: "SI"
+
+- cat: "LCC157"
+  project: "Luke Chrisinger"
+  title: "Rope"
+  format: "SI"
+
+- cat: "LCC158"
+  project: "Luke Chrisinger"
+  title: "Cancer"
+  format: "SI"
+
+- cat: "LCC159"
+  project: "Luke Chrisinger"
+  title: "The Liberators"
+  format: "SI"
+
+- cat: "LCC160"
+  project: "Luke Chrisinger"
+  title: "Reply"
+  format: "EP"
+
+- cat: "LCC161"
+  project: "Luke Chrisinger"
+  title: "Sender"
+  format: "SI"
+
+- cat: "LCC162"
+  project: "Luke Chrisinger"
+  title: "Darkness"
+  format: "EP"
+
+- cat: "LCC163"
+  project: "Luke Chrisinger"
+  title: "The Sea"
+  format: "SI"
+
+- cat: "LCC164"
+  project: "Luke Chrisinger"
+  title: "Metric Souls"
+  format: "SI"
+
+- cat: "LCC165"
+  project: "Luke Chrisinger"
+  title: "Memes"
+  format: "SI"
+
+- cat: "LCC166"
+  project: "Luke Chrisinger"
+  title: "Falling"
+  format: "EP"
+
+- cat: "LCC167"
+  project: "Luke Chrisinger"
+  title: "Aquarian"
+  format: "SI"
+
+- cat: "LCC168"
+  project: "Luke Chrisinger"
+  title: "Reflections"
+  format: "SI"
+
+- cat: "LCC169"
+  project: "Luke Chrisinger"
+  title: "The Fashion"
+  format: "SI"
+
+- cat: "LCC170"
+  project: "Luke Chrisinger"
+  title: "Euphonium"
+  format: "SI"
+
+- cat: "LCC171"
+  project: "Luke Chrisinger"
+  title: "The Mountain"
+  format: "SI"
+
+- cat: "LCC172"
+  project: "Luke Chrisinger"
+  title: "The Moon"
+  format: "SI"
+
+- cat: "LCC173"
+  project: "Luke Chrisinger"
+  title: "The Leaves"
+  format: "SI"
+
+- cat: "LCC174"
+  project: "Luke Chrisinger"
+  title: "The Letter"
+  format: "SI"
+
+- cat: "LCC175"
+  project: "Luke Chrisinger"
+  title: "Saturn"
+  format: "SI"
+
+- cat: "LCC176"
+  project: "Luke Chrisinger"
+  title: "Element"
+  format: "SI"
+
+- cat: "LCC177"
+  project: "Luke Chrisinger"
+  title: "Latices"
+  format: "EP"
+
+- cat: "LCC178"
+  project: "Luke Chrisinger"
+  title: "The Planet"
+  format: "EP"
+
+- cat: "LCC179"
+  project: "Luke Chrisinger"
+  title: "Atlas"
+  format: "EP"
+
+- cat: "LCC180"
+  project: "Luke Chrisinger"
+  title: "Palindrome"
+  format: "EP"
+
+- cat: "LCC181"
+  project: "Luke Chrisinger"
+  title: "Absolute"
+  format: "EP"
+
+- cat: "LCC182"
+  project: "Luke Chrisinger"
+  title: "The Absences"
+  format: "EP"
+
+- cat: "LCC183"
+  project: "Luke Chrisinger"
+  title: "The Flames"
+  format: "SI"
+
+- cat: "LCC184"
+  project: "Luke Chrisinger"
+  title: "Sanctum"
+  format: "SI"
+
+- cat: "LCC185"
+  project: "Luke Chrisinger"
+  title: "Alaska"
+  format: "SI"
+
+- cat: "LCC186"
+  project: "Luke Chrisinger"
+  title: "Mosaic"
+  format: "EP"
+
+- cat: "LCC187"
+  project: "Luke Chrisinger"
+  title: "Flight"
+  format: "EP"
+
+- cat: "LCC188"
+  project: "Luke Chrisinger"
+  title: "April"
+  format: "EP"
+
+- cat: "LCC189"
+  project: "Luke Chrisinger"
+  title: "The Fascists"
+  format: "EP"
+
+- cat: "LCC190"
+  project: "Luke Chrisinger"
+  title: "Window"
+  format: "EP"
+
+- cat: "LCC191"
+  project: "Luke Chrisinger"
+  title: "Places"
+  format: "EP"
+
+- cat: "LCC192"
+  project: "Luke Chrisinger"
+  title: "The Other"
+  format: "EP"
+
+- cat: "LCC193"
+  project: "Luke Chrisinger"
+  title: "May"
+  format: "SI"
+
+- cat: "LCC194"
+  project: "Luke Chrisinger"
+  title: "Origin"
+  format: "EP"
+
+- cat: "LCC195"
+  project: "Luke Chrisinger"
+  title: "June"
+  format: "EP"
+
+- cat: "LCC196"
+  project: "Luke Chrisinger"
+  title: "Elluseves"
+  format: "EP"
+
+- cat: "LCC197"
+  project: "Luke Chrisinger"
+  title: "Animael"
+  format: "EP"
+
+- cat: "LCC198"
+  project: "Luke Chrisinger"
+  title: "The Omnibus of Spirit"
+  format: "LP"
+
+- cat: "LCC199"
+  project: "Luke Chrisinger"
+  title: "Anatomies"
+  format: "EP"
+
+- cat: "LCC200"
+  project: "Luke Chrisinger"
+  title: "Ghosts"
+  format: "EP"
+
+- cat: "LCC201"
+  project: "Luke Chrisinger"
+  title: "Soul Sleep"
+  format: "EP"
+
+- cat: "LCC202"
+  project: "Luke Chrisinger"
+  title: "Subjekt"
+  format: "EP"
+
+- cat: "LCC203"
+  project: "Luke Chrisinger"
+  title: "July"
+  format: "EP"
+
+- cat: "LCC204"
+  project: "Luke Chrisinger"
+  title: "Universe"
+  format: "EP"
+
+- cat: "LCC205"
+  project: "Luke Chrisinger"
+  title: "The World"
+  format: "EP"
+
+- cat: "LCC206"
+  project: "Luke Chrisinger"
+  title: "Myth"
+  format: "EP"
+
+- cat: "LCC207"
+  project: "Luke Chrisinger"
+  title: "August"
+  format: "EP"
+
+- cat: "LCC208"
+  project: "Luke Chrisinger"
+  title: "Precipice"
+  format: "SI"
+
+- cat: "LCC209"
+  project: "Luke Chrisinger"
+  title: "Apocalypse"
+  format: "SI"
+
+- cat: "LCC210"
+  project: "Luke Chrisinger"
+  title: "September"
+  format: "EP"
+
+- cat: "LCC211"
+  project: "Luke Chrisinger"
+  title: "Messages"
+  format: "EP"
+
+- cat: "LCC212"
+  project: "Luke Chrisinger"
+  title: "Staircase"
+  format: "EP"
+
+- cat: "LCC213"
+  project: "Luke Chrisinger"
+  title: "Memory"
+  format: "EP"
+
+- cat: "LCC214"
+  project: "Luke Chrisinger"
+  title: "October"
+  format: "SI"
+
+- cat: "LCC215"
+  project: "Luke Chrisinger"
+  title: "The Seconds"
+  format: "SI"
+
+- cat: "LCC216"
+  project: "Luke Chrisinger"
+  title: "He Walked Slowly"
+  format: "SI"
+
+- cat: "LCC217"
+  project: "Luke Chrisinger"
+  title: "November"
+  format: "SI"
+
+- cat: "LCC218"
+  project: "Luke Chrisinger"
+  title: "December"
+  format: "SI"
+
+- cat: "LCC219"
+  project: "Luke Chrisinger"
+  title: "Abyss"
+  format: "SI"
+
+- cat: "LCC220"
+  project: "Luke Chrisinger"
+  title: "A Season"
+  format: "SI"
+
+- cat: "LCC221"
+  project: "Luke Chrisinger"
+  title: "Separation"
+  format: "EP"
+
+- cat: "LCC222"
+  project: "Luke Chrisinger"
+  title: "The Sojourn"
+  format: "EP"
+
+- cat: "LCC223"
+  project: "Luke Chrisinger"
+  title: "The Sacred"
+  format: "EP"
+
+- cat: "LCC224"
+  project: "Luke Chrisinger"
+  title: "Uroborus"
+  format: "EP"
+
+- cat: "LCC225"
+  project: "Luke Chrisinger"
+  title: "Ex Uberare"
+  format: "EP"
+
+- cat: "LCC226"
+  project: "Luke Chrisinger"
+  title: "A Murder"
+  format: "EP"
+
+- cat: "LCC227"
+  project: "Luke Chrisinger"
+  title: "The Nihilist"
+  format: "EP"
+
+- cat: "LCC228"
+  project: "Luke Chrisinger"
+  title: "They Have Risen"
+  format: "EP"
+
+- cat: "LCC229"
+  project: "Actaeon Complex"
+  title: "The Phantom"
+  format: "EP"
+
+- cat: "LCC230"
+  project: "Actaeon Complex"
+  title: "Ad Infinitum"
+  format: "EP"
+
+- cat: "LCC231"
+  project: "Actaeon Complex"
+  title: "My Body Melted with the Stars"
+  format: "EP"
+
+- cat: "LCC232"
+  project: "Actaeon Complex"
+  title: "A Dark Cloud Covered the Land"
+  format: "EP"
+
+- cat: "LCC233"
+  project: "Actaeon Complex"
+  title: "The Realm Where Spirits Dwell"
+  format: "EP"
+
+- cat: "LCC234"
+  project: "Actaeon Complex"
+  title: "We Traversed the Necropolis"
+  format: "EP"
+
+- cat: "LCC235"
+  project: "Actaeon Complex"
+  title: "Melancholic Emulations"
+  format: "EP"
+
+- cat: "LCC236"
+  project: "Actaeon Complex"
+  title: "Father"
+  format: "EP"
+
+- cat: "LCC237"
+  project: "Actaeon Complex"
+  title: "Son"
+  format: "EP"
+
+- cat: "LCC238"
+  project: "Actaeon Complex"
+  title: "Holy Ghost"
+  format: "EP"
+
+- cat: "LCC239"
+  project: "Actaeon Complex"
+  title: "Emotion"
+  format: "EP"
+
+- cat: "LCC240"
+  project: "Actaeon Complex"
+  title: "Language"
+  format: "EP"
+
+- cat: "LCC241"
+  project: "Actaeon Complex"
+  title: "Thought"
+  format: "EP"
+
+- cat: "LCC242"
+  project: "Actaeon Complex"
+  title: "The Cold Future"
+  format: "EP"
+
+- cat: "LCC243"
+  project: "Actaeon Complex"
+  title: "A Resemblance"
+  format: "EP"
+
+- cat: "LCC244"
+  project: "Actaeon Complex"
+  title: "All Parts of the Universe"
+  format: "EP"
+
+- cat: "LCC245"
+  project: "Actaeon Complex"
+  title: "You Are So Beautiful"
+  format: "EP"
+
+- cat: "LCC246"
+  project: "Actaeon Complex"
+  title: "Capricorn"
+  format: "EP"
+
+- cat: "LCC247"
+  project: "Actaeon Complex"
+  title: "The Planets Align"
+  format: "EP"
+
+- cat: "LCC248"
+  project: "Actaeon Complex"
+  title: "Rebirth"
+  format: "EP"
+
+- cat: "LCC249"
+  project: "Actaeon Complex"
+  title: "Emptiness"
+  format: "EP"
+
+- cat: "LCC250"
+  project: "Actaeon Complex"
+  title: "Happiness"
+  format: "EP"
+
+- cat: "LCC251"
+  project: "Actaeon Complex"
+  title: "Nothing Is Happening"
+  format: "EP"
+
+- cat: "LCC252"
+  project: "Actaeon Complex"
+  title: "Nothing Is Meaningful"
+  format: "EP"
+
+- cat: "LCC253"
+  project: "Actaeon Complex"
+  title: "Nothing Is"
+  format: "EP"
+
+- cat: "LCC254"
+  project: "Actaeon Complex"
+  title: "Sunset"
+  format: "EP"
+
+- cat: "LCC255"
+  project: "Actaeon Complex"
+  title: "The Reason We Exist"
+  format: "EP"
+
+- cat: "LCC256"
+  project: "Actaeon Complex"
+  title: "House"
+  format: "EP"
+
+- cat: "LCC257"
+  project: "Esau's Ladder"
+  title: "Pendulum"
+  format: "EP"
+
+- cat: "LCC258"
+  project: "Esau’s Ladder"
+  title: "Synthesis"
+  format: "EP"
+
+- cat: "LCC259"
+  project: "Esau’s Ladder"
+  title: "Centrifuge"
+  format: "EP"
+
+- cat: "LCC260"
+  project: "Esau’s Ladder"
+  title: "Leão"
+  format: "EP"
+
+- cat: "LCC261"
+  project: "Esau’s Ladder"
+  title: "Solace"
+  format: "EP"
+
+- cat: "LCC262"
+  project: "Etats"
+  title: "Georgia"
+  format: "EP"
+
+- cat: "LCC263"
+  project: "Etats"
+  title: "Belgium"
+  format: "EP"
+
+- cat: "LCC264"
+  project: "Etats"
+  title: "Vermont"
+  format: "EP"
+
+- cat: "LCC265"
+  project: "Etats"
+  title: "New Hampshire"
+  format: "EP"
+
+- cat: "LCC266"
+  project: "Etats"
+  title: "Maryland"
+  format: "EP"
+
+- cat: "LCC267"
+  project: "Etats"
+  title: "Virginia"
+  format: "EP"
+
+- cat: "LCC268"
+  project: "Etats"
+  title: "England"
+  format: "EP"
+
+- cat: "LCC269"
+  project: "Etats"
+  title: "Germany"
+  format: "EP"
+
+- cat: "LCC270"
+  project: "Etats"
+  title: "Ireland"
+  format: "EP"
+
+- cat: "LCC271"
+  project: "Etats"
+  title: "United States"
+  format: "EP"
+
+- cat: "LCC272"
+  project: "Etats"
+  title: "Wisconsin"
+  format: "EP"
+
+- cat: "LCC273"
+  project: "The Artificial Sleep"
+  title: "Songs of the World"
+  format: "EP"
+
+- cat: "LCC274"
+  project: "The Artificial Sleep"
+  title: "Amber Light"
+  format: "EP"
+
+- cat: "LCC275"
+  project: "The Artificial Sleep"
+  title: "The Names"
+  format: "EP"
+
+- cat: "LCC276"
+  project: "The Artificial Sleep"
+  title: "Blood Mirror"
+  format: "EP"
+
+- cat: "LCC277"
+  project: "The Artificial Sleep"
+  title: "You Didn’t Forget Yourself"
+  format: "EP"
+
+- cat: "LCC278"
+  project: "The Artificial Sleep"
+  title: "The King is Dead"
+  format: "LP"
+
+- cat: "LCC279"
+  project: "The Artificial Sleep"
+  title: "Conversion"
+  format: "EP"
+
+- cat: "LCC280"
+  project: "The Artificial Sleep"
+  title: "Pleasure States"
+  format: "EP"
+
+- cat: "LCC281"
+  project: "Noemata"
+  title: "Images"
+  format: "EP"
+
+- cat: "LCC282"
+  project: "Noemata"
+  title: "Weekend"
+  format: "EP"
+
+- cat: "LCC283"
+  project: "Noemata"
+  title: "Migration"
+  format: "EP"
+
+- cat: "LCC284"
+  project: "Noemata"
+  title: "Celebration"
+  format: "EP"
+
+- cat: "LCC285"
+  project: "Mathew Srour"
+  title: "Untitled One"
+  format: "EP"
+
+- cat: "LCC286"
+  project: "Mathew Srour"
+  title: "Untitled Two"
+  format: "EP"
+
+- cat: "LCC287"
+  project: "Mathew Srour"
+  title: "Untitled Three"
+  format: "EP"
+
+- cat: "LCC288"
+  project: "Mathew Srour"
+  title: "Untitled Four"
+  format: "EP"
+
+- cat: "LCC289"
+  project: "Mathew Srour as Head of Trees"
+  title: "Something"
+  format: "EP"
+
+- cat: "LCC290"
+  project: "Mathew Srour as Head of Trees"
+  title: "Limit State"
+  format: "EP"
+
+- cat: "LCC291"
+  project: "Mathew Srour as Head of Trees"
+  title: "Black Temple"
+  format: "SI"
+
+- cat: "LCC292"
+  project: "Mathew Srour as Head of Trees"
+  title: "Creation"
+  format: "EP"
+
+- cat: "LCC293"
+  project: "Mathew Srour as Head of Trees"
+  title: "Metaphysic"
+  format: "EP"
+
+- cat: "LCC294"
+  project: "Mathew Srour as Head of Trees"
+  title: "Phantasy"
+  format: "EP"
+
+- cat: "LCC295"
+  project: "Mathew Srour as Head of Trees"
+  title: "Hysteria"
+  format: "EP"
+
+- cat: "LCC296"
+  project: "Mathew Srour as Head of Trees"
+  title: "Katharsis"
+  format: "EP"
+
+- cat: "LCC297"
+  project: "Mathew Srour as Head of Trees"
+  title: "Interpretant"
+  format: "EP"
+
+- cat: "LCC298"
+  project: "Mathew Srour as Head of Trees"
+  title: "Attachment"
+  format: "EP"
+
+- cat: "LCC299"
+  project: "Mathew Srour as Head of Trees"
+  title: "Purple Christ"
+  format: "EP"
+
+- cat: "LCC300"
+  project: "Mathew Srour as Head of Trees"
+  title: "Disciples"
+  format: "EP"
+
+- cat: "LCC301"
+  project: "Mathew Srour as Head of Trees"
+  title: "The Secret Gospel"
+  format: "EP"
+
+- cat: "LCC302"
+  project: "Mathew Srour as Head of Trees"
+  title: "Sanctuary"
+  format: "EP"
+
+- cat: "LCC303"
+  project: "Mathew Srour as Head of Trees"
+  title: "Crucifixion"
+  format: "EP"
+
+- cat: "LCC304"
+  project: "Mathew Srour as Head of Trees"
+  title: "Ressureccion"
+  format: "EP"
+
+- cat: "LCC305"
+  project: "Mathew Srour as Head of Trees"
+  title: "Apparition"
+  format: "EP"
+
+- cat: "LCC306"
+  project: "Mathew Srour as Head of Trees"
+  title: "Ascension"
+  format: "EP"
+
+- cat: "LCC307"
+  project: "Mathew Srour as Head of Trees"
+  title: "Tongues of Fire"
+  format: "EP"
+
+- cat: "LCC308"
+  project: "Mathew Srour"
+  title: "The Secret Gospel (Forester Remix)"
+  format: "EP"
+
+- cat: "LCC309"
+  project: "Mathew Srour"
+  title: "Sanctuary (Forester Remix)"
+  format: "EP"
+
+- cat: "LCC310"
+  project: "Mathew Srour"
+  title: "Crucifixion (Forester Remix)"
+  format: "EP"
+
+- cat: "LCC311"
+  project: "Mathew Srour"
+  title: "Ressureccion (Forester Remix)"
+  format: "EP"
+
+- cat: "LCC312"
+  project: "Mathew Srour"
+  title: "Apparition (Forester Remix)"
+  format: "EP"
+
+- cat: "LCC313"
+  project: "Mathew Srour"
+  title: "Ascension (Forester Remix)"
+  format: "EP"
+
+- cat: "LCC314"
+  project: "Luke Chrisinger & The Absolute Idealists"
+  title: "Vol. 1"
+  format: "EP"
+
+- cat: "LCC315"
+  project: "Luke Chrisinger & The Absolute Idealists"
+  title: "Vol. 2"
+  format: "EP"
+
+- cat: "LCC316"
+  project: "Luke Chrisinger & The Absolute Idealists"
+  title: "Vol. 3"
+  format: "EP"
+
+- cat: "LCC317"
+  project: "Luke Chrisinger & The Absolute Idealists"
+  title: "Vol. 4"
+  format: "EP"
+
+- cat: "LCC318"
+  project: "Luke Chrisinger & The Absolute Idealists"
+  title: "Vol. 5"
+  format: "EP"
+
+- cat: "LCC319"
+  project: "Freedom Wolf"
+  title: "The Shadow"
+  format: "EP"
+
+- cat: "LCC320"
+  project: "Freedom Wolf"
+  title: "Anima"
+  format: "EP"
+
+- cat: "LCC321"
+  project: "Freedom Wolf"
+  title: "Persona"
+  format: "EP"
+
+- cat: "LCC322"
+  project: "Freedom Wolf"
+  title: "Senex"
+  format: "EP"
+
+- cat: "LCC323"
+  project: "The Discrete Universal"
+  title: "Inside a Bedroom Exists the Situated Textbook"
+  format: "EP"
+
+- cat: "LCC324"
+  project: "The Discrete Universal"
+  title: "The Unread Writer Above the Blessed"
+  format: "EP"
+
+- cat: "LCC325"
+  project: "The Magic Horses"
+  title: "Holiday"
+  format: "SI"
+
+- cat: "LCC326"
+  project: "The Magic Horses"
+  title: "Seasons End"
+  format: "SI"
+
+- cat: "LCC327"
+  project: "The Magic Horses"
+  title: "Common People"
+  format: "SI"
+
+- cat: "LCC328"
+  project: "The Sensual Bitches"
+  title: "Diglot Echo"
+  format: "EP"
+
+- cat: "LCC329"
+  project: "The Sensual Bitches"
+  title: "Gadolinite Twin"
+  format: "EP"
+
+- cat: "LCC330"
+  project: "The Sensual Bitches"
+  title: "Translunar Posing"
+  format: "EP"
+
+- cat: "LCC331"
+  project: "Planetarum"
+  title: "Mercury"
+  format: "EP"
+
+- cat: "LCC332"
+  project: "Planetarum"
+  title: "Venus"
+  format: "EP"
+
+- cat: "LCC333"
+  project: "Planetarum"
+  title: "Earth"
+  format: "EP"
+
+- cat: "LCC334"
+  project: "Planetarum"
+  title: "Mars"
+  format: "EP"
+
+- cat: "LCC335"
+  project: "Planetarum"
+  title: "Jupiter"
+  format: "EP"
+
+- cat: "LCC336"
+  project: "Planetarum"
+  title: "Saturn"
+  format: "EP"
+
+- cat: "LCC337"
+  project: "Planetarum"
+  title: "Uranus"
+  format: "EP"
+
+- cat: "LCC338"
+  project: "Planetarum"
+  title: "Neptune"
+  format: "EP"
+
+- cat: "LCC339"
+  project: "Luke Chrisinger"
+  title: "The Stranger"
+  format: "EP"
+
+- cat: "LCC340"
+  project: "Luke Chrisinger"
+  title: "Reckoning"
+  format: "EP"
+
+- cat: "LCC341"
+  project: "Luke Chrisinger"
+  title: "The Ecstasy"
+  format: "EP"
+
+- cat: "LCC342"
+  project: "Luke Chrisinger"
+  title: "Dark Star"
+  format: "EP"
+
+- cat: "LCC343"
+  project: "Luke Chrisinger"
+  title: "Structures"
+  format: "EP"
+
+- cat: "LCC344"
+  project: "Luke Chrisinger"
+  title: "Residents"
+  format: "EP"
+
+- cat: "LCC345"
+  project: "Luke Chrisinger"
+  title: "Sol"
+  format: "EP"
+
+- cat: "LCC346"
+  project: "Luke Chrisinger"
+  title: "The Stare"
+  format: "EP"
+
+- cat: "LCC347"
+  project: "Luke Chrisinger"
+  title: "Wake Up Rainbow"
+  format: "EP"
+
+- cat: "LCC348"
+  project: "Luke Chrisinger"
+  title: "UNT_070614"
+  format: "SI"
+
+- cat: "LCC376"
+  project: "monkaii"
+  title: "monkaii (−∞)_a"
+  format: "EP"
+
+- cat: "LCC377"
+  project: "unvrsapl"
+  title: "monkaii (−∞)_b"
+  format: "EP"
+
+- cat: "LCC378"
+  project: "monkaii"
+  title: "monkaii nan"
+  format: "SI"
+
+- cat: "LCC379"
+  project: "monkaii"
+  title: "monkaii i"
+  format: "EP"
+
+- cat: "LCC380"
+  project: "monkaii"
+  title: "monkaii ii"
+  format: "EP"
+
+- cat: "LCC381"
+  project: "monkaii"
+  title: "monkaii iii"
+  format: "EP"
+
+- cat: "LCC382"
+  project: "monkaii"
+  title: "monkaii iv"
+  format: "EP"
+
+- cat: "LCC383"
+  project: "monkaii"
+  title: "monkaii v"
+  format: "EP"
+
+- cat: "LCC384"
+  project: "monkaii"
+  title: "monkaii vi"
+  format: "EP"
+
+- cat: "LCC385"
+  project: "monkaii"
+  title: "monkaii vii"
+  format: "EP"
+
+- cat: "LCC386"
+  project: "monkaii"
+  title: "monkaii viii"
+  format: "EP"
+
+- cat: "LCC387"
+  project: "monkaii"
+  title: "monkaii ix"
+  format: "EP"
+
+- cat: "LCC389"
+  project: "monkaii"
+  title: "monkaii x"
+  format: "EP"
+
+- cat: "LCC390"
+  project: "monkaii"
+  title: "monkaii xi"
+  format: "EP"
+
+- cat: "LCC391"
+  project: "monkaii"
+  title: "monkaii xii"
+  format: "EP"
+
+- cat: "LCC392"
+  project: "monkaii"
+  title: "monkaii xiii"
+  format: "EP"
+
+- cat: "LCC393"
+  project: "monkaii"
+  title: "monkaii xiv"
+  format: "EP"
+
+- cat: "LCC394"
+  project: "monkaii"
+  title: "monkaii xv"
+  format: "EP"
+
+- cat: "LCC395"
+  project: "monkaii"
+  title: "monkaii xvi"
+  format: "EP"
+
+- cat: "LCC396"
+  project: "monkaii"
+  title: "monkaii xvii"
+  format: "EP"
+
+- cat: "LCC397"
+  project: "monkaii"
+  title: "monkaii xviii"
+  format: "EP"
+
+- cat: "LCC398"
+  project: "monkaii"
+  title: "monkaii ixx"
+  format: "EP"
+
+- cat: "LCC399"
+  project: "monkaii"
+  title: "monkaii xx"
+  format: "EP"
+
+- cat: "LCC400"
+  project: "monkaii"
+  title: "monkaii xxi"
+  format: "EP"
+
+- cat: "LCC401"
+  project: "monkaii"
+  title: "monkaii xxii"
+  format: "EP"
+
+- cat: "LCC402"
+  project: "monkaii"
+  title: "monkaii xxiii"
+  format: "EP"
+
+- cat: "LCC403"
+  project: "monkaii"
+  title: "monkaii xxiv"
+  format: "EP"
+
+- cat: "LCC404"
+  project: "monkaii"
+  title: "monkaii xxv"
+  format: "EP"
+
+- cat: "LCC405"
+  project: "monkaii"
+  title: "monkaii xxvi"
+  format: "EP"
+
+- cat: "LCC406"
+  project: "monkaii"
+  title: "monkaii xxvii"
+  format: "EP"
+
+- cat: "LCC407"
+  project: "monkaii"
+  title: "monkaii xxviii"
+  format: "EP"
+
+- cat: "LCC408"
+  project: "monkaii"
+  title: "monkaii xxix"
+  format: "SI"
+
+- cat: "LCC409"
+  project: "monkaii"
+  title: "monkaii xxxi"
+  format: "EP"
+
+- cat: "LCC410"
+  project: "monkaii"
+  title: "monkaii xxxii"
+  format: "EP"
+
+- cat: "LCC411"
+  project: "monkaii"
+  title: "monkaii xxxiii"
+  format: "SI"
+
+- cat: "LCC412"
+  project: "monkaii"
+  title: "monkaii vii (LP)"
+  format: "LP"
+
+- cat: "LCC413"
+  project: "lainguisher"
+  title: "Process Divergence I"
+  format: "SI"
