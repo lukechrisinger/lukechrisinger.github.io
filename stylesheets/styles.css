@@ -1108,22 +1108,50 @@ a:hover, a:focus-visible {
   column-gap: 20px;
 }
 .mast > :not(.mast-reel) { grid-column: 1; }
-/* Sora loops: sixteen 1/3-speed GIFs (sorabackup 2025-11 … 2026-03); the inline script after .mast-reel
-   deals four per load (two under 700px), so only the dealt ones download, 2x GIFs; stills under reduced motion */
+/* Sora loops: twenty-three silent 1/3-speed loops, 216×392 at 10 fps, VP9 WebM first, x264 MP4 fallback
+   (sorabackup 2025-11 … 2026-04); the inline script after .mast-reel deals eight per load,
+   stacked 4×2 (four, 2×2, under 700px), so only the dealt ones download; stills under reduced motion */
 .mast-reel {
   grid-column: 2;
   grid-row: 1 / span 2;
   align-self: end;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
   gap: 6px;
 }
-.mast-reel img {
+.mast-reel img, .mast-reel video {
   display: block;
   width: auto;
-  height: clamp(96px, 14vw, 140px);
+  height: clamp(72px, 9vw, 120px);
+  aspect-ratio: 216 / 392;
+  object-fit: cover;
+  background: var(--rule);
+  pointer-events: none;
   border: 1px solid var(--rule);
 }
-@media (max-width: 699px) { .mast-reel picture:nth-child(n+3) { display: none; } }
+@media (max-width: 699px) {
+  .mast-reel { grid-template-columns: repeat(2, auto); gap: 4px; }
+  .mast-reel > :nth-child(n+5) { display: none; } /* dealt eight wide, then narrowed */
+}
+/* Noise Lab dust (Dust style, the user's export) over the reel: white specks on transparency,
+   a 2x tile that jumps between offsets like gate weave; strength follows the dealt bleed */
+.mast-reel { position: relative; }
+.mast-reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/images/dust.png") 0 0 / 240px 240px repeat;
+  opacity: calc(0.25 + var(--bled) / 140);
+  animation: dust 0.8s steps(1) infinite;
+}
+@keyframes dust {
+  0%   { background-position: 0 0; }
+  25%  { background-position: -97px 61px; }
+  50%  { background-position: 53px -113px; }
+  75%  { background-position: -151px -37px; }
+}
+@media (prefers-reduced-motion: reduce) { .mast-reel::after { animation: none; } }
 .mast-row {
   display: flex;
   flex-wrap: wrap;
