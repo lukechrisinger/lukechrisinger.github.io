@@ -1,4 +1,4 @@
-/* lukechrisinger.com — twenty-nine faces; every page load deals seven of them across seven roles.
+/* lukechrisinger.com — forty-two faces; every page load deals seven of them across seven roles.
    Roles (CSS variables, dealt by the inline script in each page's <head>, re-dealt by Shuffle):
      --hero wordmark · --display headings/nav/projects · --data numbers/body · --ui badges/meta
      --label section labels + column heads · --title release titles + filter · --pixel readouts
@@ -8,7 +8,12 @@
    Micro 5, Micro 5 Charted, Jacquarda Bastarda 9, Rubik Iso, Rubik Broken Fax, Jacquard 12,
    Jacquard 12 Charted, Jersey 25, Jersey 25 Charted, Major Mono Display (all static), Sono (wght, MONO pinned to 1),
    Anonymous Pro (400/700), Sometype Mono (wght 400–700), Lekton (400/700), Monofett, Odibee Sans,
-   Nova Flat, Iceberg (static). Twenty-two faces sit out each deal.
+   Nova Flat, Iceberg (static), Bitcount Grid Double (wght, slnt, CRSV, ELSH, ELXP; defaults),
+   TikTok Sans (opsz, wdth 75–150, wght 300–900), Press Start 2P (static),
+   Pixelify Sans (wght 400–700), Silkscreen (400/700), Handjet, Bitcount Prop Single, Doto (wght 100–900),
+   Geist Pixel (static), Bitcount (wght 100–900),
+   Coral Pixels (static), Bitcount Prop Double Ink (wght 100–900),
+   Sixtyfour (monochrome; BLED, SCAN). Thirty-seven faces sit out each deal.
    size-adjust normalises every face to ~0.6em per character, so any face fits any role.
    The CSS defaults below are the fallback deal when scripts are off. All self-hosted (SIL OFL 1.1). */
 @font-face {
@@ -337,6 +342,146 @@
   src: url("/fonts/Iceberg-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+@font-face {
+  font-family: "Bitcount Grid Double"; font-style: normal; font-weight: 100 900; font-display: swap; size-adjust: 100%;
+  src: url("/fonts/BitcountGridDouble-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bitcount Grid Double"; font-style: normal; font-weight: 100 900; font-display: swap; size-adjust: 100%;
+  src: url("/fonts/BitcountGridDouble-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "TikTok Sans"; font-style: normal; font-weight: 300 900; font-stretch: 75% 150%; font-display: swap; size-adjust: 111%;
+  src: url("/fonts/TikTokSans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "TikTok Sans"; font-style: normal; font-weight: 300 900; font-stretch: 75% 150%; font-display: swap; size-adjust: 111%;
+  src: url("/fonts/TikTokSans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Press Start 2P"; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 60%;
+  src: url("/fonts/PressStart2P-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Press Start 2P"; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 60%;
+  src: url("/fonts/PressStart2P-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Pixelify Sans"; font-style: normal; font-weight: 400 700; font-display: swap; size-adjust: 105%;
+  src: url("/fonts/PixelifySans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Pixelify Sans"; font-style: normal; font-weight: 400 700; font-display: swap; size-adjust: 105%;
+  src: url("/fonts/PixelifySans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Silkscreen"; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 82%;
+  src: url("/fonts/Silkscreen-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Silkscreen"; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 82%;
+  src: url("/fonts/Silkscreen-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Silkscreen"; font-style: normal; font-weight: 700; font-display: swap; size-adjust: 70%;
+  src: url("/fonts/Silkscreen-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Silkscreen"; font-style: normal; font-weight: 700; font-display: swap; size-adjust: 70%;
+  src: url("/fonts/Silkscreen-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Handjet"; font-style: normal; font-weight: 100 900; font-display: swap; size-adjust: 157%;
+  src: url("/fonts/Handjet-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Handjet"; font-style: normal; font-weight: 100 900; font-display: swap; size-adjust: 157%;
+  src: url("/fonts/Handjet-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bitcount Prop Single"; font-style: normal; font-weight: 100 900; font-display: swap; size-adjust: 97%;
+  src: url("/fonts/BitcountPropSingle-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bitcount Prop Single"; font-style: normal; font-weight: 100 900; font-display: swap; size-adjust: 97%;
+  src: url("/fonts/BitcountPropSingle-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Doto"; font-style: normal; font-weight: 100 900; font-display: swap; size-adjust: 100%;
+  src: url("/fonts/Doto-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Doto"; font-style: normal; font-weight: 100 900; font-display: swap; size-adjust: 100%;
+  src: url("/fonts/Doto-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist Pixel"; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 104%;
+  src: url("/fonts/GeistPixel-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist Pixel"; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 104%;
+  src: url("/fonts/GeistPixel-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bitcount"; font-style: normal; font-weight: 100 900; font-display: swap; size-adjust: 100%;
+  src: url("/fonts/Bitcount-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bitcount"; font-style: normal; font-weight: 100 900; font-display: swap; size-adjust: 100%;
+  src: url("/fonts/Bitcount-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Coral Pixels"; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 104%;
+  src: url("/fonts/CoralPixels-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Coral Pixels"; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 104%;
+  src: url("/fonts/CoralPixels-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bitcount Prop Double Ink"; font-style: normal; font-weight: 100 900; font-display: swap; size-adjust: 104%;
+  src: url("/fonts/BitcountPropDoubleInk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bitcount Prop Double Ink"; font-style: normal; font-weight: 100 900; font-display: swap; size-adjust: 104%;
+  src: url("/fonts/BitcountPropDoubleInk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Sixtyfour"; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 60%;
+  src: url("/fonts/SixtyfourMono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Sixtyfour"; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 60%;
+  src: url("/fonts/SixtyfourMono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 :root {
   color-scheme: light dark;
   --paper: #f4f2ec;
@@ -360,14 +505,20 @@
   --f-space: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
   /* roles (fallback deal; the head script overrides these inline with a random one) */
   --hero: var(--f-martian);
-  --display: var(--f-roboto);
+  --display: var(--f-workbench);
   --data: var(--f-jetbrains);
   --ui: var(--f-azeret);
   --label: var(--f-workbench);
   --title: var(--f-suse);
   --pixel: var(--f-sixtyfour);
-  /* CRT axes (Sixtyfour/Workbench): crisp in light mode, phosphor bleed + scanlines in dark */
-  --crt: "BLED" 0, "SCAN" 0, "XELA" 0, "YELA" 0;
+  /* Pseudo-broken display: Sixtyfour Convergence + Workbench carry the look in both themes.
+     Each deal rolls bleed (30–80), scanlines (20–80) and Sixtyfour's RGB divergence
+     (XELA/YELA ±25–100); these defaults are the no-script fallback. */
+  --bled: 35;
+  --scan: 25;
+  --xela: 0;
+  --yela: 0;
+  --crt: "BLED" var(--bled), "SCAN" var(--scan), "XELA" var(--xela), "YELA" var(--yela);
   --crt-palette: --crt-light;
   --measure: 1080px;
   /* weights: dark mode trims these, since light-on-dark text reads heavier */
@@ -392,7 +543,7 @@
     --w-body: 340;
     --w-strong: 460;
     --w-display: 640;
-    --crt: "BLED" 45, "SCAN" 35, "XELA" 0, "YELA" 0;
+    --bled: 45; --scan: 35;
     --crt-palette: --crt-dark;
   }
   :root:not([data-theme="light"]) body {
@@ -412,7 +563,7 @@
   --w-body: 340;
   --w-strong: 460;
   --w-display: 640;
-  --crt: "BLED" 45, "SCAN" 35, "XELA" 0, "YELA" 0;
+  --bled: 45; --scan: 35;
   --crt-palette: --crt-dark;
 }
 :root[data-theme="dark"] body {
@@ -469,7 +620,7 @@ body {
   line-height: 1.8;
   transition: font-variation-settings 400ms ease;
 }
-.mast:hover .meta { font-variation-settings: "BLED" 70, "SCAN" 60, "XELA" 0, "YELA" 0; }
+.mast:hover .meta { font-variation-settings: "BLED" 70, "SCAN" 60, "XELA" var(--xela), "YELA" var(--yela); }
 ::selection { background: var(--accent); color: var(--on-accent); }
 
 a {
