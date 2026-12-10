@@ -1108,7 +1108,7 @@ a:hover, a:focus-visible {
   column-gap: 20px;
 }
 .mast > :not(.mast-reel) { grid-column: 1; }
-/* Sora loops: nine 1/3-speed GIFs (sorabackup 2025-11 … 2026-03); the inline script after .mast-reel
+/* Sora loops: sixteen 1/3-speed GIFs (sorabackup 2025-11 … 2026-03); the inline script after .mast-reel
    deals four per load (two under 700px), so only the dealt ones download, 2x GIFs; stills under reduced motion */
 .mast-reel {
   grid-column: 2;
