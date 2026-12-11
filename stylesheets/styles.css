@@ -1342,25 +1342,7 @@ body { overflow-x: clip; } /* the 100vw pane must not add a sideways scroll; cli
   50%  { background-position: 53px -113px; }
   75%  { background-position: -151px -37px; }
 }
-/* The user's speck-and-scratch export (images/scratch-2.png, white on transparency) over the
-   reel as well: one sheet across all the tiles, so the long scratches run from clip to clip;
-   it hops between a few offsets, slower than the dust, like a print weaving in the gate */
-.mast-reel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: url("/images/scratch-2.png") -230px -110px / 960px auto repeat; /* half size, framed on the long scratches */
-  opacity: 1;
-  animation: scratch 2.4s steps(1) infinite;
-}
-@keyframes scratch {
-  0%   { background-position: -230px -110px; }
-  33%  { background-position: -236px -104px; }
-  66%  { background-position: -225px -115px; }
-}
-@media (prefers-reduced-motion: reduce) { .mast-reel::after, .mast-reel::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .mast-reel::after { animation: none; } }
 .mast-row {
   display: flex;
   flex-wrap: wrap;
