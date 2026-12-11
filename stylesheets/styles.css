@@ -1282,13 +1282,13 @@ a:hover, a:focus-visible {
     linear-gradient(to bottom, transparent 45%, color-mix(in srgb, var(--paper) 80%, transparent) 85%, var(--paper)),
     color-mix(in srgb, var(--paper) 14%, transparent);
 }
-/* The user's halftone (images/halftone-2.webp) over the frost: overlay blend, so its black
-   dots deepen and its white patches lift the stills. Static. */
+/* The user's fine, cloudy halftone (images/halftone-3.webp) over the frost: overlay blend,
+   so its dark banks deepen and its bright patches lift the stills. Static. */
 .mast-screen {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: url("/images/halftone-2.webp") center / cover no-repeat;
+  background: url("/images/halftone-3.webp") center / cover no-repeat;
   mix-blend-mode: overlay;
   opacity: 0.4;
 }
