@@ -1106,8 +1106,94 @@ a:hover, a:focus-visible {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 20px;
+  position: relative;
+  isolation: isolate;
 }
-.mast > :not(.mast-reel) { grid-column: 1; }
+.mast > :not(.mast-reel):not(.mast-glass) { grid-column: 1; }
+/* Glass backdrop: the same dealt clips as still-image slideshows (no extra video decoding), large,
+   doubled into a track that slides one set's width every 240 s, under a frosted, paper-tinted pane.
+   Full-bleed: it spans the viewport and runs up into the wrapper's top padding. */
+.mast-glass {
+  position: absolute;
+  z-index: -1;
+  top: -56px;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mast-glass-track {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  height: 100%;
+  animation: glass-slide 240s linear infinite;
+}
+/* Each tile is one dealt clip broken into five stills (images/stills/still-N-1…5.jpg, 432×784),
+   crossfading like a slideshow: 6 s each, 30 s round, every tile offset at random. */
+.mast-glass-track .still {
+  position: relative;
+  flex: none;
+  height: 130%;
+  aspect-ratio: 432 / 784;
+  margin-top: -8%;
+}
+.mast-glass-track .still img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: still 30s linear infinite;
+}
+@keyframes still {
+  0%   { opacity: 0; }
+  4%   { opacity: 1; }
+  24%  { opacity: 1; }
+  28%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mast-glass-track .still img { animation: none; }
+  .mast-glass-track .still img:first-child { opacity: 1; }
+}
+.mast-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(10px) saturate(1.25);
+  backdrop-filter: blur(10px) saturate(1.25);
+  background:
+    linear-gradient(to bottom, transparent 45%, color-mix(in srgb, var(--paper) 80%, transparent) 85%, var(--paper)),
+    color-mix(in srgb, var(--paper) 14%, transparent);
+}
+/* The user's speck-and-scratch texture over the pane (images/scratch.png: their black export,
+   turned into white on transparency, source in site-images/scratch-source.png). Static. */
+/* The user's second halftone (images/halftone-2.webp) between the frost and the specks:
+   overlay blend, so its black dots deepen and its white patches lift the stills. Static. */
+.mast-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("/images/halftone-2.webp") center / cover no-repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.4;
+}
+.mast-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: url("/images/scratch.png") center / cover no-repeat;
+  opacity: 0.7;
+}
+@keyframes glass-slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .mast-glass-track { animation: none; } }
+@media print { .mast-glass { display: none; } }
+body { overflow-x: clip; } /* the 100vw pane must not add a sideways scroll; clip keeps sticky headers working */
 /* Sora loops: twenty-three silent 1/3-speed loops, 216×392 at 10 fps, VP9 WebM first, x264 MP4 fallback
    (sorabackup 2025-11 … 2026-04); the inline script after .mast-reel deals eight per load,
    stacked 4×2 (four, 2×2, under 700px), so only the dealt ones download; stills under reduced motion */
