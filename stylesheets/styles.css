@@ -1322,7 +1322,7 @@ body { overflow-x: clip; } /* the 100vw pane must not add a sideways scroll; cli
   .mast-reel > :nth-child(n+5) { display: none; } /* dealt eight wide, then narrowed */
 }
 /* The user's stipple grain (images/stipple.webp; it replaced the Noise Lab dust) over the reel:
-   overlay blend at half size so the dots stay about a pixel, jumping between offsets like
+   hard-light blend at native size so the dots stay whole pixels, jumping between offsets like
    film grain; strength follows the dealt bleed */
 .mast-reel { position: relative; }
 .mast-reel::after {
@@ -1331,9 +1331,9 @@ body { overflow-x: clip; } /* the 100vw pane must not add a sideways scroll; cli
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: url("/images/stipple.webp") 0 0 / 750px auto repeat;
-  mix-blend-mode: overlay;
-  opacity: calc(0.35 + var(--bled) / 200);
+  background: url("/images/stipple.webp") 0 0 / 1500px auto repeat; /* native size: the dots must stay whole pixels to show on tiles this small */
+  mix-blend-mode: hard-light;
+  opacity: calc(0.28 + var(--bled) / 400);
   animation: dust 0.8s steps(1) infinite;
 }
 @keyframes dust {
@@ -1352,7 +1352,7 @@ body { overflow-x: clip; } /* the 100vw pane must not add a sideways scroll; cli
   z-index: 2;
   pointer-events: none;
   background: url("/images/scratch-2.png") -230px -110px / 960px auto repeat; /* half size, framed on the long scratches */
-  opacity: 0.8;
+  opacity: 1;
   animation: scratch 2.4s steps(1) infinite;
 }
 @keyframes scratch {
