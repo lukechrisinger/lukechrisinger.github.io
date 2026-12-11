@@ -8,6 +8,7 @@ layout: null
 {%- assign solo = site.data.releases | sort: "cat" | reverse -%}
 {%- assign collab = site.data.collaborations -%}
 {%- assign links = site.data.projects -%}
+{%- assign albums = site.data.album_urls -%}
 <!doctype html>
 <html lang="en">
 <head>
@@ -43,7 +44,7 @@ layout: null
 {%- assign prev = "" -%}
 {%- for r in solo -%}
 {%- assign url = links[r.project] %}
-<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="no">{{ r.cat }}</td><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td><td class="rel">{{ r.title | escape }}</td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
+<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="no">{{ r.cat }}</td><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td>{% assign album = albums[r.cat] %}<td class="rel">{% if album %}<a href="{{ album }}">{{ r.title | escape }}</a>{% else %}{{ r.title | escape }}{% endif %}</td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
 {%- assign prev = r.project -%}
 {%- endfor %}
 </tbody>
@@ -58,7 +59,7 @@ layout: null
 {%- assign prev = "" -%}
 {%- for r in collab -%}
 {%- assign url = links[r.project] %}
-<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td><td class="rel">{{ r.title | escape }}</td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
+<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td>{% assign album = albums[r.project][r.title] %}<td class="rel">{% if album %}<a href="{{ album }}">{{ r.title | escape }}</a>{% else %}{{ r.title | escape }}{% endif %}</td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
 {%- assign prev = r.project -%}
 {%- endfor %}
 </tbody>

@@ -1515,7 +1515,7 @@ table.releases {
 .releases tbody tr:hover { background: var(--row-hover); }
 .releases .no { width: 8ch; color: var(--muted); font-weight: 300; white-space: nowrap; }
 .releases .proj { width: 34%; font-weight: var(--w-strong); }
-.releases .proj a { text-decoration: none; }
+.releases .proj a, .releases .rel a { text-decoration: none; }
 .releases .fmt { width: 6ch; text-align: right; }
 .releases tr.repeat .proj { color: var(--muted); font-weight: 350; }
 .fmt span {
