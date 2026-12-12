@@ -1533,6 +1533,19 @@ table.releases {
 }
 .fmt .LP { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .fmt .SI { border-style: dashed; color: var(--muted); }
+.rel .lost {
+  margin-left: 0.6ch;
+  padding: 0 4px;
+  font-family: var(--ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px dotted currentColor;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
 .empty { padding: 28px 0; color: var(--muted); }
 
 /* ---------- link lists (solo / collaboration pages) ---------- */
