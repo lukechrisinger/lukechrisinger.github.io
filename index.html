@@ -28,45 +28,39 @@ layout: null
 <header class="mast">
 <div class="mast-glass" aria-hidden="true"><div class="mast-glass-track"></div><div class="mast-screen"></div></div>
 <h1 class="wordmark">Luke Chrisinger</h1>
-<div class="mast-row"><p class="meta">Catalogue {{ solo.last.cat }}–{{ solo.first.cat }}<br><span data-count="solo-table">{{ solo.size }}</span> releases · <span data-count="collab-table">{{ collab.size }}</span> collaborative</p><button type="button" class="shuffle" aria-label="Shuffle the fonts">Shuffle</button></div>
+<div class="mast-row"><p class="meta">Catalogue {{ solo.last.cat }}–{{ solo.first.cat }}<br>{{ solo.size }} releases · {{ collab.size }} collaborative</p><button type="button" class="shuffle" aria-label="Shuffle the fonts">Shuffle</button></div>
 <div class="mast-reel" aria-hidden="true"></div><script>(function(){var r=document.currentScript.previousElementSibling,n=[],i,j,t,h="";for(i=1;i<=23;i++)if(i!=17)n.push(i);for(i=n.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=n[i];n[i]=n[j];n[j]=t}for(i=0;i<(matchMedia("(max-width: 699px)").matches?4:8);i++)h+=matchMedia("(prefers-reduced-motion: reduce)").matches?'<img src="/images/sora-'+n[i]+'.png" width="216" height="392" alt="">':'<video poster="/images/sora-'+n[i]+'.png" width="216" height="392" autoplay muted loop playsinline disablepictureinpicture><source src="/images/sora-'+n[i]+'.webm" type="video/webm"><source src="/images/sora-'+n[i]+'.mp4" type="video/mp4"></video>';r.innerHTML=h;var g="",m=matchMedia("(max-width: 699px)").matches?4:8,k,b;for(i=0;i<m;i++){b=Math.random()*30;g+='<div class="still">';for(k=1;k<=5;k++)g+='<img src="/images/stills/still-'+n[i]+'-'+k+'.jpg" width="432" height="784" alt="" style="animation-delay:'+(k*6-30-b).toFixed(1)+'s">';g+='</div>'}document.querySelector(".mast-glass-track").innerHTML=g+g;document.querySelectorAll(".mast video").forEach(function(v){v.muted=true;var p=v.play();if(p)p.catch(function(){})})})()</script>
 </header>
 <nav class="nav" aria-label="Site">
-<section><span class="label">Music</span><ul><li><a href="/solo/">Solo</a></li><li><a href="/collaboration/">Collaboration</a></li><li><a href="https://www.flowmusic.app/lainguisher">Flow/Lyria</a></li><li><a href="/lost/">Lost</a></li></ul></section>
+<section><span class="label">Music</span><ul><li><a href="/solo/">Solo</a></li><li><a href="/collaboration/">Collaboration</a></li><li><a href="https://www.flowmusic.app/lainguisher">Flow/Lyria</a></li></ul></section>
 <section><span class="label">Social</span><ul><li><a href="https://www.instagram.com/lukechrisinger">Instagram</a></li><li><a href="https://www.youtube.com/user/TheLukeChrisinger">YouTube</a></li><li><a href="https://twitter.com/lukechrisinger">Twitter</a></li><li><a href="mailto:info@lukechrisinger.com">Mail</a></li></ul></section>
 </nav>
 <main>
 <section class="catalogue" aria-labelledby="h-solo">
-<div class="cat-head"><h2 id="h-solo">Releases<button type="button" class="order" data-table="solo-table" aria-pressed="false" title="Reverse the order">newest first <span aria-hidden="true">↓</span></button></h2><label class="filter">Filter <input type="search" data-table="solo-table" placeholder="project, release, LCC…" autocomplete="off" spellcheck="false"><output data-for="solo-table">{{ solo.size }}</output></label></div>
+<div class="cat-head"><h2 id="h-solo">Releases<button type="button" class="order" data-table="solo-table" aria-pressed="false" title="Reverse the order">newest first <span aria-hidden="true">↓</span></button><button type="button" class="order avail" data-table="solo-table" aria-pressed="false" title="Sort available releases and Lost ones apart">in order <span aria-hidden="true">⇅</span></button></h2><label class="filter">Filter <input type="search" data-table="solo-table" placeholder="project, release, LCC…" autocomplete="off" spellcheck="false"><output data-for="solo-table">{{ solo.size }}</output></label></div>
 <table class="releases" id="solo-table">
 <thead><tr><th class="no">No.</th><th class="proj">Solo project</th><th class="rel">Release</th><th class="fmt">Fmt</th></tr></thead>
 <tbody>
 {%- assign prev = "" -%}
 {%- for r in solo -%}
-{%- assign url = links[r.project] -%}
-{%- assign album = albums[r.cat] -%}
-{%- if album %}
-<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="no">{{ r.cat }}</td><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td><td class="rel"><a href="{{ album }}">{{ r.title | escape }}</a></td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
+{%- assign url = links[r.project] %}
+<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="no">{{ r.cat }}</td><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td>{% assign album = albums[r.cat] %}<td class="rel">{% if album %}<a href="{{ album }}">{{ r.title | escape }}</a>{% else %}{{ r.title | escape }} <span class="lost" title="No surviving page">Lost</span>{% endif %}</td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
 {%- assign prev = r.project -%}
-{%- endif -%}
 {%- endfor %}
 </tbody>
 </table>
 <p class="empty" hidden>Nothing matches.</p>
 </section>
 <section class="catalogue" aria-labelledby="h-collab">
-<div class="cat-head"><h2 id="h-collab">Collaborative releases</h2><label class="filter">Filter <input type="search" data-table="collab-table" placeholder="project, release…" autocomplete="off" spellcheck="false"><output data-for="collab-table">{{ collab.size }}</output></label></div>
+<div class="cat-head"><h2 id="h-collab">Collaborative releases<button type="button" class="order avail" data-table="collab-table" aria-pressed="false" title="Sort available releases and Lost ones apart">in order <span aria-hidden="true">⇅</span></button></h2><label class="filter">Filter <input type="search" data-table="collab-table" placeholder="project, release…" autocomplete="off" spellcheck="false"><output data-for="collab-table">{{ collab.size }}</output></label></div>
 <table class="releases collab" id="collab-table">
 <thead><tr><th class="proj">Project / band</th><th class="rel">Release</th><th class="fmt">Fmt</th></tr></thead>
 <tbody>
 {%- assign prev = "" -%}
 {%- for r in collab -%}
-{%- assign url = links[r.project] -%}
-{%- assign album = albums[r.project][r.title] -%}
-{%- if album %}
-<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td><td class="rel"><a href="{{ album }}">{{ r.title | escape }}</a></td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
+{%- assign url = links[r.project] %}
+<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td>{% assign album = albums[r.project][r.title] %}<td class="rel">{% if album %}<a href="{{ album }}">{{ r.title | escape }}</a>{% else %}{{ r.title | escape }} <span class="lost" title="No surviving page">Lost</span>{% endif %}</td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
 {%- assign prev = r.project -%}
-{%- endif -%}
 {%- endfor %}
 </tbody>
 </table>
@@ -82,8 +76,6 @@ document.querySelectorAll('.filter input').forEach(function (input) {
   var rows = Array.prototype.slice.call(table.tBodies[0].rows);
   var empty = table.parentNode.querySelector('.empty');
   rows.forEach(function (r) { r._t = r.textContent.toLowerCase().replace(/\s+/g, ' '); });
-  out.value = rows.length;
-  document.querySelectorAll('[data-count="' + input.dataset.table + '"]').forEach(function (s) { s.textContent = rows.length; });
   input.addEventListener('input', function () {
     var q = input.value.trim().toLowerCase(), n = 0;
     rows.forEach(function (r) { var hit = !q || r._t.indexOf(q) > -1; r.hidden = !hit; if (hit) n++; });
@@ -91,18 +83,22 @@ document.querySelectorAll('.filter input').forEach(function (input) {
     empty.hidden = n > 0;
   });
 });
-// Row order per table: catalogue order, newest or oldest first. Lost releases live in their own table below.
-// Each row keeps its catalogue index, so either order can be rebuilt; repeated project names are re-marked after.
+// Row order per table: catalogue order (newest/oldest first) and an available/Lost sort on top of it.
+// Each row keeps its catalogue index, so every state can be rebuilt; repeated project names are re-marked after.
+var AVAIL = [['in order ', '⇅'], ['available first ', '●'], ['Lost first ', '○']];
 function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 document.querySelectorAll('table.releases').forEach(function (table) {
   var body = table.tBodies[0];
   var rows = Array.prototype.slice.call(body.rows);
-  rows.forEach(function (r, i) { r._i = i; });
-  var state = { oldest: false };
+  rows.forEach(function (r, i) { r._i = i; r._lost = !!r.querySelector('.lost'); });
+  var state = { oldest: false, avail: 0 };
   table._render = function () {
     var dir = state.oldest ? -1 : 1;
-    rows.slice().sort(function (a, b) { return (a._i - b._i) * dir; }).forEach(function (r) { body.appendChild(r); });
+    rows.slice().sort(function (a, b) {
+      if (state.avail && a._lost !== b._lost) return (a._lost ? 1 : -1) * (state.avail === 1 ? 1 : -1);
+      return (a._i - b._i) * dir;
+    }).forEach(function (r) { body.appendChild(r); });
     var prev = null;
     Array.prototype.forEach.call(body.rows, function (r) {
       var p = r.querySelector('td.proj').textContent;
@@ -112,7 +108,7 @@ document.querySelectorAll('table.releases').forEach(function (table) {
   };
   table._state = state;
 });
-document.querySelectorAll('button.order').forEach(function (btn) {
+document.querySelectorAll('button.order:not(.avail)').forEach(function (btn) {
   var table = document.getElementById(btn.dataset.table);
   function apply(oldest) {
     table._state.oldest = oldest;
@@ -124,6 +120,20 @@ document.querySelectorAll('button.order').forEach(function (btn) {
   }
   if (load('lcOrder') === 'oldest') apply(true);
   btn.addEventListener('click', function () { apply(btn.getAttribute('aria-pressed') !== 'true'); });
+});
+document.querySelectorAll('button.avail').forEach(function (btn) {
+  var table = document.getElementById(btn.dataset.table), key = 'lcAvail-' + btn.dataset.table;
+  function apply(n) {
+    table._state.avail = n;
+    table._render();
+    btn.setAttribute('aria-pressed', n ? 'true' : 'false');
+    btn.firstChild.nodeValue = AVAIL[n][0];
+    btn.lastChild.textContent = AVAIL[n][1];
+    store(key, String(n));
+  }
+  var saved = parseInt(load(key), 10);
+  if (saved === 1 || saved === 2) apply(saved);
+  btn.addEventListener('click', function () { apply((table._state.avail + 1) % 3); });
 });
 </script>
 </body>
