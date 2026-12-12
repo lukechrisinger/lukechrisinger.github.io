@@ -37,7 +37,7 @@ layout: null
 </nav>
 <main>
 <section class="catalogue" aria-labelledby="h-solo">
-<div class="cat-head"><h2 id="h-solo">Releases<button type="button" class="order" data-table="solo-table" aria-pressed="false" title="Reverse the order">newest first <span aria-hidden="true">↓</span></button></h2><label class="filter">Filter <input type="search" data-table="solo-table" placeholder="project, release, LCC…" autocomplete="off" spellcheck="false"><output data-for="solo-table">{{ solo.size }}</output></label></div>
+<div class="cat-head"><h2 id="h-solo">Releases<button type="button" class="order" data-table="solo-table" aria-pressed="false" title="Reverse the order">newest first <span aria-hidden="true">↓</span></button><button type="button" class="order avail" data-table="solo-table" aria-pressed="false" title="Sort available releases and Lost ones apart">in order <span aria-hidden="true">⇅</span></button></h2><label class="filter">Filter <input type="search" data-table="solo-table" placeholder="project, release, LCC…" autocomplete="off" spellcheck="false"><output data-for="solo-table">{{ solo.size }}</output></label></div>
 <table class="releases" id="solo-table">
 <thead><tr><th class="no">No.</th><th class="proj">Solo project</th><th class="rel">Release</th><th class="fmt">Fmt</th></tr></thead>
 <tbody>
@@ -52,7 +52,7 @@ layout: null
 <p class="empty" hidden>Nothing matches.</p>
 </section>
 <section class="catalogue" aria-labelledby="h-collab">
-<div class="cat-head"><h2 id="h-collab">Collaborative releases</h2><label class="filter">Filter <input type="search" data-table="collab-table" placeholder="project, release…" autocomplete="off" spellcheck="false"><output data-for="collab-table">{{ collab.size }}</output></label></div>
+<div class="cat-head"><h2 id="h-collab">Collaborative releases<button type="button" class="order avail" data-table="collab-table" aria-pressed="false" title="Sort available releases and Lost ones apart">in order <span aria-hidden="true">⇅</span></button></h2><label class="filter">Filter <input type="search" data-table="collab-table" placeholder="project, release…" autocomplete="off" spellcheck="false"><output data-for="collab-table">{{ collab.size }}</output></label></div>
 <table class="releases collab" id="collab-table">
 <thead><tr><th class="proj">Project / band</th><th class="rel">Release</th><th class="fmt">Fmt</th></tr></thead>
 <tbody>
@@ -83,28 +83,57 @@ document.querySelectorAll('.filter input').forEach(function (input) {
     empty.hidden = n > 0;
   });
 });
-// Newest/oldest toggle: reverses the rows, then re-marks repeated project names for the new order.
-document.querySelectorAll('button.order').forEach(function (btn) {
-  var body = document.getElementById(btn.dataset.table).tBodies[0];
-  function apply(oldest) {
-    var rows = Array.prototype.slice.call(body.rows);
-    var newestNow = rows.length > 1 && rows[0].cells[0].textContent > rows[rows.length - 1].cells[0].textContent;
-    if (newestNow === oldest) { rows.reverse(); rows.forEach(function (r) { body.appendChild(r); }); }
+// Row order per table: catalogue order (newest/oldest first) and an available/Lost sort on top of it.
+// Each row keeps its catalogue index, so every state can be rebuilt; repeated project names are re-marked after.
+var AVAIL = [['in order ', '⇅'], ['available first ', '●'], ['Lost first ', '○']];
+function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+document.querySelectorAll('table.releases').forEach(function (table) {
+  var body = table.tBodies[0];
+  var rows = Array.prototype.slice.call(body.rows);
+  rows.forEach(function (r, i) { r._i = i; r._lost = !!r.querySelector('.lost'); });
+  var state = { oldest: false, avail: 0 };
+  table._render = function () {
+    var dir = state.oldest ? -1 : 1;
+    rows.slice().sort(function (a, b) {
+      if (state.avail && a._lost !== b._lost) return (a._lost ? 1 : -1) * (state.avail === 1 ? 1 : -1);
+      return (a._i - b._i) * dir;
+    }).forEach(function (r) { body.appendChild(r); });
     var prev = null;
     Array.prototype.forEach.call(body.rows, function (r) {
       var p = r.querySelector('td.proj').textContent;
       r.classList.toggle('repeat', p === prev);
       prev = p;
     });
+  };
+  table._state = state;
+});
+document.querySelectorAll('button.order:not(.avail)').forEach(function (btn) {
+  var table = document.getElementById(btn.dataset.table);
+  function apply(oldest) {
+    table._state.oldest = oldest;
+    table._render();
     btn.setAttribute('aria-pressed', oldest ? 'true' : 'false');
     btn.firstChild.nodeValue = oldest ? 'oldest first ' : 'newest first ';
     btn.lastChild.textContent = oldest ? '↑' : '↓';
-    try { localStorage.setItem('lcOrder', oldest ? 'oldest' : 'newest'); } catch (e) {}
+    store('lcOrder', oldest ? 'oldest' : 'newest');
   }
-  var saved = null;
-  try { saved = localStorage.getItem('lcOrder'); } catch (e) {}
-  if (saved === 'oldest') apply(true);
+  if (load('lcOrder') === 'oldest') apply(true);
   btn.addEventListener('click', function () { apply(btn.getAttribute('aria-pressed') !== 'true'); });
+});
+document.querySelectorAll('button.avail').forEach(function (btn) {
+  var table = document.getElementById(btn.dataset.table), key = 'lcAvail-' + btn.dataset.table;
+  function apply(n) {
+    table._state.avail = n;
+    table._render();
+    btn.setAttribute('aria-pressed', n ? 'true' : 'false');
+    btn.firstChild.nodeValue = AVAIL[n][0];
+    btn.lastChild.textContent = AVAIL[n][1];
+    store(key, String(n));
+  }
+  var saved = parseInt(load(key), 10);
+  if (saved === 1 || saved === 2) apply(saved);
+  btn.addEventListener('click', function () { apply((table._state.avail + 1) % 3); });
 });
 </script>
 </body>

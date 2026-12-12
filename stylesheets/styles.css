@@ -1465,6 +1465,9 @@ body { overflow-x: clip; } /* the 100vw pane must not add a sideways scroll; cli
 }
 .cat-head h2 .order span { display: inline-block; margin-left: 2px; color: var(--ink); font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 600; line-height: 1; } /* some dealt faces lack the arrows */
 .cat-head h2 .order:hover, .cat-head h2 .order:focus-visible { color: var(--ink); border-color: var(--rule); outline: none; }
+.cat-head h2 .order + .avail { margin-left: 2px; }
+.cat-head h2 .avail[aria-pressed="true"] { color: var(--ink); }
+.cat-head h2 .avail span { font-size: 12px; }
 
 .filter {
   display: flex;
