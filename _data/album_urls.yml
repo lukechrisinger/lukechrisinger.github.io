@@ -1,6 +1,19 @@
 # Album page for each release, matched from the projects' Bandcamp discographies (2026-12-11).
 # Solo releases by LCC number; collaborations under their project, by title. Releases without an album page are left out.
 
+LCC008: "https://lukechrisingeranticanon.bandcamp.com/album/a-tragedy-in-four-parts"
+LCC009: "https://lukechrisingeranticanon.bandcamp.com/album/mathematician-in-green"
+LCC024: "https://lukechrisingeranticanon.bandcamp.com/album/sermon-on-fasting"
+LCC025: "https://lukechrisingeranticanon.bandcamp.com/album/untitled-sermon"
+LCC026: "https://lukechrisingeranticanon.bandcamp.com/album/sermon-portrait-of-god"
+LCC029: "https://lukechrisingeranticanon.bandcamp.com/album/ten-disciples-3"
+LCC030: "https://lukechrisingeranticanon.bandcamp.com/album/ten-disciples-5"
+LCC034: "https://lukechrisingeranticanon.bandcamp.com/album/mor-tem"
+LCC035: "https://lukechrisingeranticanon.bandcamp.com/album/blue-dot"
+LCC036: "https://lukechrisingeranticanon.bandcamp.com/album/caverns"
+LCC037: "https://lukechrisingeranticanon.bandcamp.com/album/e-n-e-r-i"
+LCC038: "https://lukechrisingeranticanon.bandcamp.com/album/the-death-of-strangers"
+LCC039: "https://lukechrisingeranticanon.bandcamp.com/album/babylon"
 LCC045: "https://milesolender.bandcamp.com/album/obstruction"
 LCC046: "https://milesolender.bandcamp.com/album/fracture"
 LCC047: "https://iliacsuite.bandcamp.com/album/the-death-of-john-in-four-parts"

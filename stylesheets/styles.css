@@ -1334,7 +1334,7 @@ body { overflow-x: clip; } /* the 100vw pane must not add a sideways scroll; cli
   background: url("/images/stipple.webp") 0 0 / 1500px auto repeat; /* native size: the dots must stay whole pixels to show on tiles this small */
   mix-blend-mode: hard-light;
   opacity: 0.05;
-  animation: dust 0.8s steps(1) infinite;
+  animation: dust 3.2s steps(1) infinite; /* slowed 4x (was 0.8s): each offset holds 0.8s */
 }
 @keyframes dust {
   0%   { background-position: 0 0; }
