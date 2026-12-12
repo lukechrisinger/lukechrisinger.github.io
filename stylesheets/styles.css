@@ -1465,9 +1465,6 @@ body { overflow-x: clip; } /* the 100vw pane must not add a sideways scroll; cli
 }
 .cat-head h2 .order span { display: inline-block; margin-left: 2px; color: var(--ink); font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 600; line-height: 1; } /* some dealt faces lack the arrows */
 .cat-head h2 .order:hover, .cat-head h2 .order:focus-visible { color: var(--ink); border-color: var(--rule); outline: none; }
-.cat-head h2 .order + .avail { margin-left: 2px; }
-.cat-head h2 .avail[aria-pressed="true"] { color: var(--ink); }
-.cat-head h2 .avail span { font-size: 12px; }
 
 .filter {
   display: flex;
@@ -1536,18 +1533,40 @@ table.releases {
 }
 .fmt .LP { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .fmt .SI { border-style: dashed; color: var(--muted); }
-.rel .lost {
-  margin-left: 0.6ch;
-  padding: 0 4px;
-  font-family: var(--ui);
-  font-size: 10px;
+/* Lost: releases with no surviving page, listed apart below the catalogue */
+.releases.lost .rel { color: var(--muted); }
+.releases.lost tbody tr { border-bottom-style: dotted; }
+.releases.lost td { border-bottom-style: dotted; }
+.cat-head h2 small a { color: inherit; }
+
+/* ---------- /lost/: each Lost release as an empty shared folder ---------- */
+.folders { margin-top: 40px; }
+.folders > p:first-child { color: var(--muted); margin: 0 0 28px; }
+.folders h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 12px 6px;
+  font-family: var(--display);
+  font-size: 17px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  border-top: 1px solid var(--rule-strong);
+}
+.folders h2::before { content: "\1F4C1\FE0E"; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; color: var(--muted); } /* folder glyph; system face, dealt faces lack it */
+.folders h2 + p { margin: 0; padding: 0 12px 10px 37px; font-family: var(--ui); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
+.folders blockquote {
+  margin: 0 12px 26px 37px;
+  padding: 18px 14px;
+  border: 1px dashed var(--rule-strong);
   color: var(--muted);
-  border: 1px dotted currentColor;
-  vertical-align: 0.1em;
-  white-space: nowrap;
+  font-family: var(--ui);
+  font-size: 13px;
+  text-align: center;
+}
+.folders blockquote p { margin: 0; }
+@media (max-width: 699px) {
+  .folders h2 + p, .folders blockquote { margin-left: 0; padding-left: 12px; }
 }
 .empty { padding: 28px 0; color: var(--muted); }
 
