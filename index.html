@@ -28,11 +28,11 @@ layout: null
 <header class="mast">
 <div class="mast-glass" aria-hidden="true"><div class="mast-glass-track"></div><div class="mast-screen"></div></div>
 <h1 class="wordmark">Luke Chrisinger</h1>
-<div class="mast-row"><p class="meta">Catalogue {{ solo.last.cat }}–{{ solo.first.cat }}<br>{{ solo.size }} releases · {{ collab.size }} collaborative</p><button type="button" class="shuffle" aria-label="Shuffle the fonts">Shuffle</button></div>
+<div class="mast-row"><p class="meta">Catalogue {{ solo.last.cat }}–{{ solo.first.cat }}<br><span data-count="solo-table">{{ solo.size }}</span> releases · <span data-count="collab-table">{{ collab.size }}</span> collaborative</p><button type="button" class="shuffle" aria-label="Shuffle the fonts">Shuffle</button></div>
 <div class="mast-reel" aria-hidden="true"></div><script>(function(){var r=document.currentScript.previousElementSibling,n=[],i,j,t,h="";for(i=1;i<=23;i++)if(i!=17)n.push(i);for(i=n.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=n[i];n[i]=n[j];n[j]=t}for(i=0;i<(matchMedia("(max-width: 699px)").matches?4:8);i++)h+=matchMedia("(prefers-reduced-motion: reduce)").matches?'<img src="/images/sora-'+n[i]+'.png" width="216" height="392" alt="">':'<video poster="/images/sora-'+n[i]+'.png" width="216" height="392" autoplay muted loop playsinline disablepictureinpicture><source src="/images/sora-'+n[i]+'.webm" type="video/webm"><source src="/images/sora-'+n[i]+'.mp4" type="video/mp4"></video>';r.innerHTML=h;var g="",m=matchMedia("(max-width: 699px)").matches?4:8,k,b;for(i=0;i<m;i++){b=Math.random()*30;g+='<div class="still">';for(k=1;k<=5;k++)g+='<img src="/images/stills/still-'+n[i]+'-'+k+'.jpg" width="432" height="784" alt="" style="animation-delay:'+(k*6-30-b).toFixed(1)+'s">';g+='</div>'}document.querySelector(".mast-glass-track").innerHTML=g+g;document.querySelectorAll(".mast video").forEach(function(v){v.muted=true;var p=v.play();if(p)p.catch(function(){})})})()</script>
 </header>
 <nav class="nav" aria-label="Site">
-<section><span class="label">Music</span><ul><li><a href="/solo/">Solo</a></li><li><a href="/collaboration/">Collaboration</a></li><li><a href="https://www.flowmusic.app/lainguisher">Flow/Lyria</a></li></ul></section>
+<section><span class="label">Music</span><ul><li><a href="/solo/">Solo</a></li><li><a href="/collaboration/">Collaboration</a></li><li><a href="https://www.flowmusic.app/lainguisher">Flow/Lyria</a></li><li><a href="/lost/">Lost</a></li></ul></section>
 <section><span class="label">Social</span><ul><li><a href="https://www.instagram.com/lukechrisinger">Instagram</a></li><li><a href="https://www.youtube.com/user/TheLukeChrisinger">YouTube</a></li><li><a href="https://twitter.com/lukechrisinger">Twitter</a></li><li><a href="mailto:info@lukechrisinger.com">Mail</a></li></ul></section>
 </nav>
 <main>
@@ -72,32 +72,6 @@ layout: null
 </table>
 <p class="empty" hidden>Nothing matches.</p>
 </section>
-<section class="catalogue lost-list" aria-labelledby="h-lost">
-<div class="cat-head"><h2 id="h-lost">Lost <small>no surviving page · <a href="/lost/">as folders</a></small></h2><label class="filter">Filter <input type="search" data-table="lost-table" placeholder="project, release, LCC…" autocomplete="off" spellcheck="false"><output data-for="lost-table"></output></label></div>
-<table class="releases lost" id="lost-table">
-<thead><tr><th class="no">No.</th><th class="proj">Project</th><th class="rel">Release</th><th class="fmt">Fmt</th></tr></thead>
-<tbody>
-{%- assign prev = "" -%}
-{%- for r in solo -%}
-{%- assign album = albums[r.cat] -%}
-{%- if album -%}{%- else -%}
-{%- assign url = links[r.project] %}
-<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="no">{{ r.cat }}</td><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td><td class="rel">{{ r.title | escape }}</td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
-{%- assign prev = r.project -%}
-{%- endif -%}
-{%- endfor -%}
-{%- for r in collab -%}
-{%- assign album = albums[r.project][r.title] -%}
-{%- if album -%}{%- else -%}
-{%- assign url = links[r.project] %}
-<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="no">collab</td><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td><td class="rel">{{ r.title | escape }}</td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
-{%- assign prev = r.project -%}
-{%- endif -%}
-{%- endfor %}
-</tbody>
-</table>
-<p class="empty" hidden>Nothing matches.</p>
-</section>
 </main>
 <footer class="foot"><span>lukechrisinger.com</span><span class="typeset-credit">Set in ninety-six faces: a pseudo-broken display: the name and readouts in Sixtyfour Convergence, headings and labels in Workbench, three more dealt at random</span></footer>
 </div>
@@ -109,6 +83,7 @@ document.querySelectorAll('.filter input').forEach(function (input) {
   var empty = table.parentNode.querySelector('.empty');
   rows.forEach(function (r) { r._t = r.textContent.toLowerCase().replace(/\s+/g, ' '); });
   out.value = rows.length;
+  document.querySelectorAll('[data-count="' + input.dataset.table + '"]').forEach(function (s) { s.textContent = rows.length; });
   input.addEventListener('input', function () {
     var q = input.value.trim().toLowerCase(), n = 0;
     rows.forEach(function (r) { var hit = !q || r._t.indexOf(q) > -1; r.hidden = !hit; if (hit) n++; });

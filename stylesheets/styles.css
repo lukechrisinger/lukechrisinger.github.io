@@ -1533,41 +1533,27 @@ table.releases {
 }
 .fmt .LP { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .fmt .SI { border-style: dashed; color: var(--muted); }
-/* Lost: releases with no surviving page, listed apart below the catalogue */
-.releases.lost .rel { color: var(--muted); }
-.releases.lost tbody tr { border-bottom-style: dotted; }
-.releases.lost td { border-bottom-style: dotted; }
-.cat-head h2 small a { color: inherit; }
-
-/* ---------- /lost/: each Lost release as an empty shared folder ---------- */
-.folders { margin-top: 40px; }
-.folders > p:first-child { color: var(--muted); margin: 0 0 28px; }
-.folders h2 {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin: 0;
-  padding: 14px 12px 6px;
-  font-family: var(--display);
-  font-size: 17px;
-  font-weight: 600;
-  border-top: 1px solid var(--rule-strong);
-}
-.folders h2::before { content: "\1F4C1\FE0E"; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; color: var(--muted); } /* folder glyph; system face, dealt faces lack it */
-.folders h2 + p { margin: 0; padding: 0 12px 10px 37px; font-family: var(--ui); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
-.folders blockquote {
-  margin: 0 12px 26px 37px;
-  padding: 18px 14px;
-  border: 1px dashed var(--rule-strong);
+/* ---------- /lost/: releases with no surviving page (a Markdown table, so no classes) ---------- */
+.lost-page { margin-top: 40px; }
+.lost-page table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.lost-page th {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  text-align: left;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
   color: var(--muted);
-  font-family: var(--ui);
-  font-size: 13px;
-  text-align: center;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--rule-strong);
 }
-.folders blockquote p { margin: 0; }
-@media (max-width: 699px) {
-  .folders h2 + p, .folders blockquote { margin-left: 0; padding-left: 12px; }
-}
+.lost-page td { padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.lost-page tbody tr:hover { background: var(--row-hover); }
+.lost-page td:nth-child(1) { width: 8ch; color: var(--muted); font-weight: 300; white-space: nowrap; }
+.lost-page td:nth-child(2) { width: 34%; font-family: var(--display); font-weight: var(--w-strong); }
+.lost-page th:nth-child(4), .lost-page td:nth-child(4) { width: 6ch; text-align: right; font-family: var(--ui); font-size: 11px; }
 .empty { padding: 28px 0; color: var(--muted); }
 
 /* ---------- link lists (solo / collaboration pages) ---------- */
@@ -1623,6 +1609,20 @@ footer.foot {
   .releases .proj { grid-area: proj; }
   .releases .rel { grid-area: rel; }
   .releases.collab tr { grid-template-areas: "proj fmt" "rel rel"; }
+  .lost-page thead { display: none; }
+  .lost-page tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "no fmt" "proj proj" "rel rel";
+    gap: 2px 12px;
+    padding: 10px 2px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .lost-page td { padding: 0; border: 0; width: auto !important; }
+  .lost-page td:nth-child(1) { grid-area: no; font-size: 12px; }
+  .lost-page td:nth-child(2) { grid-area: proj; }
+  .lost-page td:nth-child(3) { grid-area: rel; }
+  .lost-page td:nth-child(4) { grid-area: fmt; }
   .projects a { grid-template-columns: 3ch 1fr auto; gap: 10px; }
   footer.foot { flex-direction: column; }
 }
