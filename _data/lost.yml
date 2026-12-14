@@ -1,0 +1,198 @@
+# Solo releases with no surviving page (Lost in the Dropbox purge), listed on /lost/ in this order.
+# They sit outside the LCC canon, so they carry no catalogue number; "was" keeps the old one for reference.
+# If one resurfaces: add it to releases.yml with the next LCC number (tools/add-release.py), give it a link in album_urls.yml, and delete it here.
+
+- was: "LCC060"
+  project: "Iliac Suite"
+  title: "11 Roman Soldiers Occupying a Graveyard"
+  format: "LP"
+
+- was: "LCC058"
+  project: "Iliac Suite"
+  title: "13 Years of Autonomy"
+  format: "LP"
+
+- was: "LCC055"
+  project: "Iliac Suite"
+  title: "Two Orange Men Building a Hen"
+  format: "LP"
+
+- was: "LCC053"
+  project: "Iliac Suite"
+  title: "Input-Output"
+  format: "LP"
+
+- was: "LCC052"
+  project: "Iliac Suite"
+  title: "Ambient Boring More Noise Frequenting"
+  format: "LP"
+
+- was: "LCC051"
+  project: "Iliac Suite"
+  title: "One-Zero-Four-Six-Nine-Seven"
+  format: "LP"
+
+- was: "LCC050"
+  project: "Iliac Suite"
+  title: "Chimes"
+  format: "LP"
+
+- was: "LCC049"
+  project: "Iliac Suite"
+  title: "End of the Era"
+  format: "LP"
+
+- was: "LCC044"
+  project: "Miles Olender"
+  title: "Demitasse (or Today in Two Parts)"
+  format: "2 x LP"
+
+- was: "LCC043"
+  project: "Miles Olender"
+  title: "Man Underground"
+  format: "LP"
+
+- was: "LCC042"
+  project: "Luke Chrisinger"
+  title: "London Bridge"
+  format: "SI"
+
+- was: "LCC041"
+  project: "Luke Chrisinger"
+  title: "Treason"
+  format: "EP"
+
+- was: "LCC040"
+  project: "Luke Chrisinger"
+  title: "Once Night Now Sun"
+  format: "SI"
+
+- was: "LCC033"
+  project: "Luke Chrisinger"
+  title: "Adiaphane"
+  format: "LP"
+
+- was: "LCC032"
+  project: "Luke Chrisinger"
+  title: "C"
+  format: "LP"
+
+- was: "LCC031"
+  project: "Luke Chrisinger"
+  title: "L/R"
+  format: "LP"
+
+- was: "LCC028"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples 2"
+  format: "LP"
+
+- was: "LCC027"
+  project: "Luke Chrisinger"
+  title: "Split-Second Transcendence Within the Limits of the Present"
+  format: "LP"
+
+- was: "LCC023"
+  project: "Luke Chrisinger"
+  title: "Music for a Text"
+  format: "LP"
+
+- was: "LCC022"
+  project: "Luke Chrisinger"
+  title: "Untitled Two Song EP"
+  format: "EP"
+
+- was: "LCC021"
+  project: "Luke Chrisinger"
+  title: "The Stars Burn Slowly"
+  format: "EP"
+
+- was: "LCC020"
+  project: "Luke Chrisinger"
+  title: "Machinations"
+  format: "2 x LP"
+
+- was: "LCC019"
+  project: "Luke Chrisinger"
+  title: "Holy Ghost"
+  format: "LP"
+
+- was: "LCC018"
+  project: "Luke Chrisinger"
+  title: "Son"
+  format: "LP"
+
+- was: "LCC017"
+  project: "Luke Chrisinger"
+  title: "Father"
+  format: "LP"
+
+- was: "LCC016"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples - 10"
+  format: "LP"
+
+- was: "LCC015"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples - 8"
+  format: "LP"
+
+- was: "LCC014"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples - 7"
+  format: "LP"
+
+- was: "LCC013"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples - 6"
+  format: "LP"
+
+- was: "LCC012"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples - 4"
+  format: "LP"
+
+- was: "LCC011"
+  project: "Luke Chrisinger"
+  title: "Ten Disciples - 1"
+  format: "LP"
+
+- was: "LCC010"
+  project: "Luke Chrisinger"
+  title: "The Nurse Who Surfs"
+  format: "LP"
+
+- was: "LCC007"
+  project: "Luke Chrisinger"
+  title: "A Dead Fly in the Bathtub"
+  format: "LP"
+
+- was: "LCC006"
+  project: "Luke Chrisinger"
+  title: "Untitled Cassette Tape Songs"
+  format: "LP"
+
+- was: "LCC005"
+  project: "Luke Chrisinger"
+  title: "Anonymous Gospel 3"
+  format: "LP"
+
+- was: "LCC004"
+  project: "Luke Chrisinger"
+  title: "Anonymous Gospel 2"
+  format: "LP"
+
+- was: "LCC003"
+  project: "Luke Chrisinger"
+  title: "Anonymous Gospel 1"
+  format: "LP"
+
+- was: "LCC002"
+  project: "Luke Chrisinger"
+  title: "Autopsy on Decoy"
+  format: "LP"
+
+- was: "LCC001"
+  project: "Luke Chrisinger"
+  title: "Earth/Space"
+  format: "2 x LP"

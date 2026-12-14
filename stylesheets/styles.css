@@ -1465,9 +1465,6 @@ body { overflow-x: clip; } /* the 100vw pane must not add a sideways scroll; cli
 }
 .cat-head h2 .order span { display: inline-block; margin-left: 2px; color: var(--ink); font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 600; line-height: 1; } /* some dealt faces lack the arrows */
 .cat-head h2 .order:hover, .cat-head h2 .order:focus-visible { color: var(--ink); border-color: var(--rule); outline: none; }
-.cat-head h2 .order + .avail { margin-left: 2px; }
-.cat-head h2 .avail[aria-pressed="true"] { color: var(--ink); }
-.cat-head h2 .avail span { font-size: 12px; }
 
 .filter {
   display: flex;
@@ -1536,21 +1533,28 @@ table.releases {
 }
 .fmt .LP { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .fmt .SI { border-style: dashed; color: var(--muted); }
-.rel .lost, .key .lost {
-  margin-left: 0.6ch;
-  padding: 0 4px;
-  font-family: var(--ui);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+/* ---------- /lost/: releases with no surviving page (a Markdown table, so no classes) ---------- */
+.lost-page { margin-top: 40px; }
+.lost-page table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.lost-page th {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  text-align: left;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--muted);
-  border: 1px dotted currentColor;
-  vertical-align: 0.1em;
-  white-space: nowrap;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--rule-strong);
 }
-.key { margin: -4px 0 12px; font-family: var(--ui); font-size: 11px; letter-spacing: 0.04em; color: var(--muted); }
-.key .lost { margin: 0 0.6ch 0 0; }
+.lost-page td { padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.lost-page tbody tr:hover { background: var(--row-hover); }
+.lost-page h2 { margin: 36px 0 4px; font-family: var(--display); font-size: 13px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; }
+.lost-page h2:first-child { margin-top: 0; }
+.lost-page td:nth-child(1) { width: 38%; font-family: var(--display); font-weight: var(--w-strong); }
+.lost-page th:nth-child(3), .lost-page td:nth-child(3) { width: 6ch; text-align: right; font-family: var(--ui); font-size: 11px; }
 .empty { padding: 28px 0; color: var(--muted); }
 
 /* ---------- link lists (solo / collaboration pages) ---------- */
@@ -1607,6 +1611,19 @@ footer.foot {
   .releases .proj { grid-area: proj; }
   .releases .rel { grid-area: rel; }
   .releases.collab tr { grid-template-areas: "proj fmt" "rel rel"; }
+  .lost-page thead { display: none; }
+  .lost-page tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "proj fmt" "rel rel";
+    gap: 2px 12px;
+    padding: 10px 2px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .lost-page td { padding: 0; border: 0; width: auto !important; }
+  .lost-page td:nth-child(1) { grid-area: proj; }
+  .lost-page td:nth-child(2) { grid-area: rel; }
+  .lost-page td:nth-child(3) { grid-area: fmt; }
   .projects a { grid-template-columns: 3ch 1fr auto; gap: 10px; }
   footer.foot { flex-direction: column; }
 }
