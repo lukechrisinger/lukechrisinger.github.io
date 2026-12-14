@@ -33,6 +33,7 @@
           el.appendChild(document.createTextNode(' diverged ' + hand.diverge.map(function (n) {
             return (n < 0 ? '−' : '+') + Math.abs(n);
           }).join(', ')));
+          if (hand.split) el.appendChild(document.createTextNode(', split ' + hand.split + 'px'));
         }
         if (r[0] === 'display' && hand.crt) {
           el.appendChild(document.createTextNode(' bleed ' + hand.crt[0] + ', scan ' + hand.crt[1]));
@@ -40,6 +41,7 @@
       });
       var dv = window.lcDevice;
       if (dv) el.appendChild(document.createTextNode(' · device ' + dv.dead + ' dead pixels, ' + dv.lines + ' stuck lines'));
+      if (document.documentElement.getAttribute('data-tilt') === 'cyber') el.appendChild(document.createTextNode(' · tilt cyber'));
       el.appendChild(document.createTextNode(' — sitting out: '));
       hand.out.forEach(function (name, i) {
         if (i) el.appendChild(document.createTextNode(', '));
@@ -168,6 +170,20 @@
   // two bands of the page slip sideways for a moment: an SVG filter on .wrapper, its region kept to the
   // viewport) or a signal dropout (a thin band blanks to paper scanlines). No flashing: the faults never
   // move, the events are brief, small and paper-toned, and they stop for reduced motion and hidden tabs.
+  // Cyber tilt (<html data-tilt="cyber">): scanlines + vignette + roll band (.cy, drawn by CSS) and
+  // neon fringes on tears. '#rrggbb' → [r, g, b] in 0–1 for feColorMatrix.
+  var CY = document.documentElement.getAttribute('data-tilt') === 'cyber';
+  function rgb(hex) {
+    var m = /#([0-9a-f]{6})/i.exec(hex || '') || [0, 'ffffff'];
+    return [0, 2, 4].map(function (i) { return (parseInt(m[1].substr(i, 2), 16) / 255).toFixed(3); });
+  }
+  if (CY && !document.querySelector('.cy')) {
+    var cy = document.createElement('div');
+    cy.className = 'cy';
+    cy.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cy);
+  }
+
   var device = (function () {
     var NS = 'http://www.w3.org/2000/svg', HUES = ['#ff2a2a', '#1fe04a', '#2a6bff', '#ff2aff', '#22e5ff'];
     var box = document.createElement('div'), d = { dead: Math.floor(rnd(2, 7)), lines: 0 };
@@ -229,7 +245,8 @@
       var w = document.querySelector('.wrapper');
       if (!w || tearing) return;
       var r = w.getBoundingClientRect(), x0 = -r.left, y0 = -r.top, merge = [], n = Math.random() < 0.6 ? 1 : 2;
-      var paper = getComputedStyle(document.body).backgroundColor;
+      var paper = getComputedStyle(document.body).backgroundColor, cs = getComputedStyle(document.documentElement);
+      var neon = CY ? [cs.getPropertyValue('--neon-a'), cs.getPropertyValue('--neon-b')].map(rgb) : null;
       while (filt.firstChild) filt.removeChild(filt.firstChild);
       // the region is the viewport in the wrapper's coordinates, so only what is on screen is filtered
       [['x', x0], ['y', y0], ['width', innerWidth], ['height', innerHeight]].forEach(function (a) {
@@ -240,7 +257,18 @@
         var band = { x: x0.toFixed(1), y: top.toFixed(1), width: innerWidth, height: h.toFixed(1) };
         el('feFlood', Object.assign({ 'flood-color': paper, result: 'g' + k }, band));
         el('feOffset', Object.assign({ in: 'SourceGraphic', dx: dx.toFixed(1), dy: 0, result: 'b' + k }, band));
-        merge.push('g' + k, 'b' + k);
+        merge.push('g' + k);
+        if (neon) {
+          // cyber tilt: the slipped band again as flat magenta (right) and cyan (left), under the band
+          var sp = rnd(2, 5);
+          neon.forEach(function (c, j) {
+            el('feColorMatrix', Object.assign({ in: 'b' + k, type: 'matrix', result: 'n' + k + j,
+              values: '0 0 0 0 ' + c[0] + ' 0 0 0 0 ' + c[1] + ' 0 0 0 0 ' + c[2] + ' 0 0 0 0.75 0' }, band));
+            el('feOffset', Object.assign({ in: 'n' + k + j, dx: (j ? -sp : sp).toFixed(1), dy: 0, result: 'o' + k + j }, band));
+            merge.push('o' + k + j);
+          });
+        }
+        merge.push('b' + k);
       }
       var m = el('feMerge', {});
       ['SourceGraphic'].concat(merge).forEach(function (s) {

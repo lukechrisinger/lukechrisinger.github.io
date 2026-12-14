@@ -1664,6 +1664,88 @@ footer.foot {
 .bd-drop.on { visibility: visible; }
 @media print { .bd { display: none; } }
 
+/* Tilt: cyber (<html data-tilt="cyber">, ported from the web-effect kit's --tilt cyber). Same deal,
+   faces and decay, pushed toward a neon CRT: violet-black paper, a magenta/cyan neon pair, a dealt
+   chromatic split on the wordmark (--split, set by the head deal script), scanlines + vignette + a slow
+   roll band (.cy, type.js adds it), a tinted frost, neon decay noise and RGB-fringed tears (type.js).
+   The head script also deals harder dials under this tilt. Light keeps neon as accents only. */
+:root[data-tilt="cyber"] {
+  --paper: #eceaf2; --ink: #0d0b16; --muted: #57526b; --rule: #cdc8dd; --rule-strong: #0d0b16;
+  --accent: #d1005f; --on-accent: #ffffff; --row-hover: #e2deec;
+  --neon-a: #e0006e; --neon-b: #0090b0;
+  --label-ink: var(--muted);
+  --split: 2; --glow: 0.25; --scanlines: 0.05; --tint: 10%;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-tilt="cyber"]:not([data-theme="light"]) {
+    --paper: #0b0812; --ink: #e2f4f2; --muted: #8d86a8; --rule: #2b2442; --rule-strong: #e2f4f2;
+    --accent: #ff2a6d; --on-accent: #0b0812; --row-hover: #161026;
+    --neon-a: #ff2a6d; --neon-b: #05d9e8;
+    --label-ink: var(--neon-b);
+    --glow: 1; --scanlines: 0.16; --tint: 18%;
+  }
+}
+:root[data-tilt="cyber"][data-theme="dark"] {
+  --paper: #0b0812; --ink: #e2f4f2; --muted: #8d86a8; --rule: #2b2442; --rule-strong: #e2f4f2;
+  --accent: #ff2a6d; --on-accent: #0b0812; --row-hover: #161026;
+  --neon-a: #ff2a6d; --neon-b: #05d9e8;
+  --label-ink: var(--neon-b);
+  --glow: 1; --scanlines: 0.16; --tint: 18%;
+}
+/* text-shadow never changes layout, so the fitted width stays exact */
+[data-tilt="cyber"] .wordmark {
+  text-shadow:
+    calc(var(--split) * 1px) 0 0 color-mix(in srgb, var(--neon-a) 75%, transparent),
+    calc(var(--split) * -1px) 0 0 color-mix(in srgb, var(--neon-b) 75%, transparent),
+    0 0 calc(22px * var(--glow)) color-mix(in srgb, var(--neon-a) calc(45% * var(--glow)), transparent);
+  animation: cy-hum 9s steps(1) infinite;
+}
+/* a gentle neon hum: two 12% dips per 9 s, nowhere near a flash */
+@keyframes cy-hum { 0%, 100% { opacity: 1; } 61% { opacity: 0.88; } 62% { opacity: 1; } 64% { opacity: 0.9; } 65% { opacity: 1; } }
+[data-tilt="cyber"] .label, [data-tilt="cyber"] .releases th, [data-tilt="cyber"] .cat-head h2 {
+  color: var(--label-ink);
+  text-shadow: 0 0 calc(10px * var(--glow)) color-mix(in srgb, var(--neon-b) 55%, transparent);
+}
+[data-tilt="cyber"] .mast .meta { text-shadow: 0 0 calc(8px * var(--glow)) color-mix(in srgb, var(--neon-a) 50%, transparent); }
+[data-tilt="cyber"] .shuffle { border-color: var(--neon-b); }
+[data-tilt="cyber"] .shuffle:hover, [data-tilt="cyber"] .shuffle:focus-visible {
+  box-shadow: 0 0 0 1px var(--accent), 0 0 calc(16px * var(--glow)) var(--accent);
+}
+[data-tilt="cyber"] .mast-glass::after {
+  background:
+    linear-gradient(to bottom, transparent 45%, color-mix(in srgb, var(--paper) 80%, transparent) 85%, var(--paper)),
+    linear-gradient(100deg, color-mix(in srgb, var(--neon-a) var(--tint), transparent), transparent 48%, color-mix(in srgb, var(--neon-b) var(--tint), transparent)),
+    color-mix(in srgb, var(--paper) 14%, transparent);
+}
+[data-tilt="cyber"] .mast-reel img, [data-tilt="cyber"] .mast-reel video {
+  border-color: color-mix(in srgb, var(--neon-b) 50%, var(--rule));
+}
+[data-tilt="cyber"] .dk-n::after { color: var(--neon-a); opacity: 0.85; }
+[data-tilt="cyber"] .dk-c:nth-child(even).dk-n::after { color: var(--neon-b); }
+/* scanlines + vignette + roll band, over the page and under the device faults */
+.cy { position: fixed; inset: 0; z-index: 2147482999; pointer-events: none; overflow: hidden; contain: strict; }
+.cy::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(to bottom, rgb(0 0 0 / var(--scanlines)) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 58%, rgb(0 0 0 / calc(var(--scanlines) * 2.2)) 100%);
+}
+.cy::after {
+  content: ""; position: absolute; left: 0; right: 0; top: -20vh; height: 18vh;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--neon-b) 6%, transparent) 50%, transparent);
+  animation: cy-roll 11s linear infinite;
+}
+@keyframes cy-roll { to { transform: translateY(140vh); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-tilt="cyber"] .wordmark { animation: none; }
+  .cy::after { display: none; }
+}
+@media print {
+  .cy { display: none; }
+  :root[data-tilt="cyber"] { --paper: #fff; --ink: #000; --muted: #444; --rule: #bbb; }
+  [data-tilt="cyber"] .wordmark, [data-tilt="cyber"] .label, [data-tilt="cyber"] .releases th { text-shadow: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
