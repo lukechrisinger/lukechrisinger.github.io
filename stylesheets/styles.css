@@ -1321,7 +1321,8 @@ body { overflow-x: clip; } /* the 100vw pane must not add a sideways scroll; cli
   .mast-reel { grid-template-columns: repeat(2, auto); gap: 4px; }
   .mast-reel > :nth-child(n+5) { display: none; } /* dealt eight wide, then narrowed */
 }
-/* The user's stipple grain (images/stipple.webp; it replaced the Noise Lab dust) over the reel:
+/* The user's stipple grain (images/stipple-2.webp, coarser and clumpier; it replaced stipple.webp,
+   which replaced the Noise Lab dust) over the reel:
    hard-light blend at native size so the dots stay whole pixels, jumping between offsets like
    film grain; a fixed 5% (the user's choice) */
 .mast-reel { position: relative; }
@@ -1331,7 +1332,7 @@ body { overflow-x: clip; } /* the 100vw pane must not add a sideways scroll; cli
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: url("/images/stipple.webp") 0 0 / 1500px auto repeat; /* native size: the dots must stay whole pixels to show on tiles this small */
+  background: url("/images/stipple-2.webp") 0 0 / 1500px auto repeat; /* native size: the dots must stay whole pixels to show on tiles this small */
   mix-blend-mode: hard-light;
   opacity: 0.05;
   animation: dust 3.2s steps(1) infinite; /* slowed 4x (was 0.8s): each offset holds 0.8s */
@@ -1648,6 +1649,20 @@ footer.foot {
   color: var(--ink);
   opacity: 0.7;
 }
+
+/* Broken device (type.js): faults on the glass itself, fixed to the viewport and dealt once per load.
+   Dead/stuck pixels, stuck column/row lines, and the dropout band (shown for a moment by .on). */
+.bd { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; overflow: hidden; contain: strict; }
+.bd > i { position: absolute; display: block; }
+.bd-col { bottom: 0; width: 1px; }
+.bd-row { left: 0; right: 0; height: 1px; }
+.bd-drop {
+  left: 0; right: 0;
+  visibility: hidden;
+  background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--ink) 8%, var(--paper)) 0 1px, var(--paper) 1px 3px);
+}
+.bd-drop.on { visibility: visible; }
+@media print { .bd { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

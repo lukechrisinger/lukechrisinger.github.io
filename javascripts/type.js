@@ -5,7 +5,8 @@
    into --data, --ui and --title; ninety-one sit out. Each deal also rolls bleed/scanlines (--bled/--scan). Each deal also rolls Sixtyfour's
    XELA/YELA divergence (--xela/--yela, ±25–100). This file wires the Shuffle button and the footer credit,
    and fits the wordmark to the full width of its column (as large as it can go), and runs the random
-   decay: visible text breaks down letter by letter and rebuilds, slowly, every 5–17 s. */
+   decay: visible text breaks down letter by letter and rebuilds, slowly, every 5–17 s, and deals the
+   broken device under it: dead pixels and stuck lines, with a rare screen tear or signal dropout. */
 (function () {
   var ROLES = [
     ['hero', 'name'], ['display', 'headings'], ['data', 'numbers'], ['ui', 'interface'],
@@ -37,6 +38,8 @@
           el.appendChild(document.createTextNode(' bleed ' + hand.crt[0] + ', scan ' + hand.crt[1]));
         }
       });
+      var dv = window.lcDevice;
+      if (dv) el.appendChild(document.createTextNode(' · device ' + dv.dead + ' dead pixels, ' + dv.lines + ' stuck lines'));
       el.appendChild(document.createTextNode(' — sitting out: '));
       hand.out.forEach(function (name, i) {
         if (i) el.appendChild(document.createTextNode(', '));
@@ -158,6 +161,113 @@
     setTimeout(loop, rnd(1200, 4200) * SLOW);
   }
   setTimeout(loop, rnd(1500, 3000));
+
+  // Broken device: the screen itself is failing, under the type. Dealt once per load and then held
+  // still, like hardware: 2–6 dead or stuck pixels, usually a stuck column line or two, sometimes a
+  // stuck row, all fixed to the glass (the viewport), not the page. Now and then a screen tear (one or
+  // two bands of the page slip sideways for a moment: an SVG filter on .wrapper, its region kept to the
+  // viewport) or a signal dropout (a thin band blanks to paper scanlines). No flashing: the faults never
+  // move, the events are brief, small and paper-toned, and they stop for reduced motion and hidden tabs.
+  var device = (function () {
+    var NS = 'http://www.w3.org/2000/svg', HUES = ['#ff2a2a', '#1fe04a', '#2a6bff', '#ff2aff', '#22e5ff'];
+    var box = document.createElement('div'), d = { dead: Math.floor(rnd(2, 7)), lines: 0 };
+    box.className = 'bd';
+    box.setAttribute('aria-hidden', 'true');
+    function add(cls, css) {
+      var e = document.createElement('i');
+      e.className = cls;
+      Object.keys(css).forEach(function (k) { e.style[k] = css[k]; });
+      box.appendChild(e);
+      return e;
+    }
+    for (var i = 0; i < d.dead; i++) {
+      var px = Math.random() < 0.7 ? '1px' : '2px';
+      add('bd-px', {
+        left: rnd(2, 98).toFixed(2) + '%', top: rnd(2, 98).toFixed(2) + '%', width: px, height: px,
+        background: Math.random() < 0.45 ? '#000' : pick(HUES.concat('#fff'))
+      });
+    }
+    var cols = Math.random() < 0.8 ? Math.floor(rnd(1, 3)) : 0;
+    for (i = 0; i < cols; i++) {
+      add('bd-col', {
+        left: rnd(3, 97).toFixed(2) + '%', top: Math.random() < 0.5 ? '0' : rnd(10, 70).toFixed(1) + '%',
+        background: pick(HUES), opacity: rnd(0.25, 0.55).toFixed(2)
+      });
+    }
+    if (Math.random() < 0.4) {
+      add('bd-row', { top: rnd(8, 92).toFixed(2) + '%', background: pick(HUES), opacity: rnd(0.2, 0.45).toFixed(2) });
+      cols++;
+    }
+    d.lines = cols;
+    var drop = add('bd-drop', {});
+
+    var svg = document.createElementNS(NS, 'svg'), filt = document.createElementNS(NS, 'filter');
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
+    svg.style.position = 'absolute';
+    filt.id = 'bd-tear';
+    filt.setAttribute('filterUnits', 'userSpaceOnUse');
+    filt.setAttribute('primitiveUnits', 'userSpaceOnUse');
+    filt.setAttribute('color-interpolation-filters', 'sRGB');
+    svg.appendChild(filt);
+    box.appendChild(svg);
+    document.body.appendChild(box);
+
+    function el(tag, attrs) {
+      var e = document.createElementNS(NS, tag);
+      Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+      filt.appendChild(e);
+      return e;
+    }
+    var tearing = 0;
+    function untear() {
+      var w = document.querySelector('.wrapper');
+      if (w) w.style.filter = '';
+      tearing = 0;
+      removeEventListener('scroll', untear);
+    }
+    d.tear = function () {
+      var w = document.querySelector('.wrapper');
+      if (!w || tearing) return;
+      var r = w.getBoundingClientRect(), x0 = -r.left, y0 = -r.top, merge = [], n = Math.random() < 0.6 ? 1 : 2;
+      var paper = getComputedStyle(document.body).backgroundColor;
+      while (filt.firstChild) filt.removeChild(filt.firstChild);
+      // the region is the viewport in the wrapper's coordinates, so only what is on screen is filtered
+      [['x', x0], ['y', y0], ['width', innerWidth], ['height', innerHeight]].forEach(function (a) {
+        filt.setAttribute(a[0], a[1].toFixed(1));
+      });
+      for (var k = 0; k < n; k++) {
+        var h = rnd(14, 90), top = y0 + rnd(0, innerHeight - h), dx = rnd(4, 18) * (Math.random() < 0.5 ? -1 : 1);
+        var band = { x: x0.toFixed(1), y: top.toFixed(1), width: innerWidth, height: h.toFixed(1) };
+        el('feFlood', Object.assign({ 'flood-color': paper, result: 'g' + k }, band));
+        el('feOffset', Object.assign({ in: 'SourceGraphic', dx: dx.toFixed(1), dy: 0, result: 'b' + k }, band));
+        merge.push('g' + k, 'b' + k);
+      }
+      var m = el('feMerge', {});
+      ['SourceGraphic'].concat(merge).forEach(function (s) {
+        var mn = document.createElementNS(NS, 'feMergeNode');
+        mn.setAttribute('in', s);
+        m.appendChild(mn);
+      });
+      w.style.filter = 'url(#bd-tear)';
+      tearing = setTimeout(untear, rnd(120, 380));
+      addEventListener('scroll', untear, { passive: true });
+    };
+    d.drop = function () {
+      drop.style.top = rnd(0, innerHeight - 40).toFixed(0) + 'px';
+      drop.style.height = rnd(4, 36).toFixed(0) + 'px';
+      drop.classList.add('on');
+      setTimeout(function () { drop.classList.remove('on'); }, rnd(90, 320));
+    };
+    function every(fn, a, b) {
+      setTimeout(function go() {
+        if (!calm.matches && !document.hidden) fn();
+        setTimeout(go, rnd(a, b));
+      }, rnd(a, b));
+    }
+    every(d.tear, 14000, 40000);
+    every(d.drop, 10000, 32000);
+    return (window.lcDevice = d);
+  })();
 
   credit();
   fit();
