@@ -1633,6 +1633,22 @@ footer.foot {
   footer.foot { flex-direction: column; }
 }
 
+/* Random decay (type.js): letters break into block noise and gaps, then rebuild.
+   The real letter stays in place, hidden, so widths and textContent never change. */
+.dk-c { position: relative; }
+.dk-n, .dk-o { visibility: hidden; }
+.dk-n::after {
+  content: attr(data-n);
+  visibility: visible;
+  position: absolute;
+  left: 0; top: 0; right: 0;
+  text-align: center;
+  font-family: ui-monospace, Menlo, monospace;
+  font-variation-settings: normal;
+  color: var(--ink);
+  opacity: 0.7;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
