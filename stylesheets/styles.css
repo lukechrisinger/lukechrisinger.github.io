@@ -1577,8 +1577,13 @@ table.releases {
 .projects a:hover::before, .projects a:hover::after { color: inherit; }
 .projects small { margin-left: 0.8em; font-family: var(--ui); font-size: 12px; font-weight: 300; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
 
+.lost-link { margin: 56px 0 0; font-family: var(--ui); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
+.lost-link a { margin-right: 0.8ch; font-family: var(--display); font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
+.lost-link a:hover, .lost-link a:focus-visible { border-bottom-color: var(--ink); outline: none; }
+.lost-link span { font-family: ui-sans-serif, system-ui, sans-serif; } /* some dealt faces lack the arrow */
+
 footer.foot {
-  margin-top: 72px;
+  margin-top: 40px;
   padding-top: 16px;
   border-top: 1px solid var(--rule);
   display: flex;
