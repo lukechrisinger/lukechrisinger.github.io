@@ -14,7 +14,7 @@ description: Luke Chrisinger — releases with no surviving page.
 
 | Project | Release | Fmt |
 |---|---|---|
-{% for r in site.data.lost %}| {{ r.project }} | {{ r.title }} | {{ r.format }} |
+{% for r in site.data.lost %}| {{ r.project }} | {% if r.url %}[{{ r.title }}]({{ r.url }}){% else %}{{ r.title }}{% endif %} | {{ r.format }} |
 {% endfor %}
 ## Collaborative
 
