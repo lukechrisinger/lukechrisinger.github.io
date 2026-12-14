@@ -1536,7 +1536,7 @@ table.releases {
 }
 .fmt .LP { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .fmt .SI { border-style: dashed; color: var(--muted); }
-.rel .lost {
+.rel .lost, .key .lost {
   margin-left: 0.6ch;
   padding: 0 4px;
   font-family: var(--ui);
@@ -1549,6 +1549,8 @@ table.releases {
   vertical-align: 0.1em;
   white-space: nowrap;
 }
+.key { margin: -4px 0 12px; font-family: var(--ui); font-size: 11px; letter-spacing: 0.04em; color: var(--muted); }
+.key .lost { margin: 0 0.6ch 0 0; }
 .empty { padding: 28px 0; color: var(--muted); }
 
 /* ---------- link lists (solo / collaboration pages) ---------- */

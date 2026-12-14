@@ -38,13 +38,14 @@ layout: null
 <main>
 <section class="catalogue" aria-labelledby="h-solo">
 <div class="cat-head"><h2 id="h-solo">Releases<button type="button" class="order" data-table="solo-table" aria-pressed="false" title="Reverse the order">newest first <span aria-hidden="true">↓</span></button><button type="button" class="order avail" data-table="solo-table" aria-pressed="false" title="Sort available releases and Lost ones apart">in order <span aria-hidden="true">⇅</span></button></h2><label class="filter">Filter <input type="search" data-table="solo-table" placeholder="project, release, LCC…" autocomplete="off" spellcheck="false"><output data-for="solo-table">{{ solo.size }}</output></label></div>
+<p class="key"><span class="lost">Lost</span> in DBX purge</p>
 <table class="releases" id="solo-table">
 <thead><tr><th class="no">No.</th><th class="proj">Solo project</th><th class="rel">Release</th><th class="fmt">Fmt</th></tr></thead>
 <tbody>
 {%- assign prev = "" -%}
 {%- for r in solo -%}
 {%- assign url = links[r.project] %}
-<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="no">{{ r.cat }}</td><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td>{% assign album = albums[r.cat] %}<td class="rel">{% if album %}<a href="{{ album }}">{{ r.title | escape }}</a>{% else %}{{ r.title | escape }} <span class="lost" title="No surviving page">Lost</span>{% endif %}</td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
+<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="no">{{ r.cat }}</td><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td>{% assign album = albums[r.cat] %}<td class="rel">{% if album %}<a href="{{ album }}">{{ r.title | escape }}</a>{% else %}{{ r.title | escape }} <span class="lost" title="Lost in the Dropbox purge">Lost</span>{% endif %}</td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
 {%- assign prev = r.project -%}
 {%- endfor %}
 </tbody>
@@ -59,7 +60,7 @@ layout: null
 {%- assign prev = "" -%}
 {%- for r in collab -%}
 {%- assign url = links[r.project] %}
-<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td>{% assign album = albums[r.project][r.title] %}<td class="rel">{% if album %}<a href="{{ album }}">{{ r.title | escape }}</a>{% else %}{{ r.title | escape }} <span class="lost" title="No surviving page">Lost</span>{% endif %}</td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
+<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td>{% assign album = albums[r.project][r.title] %}<td class="rel">{% if album %}<a href="{{ album }}">{{ r.title | escape }}</a>{% else %}{{ r.title | escape }} <span class="lost" title="Lost in the Dropbox purge">Lost</span>{% endif %}</td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
 {%- assign prev = r.project -%}
 {%- endfor %}
 </tbody>
