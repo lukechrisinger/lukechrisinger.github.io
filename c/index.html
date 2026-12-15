@@ -1,0 +1,229 @@
+---
+layout: null
+permalink: /c/
+---
+{%- comment -%}
+  /c/ — fork C: elements of the home page (A) and /lean/ (B) as a catalogue from another timeline, 1962–1999.
+  Same _data files. One stylesheet (c.css) and the scripts below; the year, skin, faces and clip are dealt per load.
+{%- endcomment -%}
+{%- assign solo = site.data.releases | sort: "cat" | reverse -%}
+{%- assign collab = site.data.collaborations -%}
+{%- assign links = site.data.projects -%}
+{%- assign albums = site.data.album_urls -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){
+// Deal a year 1962–1999; its decade picks the skin and the face pools. Never chosen: Shuffle re-deals.
+var P={
+"60":{t:["Special Elite","Major Mono Display","Xanh Mono","Cutive Mono"],m:["Cutive Mono","Anonymous Pro","IBM Plex Mono","Special Elite"],net:"LC/NET Bureau printout"},
+"70":{t:["VT323","Jersey 25","Micro 5","Silkscreen","Press Start 2P"],m:["VT323","Share Tech Mono","B612 Mono"],net:"LC/NET teletext"},
+"80":{t:["Climate Crisis","Danfo","Tilt Prism","Rubik 80s Fade","Big Shoulders Inline","Orbitron"],m:["Space Mono","DM Mono","Kode Mono","IBM Plex Mono"],net:"LC/NET videotex"},
+"90":{t:["Rubik Glitch","Tourney","Science Gothic","Texturina","Grenze Gotisch"],m:["Inconsolata","Fira Code","Geist Mono","Anonymous Pro"],net:"LC/NET world wide web"}};
+function pick(a,n){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,n)}
+var C=[],i;for(i=1;i<=41;i++)if(i!=17&&(i<24||i>36))C.push(i);
+window.lcDeal=function(){var y=1962+Math.floor(Math.random()*38),e=String(Math.floor(y/10)%10*10),p=P[e],t=pick(p.t,1)[0],m=pick(p.m,2),
+r=document.documentElement,s=r.style,f=function(x){return'"'+x+'", ui-monospace, monospace'};
+r.setAttribute("data-era",e);s.setProperty("--title",f(t));s.setProperty("--data",f(m[0]));s.setProperty("--ui",f(m[1]));
+return window.lcHand={year:y,era:e,net:p.net,title:t,data:m[0],ui:m[1],clip:pick(C,1)[0]}};
+lcDeal()})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1eee7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+<title>Luke Chrisinger</title>
+<meta name="description" content="Luke Chrisinger — catalogue of solo and collaborative releases (fork C, another timeline).">
+<link rel="stylesheet" href="/c/c.css">
+</head>
+<body>
+<div class="sheet">
+<header class="mast">
+<div class="mast-copy">
+<div class="slab" aria-hidden="true"></div><div class="disc" aria-hidden="true"></div>
+<p class="kicker"><span class="net">LC/NET</span> <span>edition of <span class="yr">1962</span></span></p>
+<h1 class="wordmark">Luke Chrisinger</h1>
+<div class="mast-row"><p class="meta">Catalogue <b>{{ solo.last.cat }}–{{ solo.first.cat }}</b><br><span data-count="solo-table">{{ solo.size }}</span> releases · <span data-count="collab-table">{{ collab.size }}</span> collaborative</p><button type="button" class="shuffle" aria-label="Deal another year and fonts">Retune <span class="arr" aria-hidden="true">↻</span></button></div>
+</div>
+<figure class="monitor" aria-hidden="true"><span class="cap">CH —</span><div class="screen"></div></figure>
+<div class="rule" aria-hidden="true"><svg class="zig" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,12 12,2 24,12 36,2 48,12 60,2 72,12 84,2 96,12 108,2 120,12 132,2 144,12 156,2 168,12 180,2 192,12 204,2 216,12 228,2 240,12 252,2 264,12 276,2 288,12 300,2 312,12 324,2 336,12 348,2 360,12 372,2 384,12 396,2 408,12 420,2 432,12 444,2 456,12 468,2 480,12 492,2 504,12 516,2 528,12 540,2 552,12 564,2 576,12 588,2 600,12 612,2 624,12 636,2 648,12 660,2 672,12 684,2 696,12 708,2 720,12 732,2 744,12 756,2 768,12 780,2 792,12 804,2 816,12 828,2 840,12 852,2 864,12 876,2 888,12 900,2 912,12 924,2 936,12 948,2 960,12 972,2 984,12 996,2 1008,12 1020,2 1032,12 1044,2 1056,12 1068,2 1080,12 1092,2 1104,12 1116,2 1128,12 1140,2 1152,12 1164,2 1176,12 1188,2 1200,12" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
+</header>
+<nav class="nav" aria-label="Site">
+<section><span class="label">Music</span><ul><li><a href="/solo/">Solo</a></li><li><a href="/collaboration/">Collaboration</a></li><li><a href="https://www.flowmusic.app/lainguisher">Flow/Lyria</a></li><li><a href="/lyria/">Lyria Playlists</a></li></ul></section>
+<section><span class="label">Social</span><ul><li><a href="https://www.instagram.com/lukechrisinger">Instagram</a></li><li><a href="https://www.youtube.com/user/TheLukeChrisinger">YouTube</a></li><li><a href="https://twitter.com/lukechrisinger">Twitter</a></li><li><a href="mailto:info@lukechrisinger.com">Email</a></li></ul></section>
+</nav>
+<main>
+<section class="catalogue" aria-labelledby="h-solo">
+<div class="cat-head"><h2 id="h-solo"><span class="t" data-t="Releases">Releases</span><button type="button" class="order" data-table="solo-table" aria-pressed="false" title="Reverse the order">newest first <span class="arr" aria-hidden="true">↓</span></button></h2><label class="filter">Filter <input type="search" data-table="solo-table" placeholder="project, release…" autocomplete="off" spellcheck="false"><output data-for="solo-table">{{ solo.size }}</output></label></div>
+<table class="releases" id="solo-table">
+<thead><tr><th class="no">No.</th><th class="proj">Solo project</th><th class="rel">Release</th><th class="fmt">Fmt</th></tr></thead>
+<tbody>
+{%- assign prev = "" -%}
+{%- for r in solo -%}
+{%- assign url = links[r.project] -%}
+{%- assign album = albums[r.cat] -%}
+{%- if album %}
+<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="no">{{ r.cat }}</td><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td><td class="rel"><a href="{{ album }}">{{ r.title | escape }}</a></td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
+{%- assign prev = r.project -%}
+{%- endif -%}
+{%- endfor %}
+</tbody>
+</table>
+<p class="empty" hidden>Nothing matches.</p>
+</section>
+<section class="catalogue" aria-labelledby="h-collab">
+<div class="cat-head"><h2 id="h-collab"><span class="t" data-t="Collaborative">Collaborative</span></h2><label class="filter">Filter <input type="search" data-table="collab-table" placeholder="project, release…" autocomplete="off" spellcheck="false"><output data-for="collab-table">{{ collab.size }}</output></label></div>
+<table class="releases collab" id="collab-table">
+<thead><tr><th class="proj">Project / band</th><th class="rel">Release</th><th class="fmt">Fmt</th></tr></thead>
+<tbody>
+{%- assign prev = "" -%}
+{%- for r in collab -%}
+{%- assign url = links[r.project] -%}
+{%- assign album = albums[r.project][r.title] -%}
+{%- if album %}
+<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td><td class="rel"><a href="{{ album }}">{{ r.title | escape }}</a></td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
+{%- assign prev = r.project -%}
+{%- endif -%}
+{%- endfor %}
+</tbody>
+</table>
+<p class="empty" hidden>Nothing matches.</p>
+</section>
+<p class="lost-link"><a href="/lost/">Lost <span aria-hidden="true">→</span></a> releases with no surviving page, lost in the Dropbox purge</p>
+</main>
+<footer class="foot"><div class="row"><a href="/">lukechrisinger.com</a><span>You are visitor <span class="counter">000000</span></span></div><div class="row"><span class="credit"></span><span class="tl"></span></div></footer>
+</div>
+<script>
+(function () {
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var wm = document.querySelector('.wordmark'), slab = document.querySelector('.slab'), screen = document.querySelector('.screen');
+  // Fit the name to its column: measure at 100px, scale, keep a 1.5% margin. In the 80s skin the slab rides the last fifth.
+  function fit() {
+    var w = wm.parentNode.clientWidth; wm.style.fontSize = '100px';
+    var r = document.createRange(); r.selectNodeContents(wm);
+    var tw = r.getBoundingClientRect().width;
+    if (tw) wm.style.fontSize = (100 * w / tw * 0.985).toFixed(2) + 'px';
+    var b = wm.getBoundingClientRect(), m = wm.parentNode.getBoundingClientRect();
+    slab.style.top = (b.bottom - m.top - b.height * 0.22).toFixed(1) + 'px';
+  }
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function tune() {
+    var h = window.lcHand, now = new Date(), d = new Date(h.year, now.getMonth(), now.getDate());
+    document.querySelector('.kicker .net').textContent = h.net;
+    document.querySelector('.kicker .yr').textContent = h.year;
+    document.querySelector('.monitor .cap').textContent = h.era === '70'
+      ? 'P100 LCC ' + DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()] + ' ' + h.year
+      : h.era === '90' ? 'clip' + h.clip + '.mov' : 'CH ' + h.clip + ' · ' + h.year;
+    var k, html = '';
+    for (k = 1; k <= 5; k++) html += '<img src="/images/stills/still-' + h.clip + '-' + k + '.jpg" alt="" decoding="async" style="animation-delay:' + (-((k - 1) * 6 + Math.random() * 6)).toFixed(1) + 's">';
+    screen.innerHTML = html;
+    document.querySelector('.credit').textContent = 'Set in Sixtyfour Convergence + Workbench, dealt ' + h.title + ' / ' + h.data + ' / ' + h.ui;
+    document.querySelector('.tl').textContent = 'Transmitted from the timeline where the network arrived in 1962 · this edition ' + h.year;
+    document.querySelector('.counter').textContent = String(Math.floor(Math.random() * 900000) + 1000 * (h.year - 1960)).padStart(6, '0');
+  }
+  document.fonts.ready.then(fit); addEventListener('resize', fit); tune(); fit();
+  document.querySelector('.shuffle').addEventListener('click', function () { lcDeal(); tune(); fit(); document.fonts.ready.then(fit); setTimeout(fit, 400); });
+
+  document.querySelectorAll('.filter input').forEach(function (input) {
+    var table = document.getElementById(input.dataset.table);
+    var out = document.querySelector('output[data-for="' + input.dataset.table + '"]');
+    var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+    var empty = table.parentNode.querySelector('.empty');
+    rows.forEach(function (r) { r._t = r.textContent.toLowerCase().replace(/\s+/g, ' '); });
+    out.value = rows.length;
+    document.querySelectorAll('[data-count="' + input.dataset.table + '"]').forEach(function (s) { s.textContent = rows.length; });
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase(), n = 0;
+      rows.forEach(function (r) { var hit = !q || r._t.indexOf(q) > -1; r.hidden = !hit; if (hit) n++; });
+      out.value = n; empty.hidden = n > 0;
+    });
+  });
+  document.querySelectorAll('button.order').forEach(function (btn) {
+    var table = document.getElementById(btn.dataset.table), body = table.tBodies[0];
+    var rows = Array.prototype.slice.call(body.rows);
+    function apply(oldest) {
+      (oldest ? rows.slice().reverse() : rows).forEach(function (r) { body.appendChild(r); });
+      var prev = null;
+      Array.prototype.forEach.call(body.rows, function (r) { var p = r.querySelector('td.proj').textContent; r.classList.toggle('repeat', p === prev); prev = p; });
+      btn.setAttribute('aria-pressed', oldest ? 'true' : 'false');
+      btn.firstChild.nodeValue = oldest ? 'oldest first ' : 'newest first ';
+      btn.lastChild.textContent = oldest ? '↑' : '↓';
+      store('lcOrder', oldest ? 'oldest' : 'newest');
+    }
+    if (load('lcOrder') === 'oldest') apply(true);
+    btn.addEventListener('click', function () { apply(btn.getAttribute('aria-pressed') !== 'true'); });
+  });
+})();
+</script>
+<script>
+// A's decay, ported lean: every 5–17 s a short piece of visible text breaks letter by letter (a dealt face, block
+// noise, a gap) and rebuilds, at quarter speed, at most two at once. Noise is drawn by ::after over the hidden
+// letter, so textContent (Filter, copy, readers) and widths never change. Off for reduced motion and hidden tabs.
+(function () {
+  var SEL = '.wordmark, .cat-head h2 .t, .nav a, .nav .label, .meta, .kicker, .releases td.rel a, .releases td.proj, .releases td.no, .lost-link a';
+  var NOISE = { '60': '#*+=-:.', '70': '▚▞▖▗▘▝▙▛▜▟█▀▄', '80': '░▒▓▚▞:·.', '90': '?¿#%&@~' };
+  var calm = matchMedia('(prefers-reduced-motion: reduce)'), live = 0, SLOW = 4;
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function seen(el) { var r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight && !el.closest('[hidden]') && !el.closest('.dk-on'); }
+  function victim() {
+    var all = Array.prototype.filter.call(document.querySelectorAll(SEL), function (el) { var n = el.textContent.trim().length; return n > 0 && n <= 80 && seen(el); });
+    var w = all.filter(function (el) { return el.classList.contains('wordmark'); });
+    return w.length && Math.random() < 0.25 ? w[0] : pick(all);
+  }
+  function wrap(el) {
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return /\S/.test(n.data) && !n.parentNode.closest('button, script') ? 1 : 3; } }), nodes = [], cells = [], n;
+    while ((n = tw.nextNode())) nodes.push(n);
+    nodes.forEach(function (t) {
+      var box = document.createElement('span'); box.className = 'dk';
+      Array.from(t.data).forEach(function (ch) {
+        if (/\s/.test(ch)) { box.appendChild(document.createTextNode(ch)); return; }
+        var c = document.createElement('span'); c.className = 'dk-c'; c.textContent = ch; box.appendChild(c); cells.push(c);
+      });
+      t.parentNode.replaceChild(box, t);
+    });
+    return cells;
+  }
+  function unwrap(el) {
+    el.querySelectorAll('.dk').forEach(function (box) { box.parentNode.replaceChild(document.createTextNode(box.textContent), box); });
+    el.normalize(); el.classList.remove('dk-on');
+  }
+  function set(c, s) {
+    c.className = 'dk-c' + (s.k === 'f' ? '' : ' dk-' + s.k);
+    c.style.fontFamily = s.k === 'f' ? '"' + s.f + '", ui-monospace, monospace' : '';
+    if (s.k === 'n') c.setAttribute('data-n', s.g); else c.removeAttribute('data-n');
+    if (s.k === 'x') c.removeAttribute('style');
+  }
+  function decay() {
+    var el = victim(); if (!el) return;
+    var h = window.lcHand, fs = [h.title, h.data, h.ui], noise = NOISE[h.era] || NOISE['80'];
+    el.classList.add('dk-on');
+    var cells = wrap(el), steps = [], share = rnd(0.35, 1);
+    cells.forEach(function (c) {
+      if (Math.random() > share) return;
+      var t = rnd(0, 900) * SLOW, j;
+      function at(k, dur) { var s = { c: c, t: t, k: k }; if (k === 'f') s.f = pick(fs); if (k === 'n') s.g = pick(noise); steps.push(s); t += dur * SLOW; }
+      at('f', rnd(80, 260));
+      for (j = Math.floor(rnd(2, 6)); j > 0; j--) at('n', rnd(50, 120));
+      if (Math.random() < 0.6) at('o', rnd(150, 1400));
+      for (j = Math.floor(rnd(1, 4)); j > 0; j--) at('n', rnd(50, 120));
+      if (Math.random() < 0.5) at('f', rnd(60, 200));
+      at('x', 0);
+    });
+    steps.sort(function (a, b) { return a.t - b.t; });
+    live++;
+    var t0 = performance.now(), i = 0;
+    (function tick(now) {
+      var dt = now - t0;
+      while (i < steps.length && steps[i].t <= dt) set(steps[i].c, steps[i++]);
+      if (i < steps.length) requestAnimationFrame(tick); else { unwrap(el); live--; }
+    })(t0);
+  }
+  function loop() { if (!calm.matches && !document.hidden && live < 2) decay(); setTimeout(loop, rnd(1200, 4200) * SLOW); }
+  setTimeout(loop, rnd(1500, 3000));
+  window.lcDecayNow = decay;
+})();
+</script>
+</body>
+</html>
