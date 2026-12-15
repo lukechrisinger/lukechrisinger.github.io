@@ -1,0 +1,136 @@
+---
+layout: null
+---
+{%- comment -%}
+  The catalogue is built from _data/releases.yml, _data/collaborations.yml and _data/projects.yml.
+  To add a release, add an entry to one of those files (or run: python3 tools/add-release.py --help).
+  /cyberc/ — fork of the home page on a harder cyber: wider dealt split, neon grid floor under the
+  header, brief slice glitches on the name (cyberc/cyberc.css + cyberc.js). Main stays on cyber.
+{%- endcomment -%}
+{%- assign solo = site.data.releases | sort: "cat" | reverse -%}
+{%- assign collab = site.data.collaborations -%}
+{%- assign links = site.data.projects -%}
+{%- assign albums = site.data.album_urls -%}
+<!doctype html>
+<html lang="en" data-tilt="cyber" data-cyber="hard">
+<head>
+<meta charset="utf-8">
+<script>(function(){var H="Sixtyfour Convergence",F=["Martian Mono","Roboto Mono","JetBrains Mono","Azeret Mono","SUSE Mono","Space Mono","Syne Mono","Source Code Pro","DM Mono","Micro 5","Micro 5 Charted","Jacquarda Bastarda 9","Rubik Iso","Rubik Broken Fax","Jacquard 12","Jacquard 12 Charted","Jersey 25 Charted","Jersey 25","Major Mono Display","Sono","Anonymous Pro","Sometype Mono","Lekton","Monofett","Odibee Sans","Nova Flat","Iceberg","Bitcount Grid Double","TikTok Sans","Press Start 2P","Pixelify Sans","Silkscreen","Handjet","Bitcount Prop Single","Doto","Geist Pixel","Bitcount","Coral Pixels","Bitcount Prop Double Ink","Sixtyfour","Bitcount Single Ink","VT323","DotGothic16","Rubik Glitch","Rubik Storm","Rubik 80s Fade","Rubik Pixels","Share Tech Mono","Tourney","Tektur","Orbitron","B612 Mono","Kode Mono","Nova Mono","Iosevka Charon Mono","Xanh Mono","Cutive Mono","Victor Mono","Fragment Mono","Geist Mono","Rubik Lines","Rubik Glitch Pop","Rubik Distressed","Rubik Dirt","Rubik Burned","Special Elite","Codystar","Tiny5","Bitcount Grid Single","Bitcount Grid Single Ink","Bitcount Grid Double Ink","Bitcount Ink","Bitcount Prop Double","Bitcount Prop Single Ink","Bitcount Single","Tilt Prism","Big Shoulders Inline","Grenze Gotisch","Texturina","Danfo","Climate Crisis","Science Gothic","Saira Stencil","Oxanium","Genos","Jura","Datatype","Inconsolata","Google Sans Code","Intel One Mono","Fira Code","IBM Plex Mono","Chivo Mono","Spline Sans Mono"],W="Workbench",R=["data","ui","title"];window.lcDeal=function(){var a=F.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}var s=document.documentElement.style,d={hero:H,display:W,label:W,pixel:H};["hero","pixel"].forEach(function(r){s.setProperty("--"+r,"\""+H+"\", ui-monospace, monospace")});["display","label"].forEach(function(r){s.setProperty("--"+r,"\""+W+"\", ui-monospace, monospace")});for(var k=0;k<R.length;k++){s.setProperty("--"+R[k],"\""+a[k]+"\", ui-monospace, monospace");d[R[k]]=a[k]}var C=document.documentElement.getAttribute("data-tilt")=="cyber",v=function(){var m=C?60+Math.floor(Math.random()*41):25+Math.floor(Math.random()*76);return Math.random()<.5?-m:m},x=v(),y=v();s.setProperty("--xela",x);s.setProperty("--yela",y);var b=C?50+Math.floor(Math.random()*41):30+Math.floor(Math.random()*51),c=C?45+Math.floor(Math.random()*46):20+Math.floor(Math.random()*61);s.setProperty("--bled",b);s.setProperty("--scan",c);if(C){d.split=Math.round((1.5+Math.random()*2)*10)/10;s.setProperty("--split",d.split)}d.diverge=[x,y];d.crt=[b,c];d.out=a.slice(R.length);return window.lcHand=d};window.lcDeal()})();</script>
+<script>(function(){var d=window.lcDeal;window.lcDeal=function(){var h=d(),s=document.documentElement.style;h.split=Math.round((3+Math.random()*3)*10)/10;s.setProperty("--split",h.split);return window.lcHand=h};window.lcDeal()})();</script>
+<script src="/javascripts/type.js" defer></script>
+<script src="/cyberc/cyberc.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<title>Luke Chrisinger — cyber C</title>
+<meta name="description" content="Luke Chrisinger — catalogue of solo and collaborative releases.">
+<link rel="stylesheet" href="/stylesheets/styles.css">
+<link rel="stylesheet" href="/cyberc/cyberc.css">
+</head>
+<body>
+<div class="wrapper">
+<header class="mast">
+<div class="mast-glass" aria-hidden="true"><div class="mast-glass-track"></div><div class="mast-screen"></div></div>
+<h1 class="wordmark">Luke Chrisinger</h1>
+<div class="mast-row"><p class="meta">Catalogue {{ solo.last.cat }}–{{ solo.first.cat }}<br><span data-count="solo-table">{{ solo.size }}</span> releases · <span data-count="collab-table">{{ collab.size }}</span> collaborative</p><button type="button" class="shuffle" aria-label="Shuffle the fonts">Shuffle</button></div>
+<div class="mast-reel" aria-hidden="true"></div><script>(function(){var r=document.currentScript.previousElementSibling,n=[],i,j,t,h="";for(i=1;i<=41;i++)if(i!=17&&(i<24||i>36))n.push(i);for(i=n.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=n[i];n[i]=n[j];n[j]=t}for(i=0;i<(matchMedia("(max-width: 699px)").matches?4:8);i++)h+=matchMedia("(prefers-reduced-motion: reduce)").matches?'<img src="/images/sora-'+n[i]+'.png" width="216" height="392" alt="">':'<video poster="/images/sora-'+n[i]+'.png" width="216" height="392" autoplay muted loop playsinline disablepictureinpicture><source src="/images/sora-'+n[i]+'.webm" type="video/webm"><source src="/images/sora-'+n[i]+'.mp4" type="video/mp4"></video>';r.innerHTML=h;var g="",m=matchMedia("(max-width: 699px)").matches?4:8,k,b;for(i=0;i<m;i++){b=Math.random()*30;g+='<div class="still">';for(k=1;k<=5;k++)g+='<img src="/images/stills/still-'+n[i]+'-'+k+'.jpg" width="432" height="784" alt="" style="animation-delay:'+(k*6-30-b).toFixed(1)+'s">';g+='</div>'}document.querySelector(".mast-glass-track").innerHTML=g+g;document.querySelectorAll(".mast video").forEach(function(v){v.muted=true;var p=v.play();if(p)p.catch(function(){})})})()</script>
+</header>
+<nav class="nav" aria-label="Site">
+<section><span class="label">Music</span><ul><li><a href="/solo/">Solo</a></li><li><a href="/collaboration/">Collaboration</a></li><li><a href="https://www.flowmusic.app/lainguisher">Flow/Lyria</a></li><li><a href="/lyria/">Lyria Playlists</a></li></ul></section>
+<section><span class="label">Social</span><ul><li><a href="https://www.instagram.com/lukechrisinger">Instagram</a></li><li><a href="https://www.youtube.com/user/TheLukeChrisinger">YouTube</a></li><li><a href="https://twitter.com/lukechrisinger">Twitter</a></li><li><a href="mailto:info@lukechrisinger.com">Mail</a></li></ul></section>
+</nav>
+<main>
+<section class="catalogue" aria-labelledby="h-solo">
+<div class="cat-head"><h2 id="h-solo">Releases<button type="button" class="order" data-table="solo-table" aria-pressed="false" title="Reverse the order">newest first <span aria-hidden="true">↓</span></button></h2><label class="filter">Filter <input type="search" data-table="solo-table" placeholder="project, release, LCC…" autocomplete="off" spellcheck="false"><output data-for="solo-table">{{ solo.size }}</output></label></div>
+<table class="releases" id="solo-table">
+<thead><tr><th class="no">No.</th><th class="proj">Solo project</th><th class="rel">Release</th><th class="fmt">Fmt</th></tr></thead>
+<tbody>
+{%- assign prev = "" -%}
+{%- for r in solo -%}
+{%- assign url = links[r.project] -%}
+{%- assign album = albums[r.cat] -%}
+{%- if album %}
+<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="no">{{ r.cat }}</td><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td><td class="rel"><a href="{{ album }}">{{ r.title | escape }}</a></td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
+{%- assign prev = r.project -%}
+{%- endif -%}
+{%- endfor %}
+</tbody>
+</table>
+<p class="empty" hidden>Nothing matches.</p>
+</section>
+<section class="catalogue" aria-labelledby="h-collab">
+<div class="cat-head"><h2 id="h-collab">Collaborative releases</h2><label class="filter">Filter <input type="search" data-table="collab-table" placeholder="project, release…" autocomplete="off" spellcheck="false"><output data-for="collab-table">{{ collab.size }}</output></label></div>
+<table class="releases collab" id="collab-table">
+<thead><tr><th class="proj">Project / band</th><th class="rel">Release</th><th class="fmt">Fmt</th></tr></thead>
+<tbody>
+{%- assign prev = "" -%}
+{%- for r in collab -%}
+{%- assign url = links[r.project] -%}
+{%- assign album = albums[r.project][r.title] -%}
+{%- if album %}
+<tr{% if r.project == prev %} class="repeat"{% endif %}><td class="proj">{% if url %}<a href="{{ url }}">{{ r.project | escape }}</a>{% else %}{{ r.project | escape }}{% endif %}</td><td class="rel"><a href="{{ album }}">{{ r.title | escape }}</a></td><td class="fmt"><span class="{{ r.format }}" title="{% if r.format == 'SI' %}Single{% else %}{{ r.format }}{% endif %}">{{ r.format }}</span></td></tr>
+{%- assign prev = r.project -%}
+{%- endif -%}
+{%- endfor %}
+</tbody>
+</table>
+<p class="empty" hidden>Nothing matches.</p>
+</section>
+<p class="lost-link"><a href="/lost/">Lost <span aria-hidden="true">→</span></a> releases with no surviving page, lost in the Dropbox purge</p>
+</main>
+<footer class="foot"><span>lukechrisinger.com</span><span class="typeset-credit">Set in ninety-six faces: a pseudo-broken display: the name and readouts in Sixtyfour Convergence, headings and labels in Workbench, three more dealt at random</span></footer>
+</div>
+<script>
+document.querySelectorAll('.filter input').forEach(function (input) {
+  var table = document.getElementById(input.dataset.table);
+  var out = document.querySelector('output[data-for="' + input.dataset.table + '"]');
+  var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+  var empty = table.parentNode.querySelector('.empty');
+  rows.forEach(function (r) { r._t = r.textContent.toLowerCase().replace(/\s+/g, ' '); });
+  out.value = rows.length;
+  document.querySelectorAll('[data-count="' + input.dataset.table + '"]').forEach(function (s) { s.textContent = rows.length; });
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase(), n = 0;
+    rows.forEach(function (r) { var hit = !q || r._t.indexOf(q) > -1; r.hidden = !hit; if (hit) n++; });
+    out.value = n;
+    empty.hidden = n > 0;
+  });
+});
+// Row order per table: catalogue order, newest or oldest first. Lost releases are on /lost/.
+// Each row keeps its catalogue index, so either order can be rebuilt; repeated project names are re-marked after.
+function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+document.querySelectorAll('table.releases').forEach(function (table) {
+  var body = table.tBodies[0];
+  var rows = Array.prototype.slice.call(body.rows);
+  rows.forEach(function (r, i) { r._i = i; });
+  var state = { oldest: false };
+  table._render = function () {
+    var dir = state.oldest ? -1 : 1;
+    rows.slice().sort(function (a, b) { return (a._i - b._i) * dir; }).forEach(function (r) { body.appendChild(r); });
+    var prev = null;
+    Array.prototype.forEach.call(body.rows, function (r) {
+      var p = r.querySelector('td.proj').textContent;
+      r.classList.toggle('repeat', p === prev);
+      prev = p;
+    });
+  };
+  table._state = state;
+});
+document.querySelectorAll('button.order').forEach(function (btn) {
+  var table = document.getElementById(btn.dataset.table);
+  function apply(oldest) {
+    table._state.oldest = oldest;
+    table._render();
+    btn.setAttribute('aria-pressed', oldest ? 'true' : 'false');
+    btn.firstChild.nodeValue = oldest ? 'oldest first ' : 'newest first ';
+    btn.lastChild.textContent = oldest ? '↑' : '↓';
+    store('lcOrder', oldest ? 'oldest' : 'newest');
+  }
+  if (load('lcOrder') === 'oldest') apply(true);
+  btn.addEventListener('click', function () { apply(btn.getAttribute('aria-pressed') !== 'true'); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+/* /cyberc/ — harder cyber. Loads after /stylesheets/styles.css and only acts under
+   <html data-tilt="cyber" data-cyber="hard">, so the main site's cyber tilt is untouched.
+   Pushes the same deal further: a wider dealt split (3–6px, head script), a third violet ghost on the
+   name, heavier scanlines + glow + frost tint, a neon grid floor driving under the header (.cc-grid,
+   cyberc.js adds it), brief slice glitches on the name (.cc-glitch, every 6–18 s), neon rules and row
+   bars. No flashing: glitches are short sideways slips with no change in brightness, and reduced
+   motion stops the grid, the glitches and the hum. Light keeps neon to accents, like the main tilt. */
+:root[data-cyber="hard"] {
+  --neon-c: #6a00d8;
+  --glow: 0.45; --scanlines: 0.07; --tint: 16%;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-cyber="hard"]:not([data-theme="light"]) {
+    --paper: #07040d; --row-hover: #1a0f2e; --neon-c: #b14aff;
+    --glow: 1.5; --scanlines: 0.22; --tint: 30%;
+  }
+}
+:root[data-cyber="hard"][data-theme="dark"] {
+  --paper: #07040d; --row-hover: #1a0f2e; --neon-c: #b14aff;
+  --glow: 1.5; --scanlines: 0.22; --tint: 30%;
+}
+
+/* the name: split pair + a violet ghost at twice the split + glow (text-shadow keeps the fit exact) */
+[data-cyber="hard"] .wordmark {
+  text-shadow:
+    calc(var(--split) * 1px) 0 0 color-mix(in srgb, var(--neon-a) 80%, transparent),
+    calc(var(--split) * -1px) 0 0 color-mix(in srgb, var(--neon-b) 80%, transparent),
+    calc(var(--split) * 2px) calc(var(--split) * 0.5px) 0 color-mix(in srgb, var(--neon-c) 35%, transparent),
+    0 0 calc(28px * var(--glow)) color-mix(in srgb, var(--neon-a) calc(50% * var(--glow)), transparent);
+}
+/* slice glitch: three bands of the name slip sideways for ~260 ms; same colours, same brightness */
+[data-cyber="hard"] .wordmark.cc-glitch { animation: cc-slice 260ms steps(1) 1, cy-hum 9s steps(1) infinite; }
+@keyframes cc-slice {
+  0%   { clip-path: inset(0 0 62% 0);  transform: translateX(calc(var(--split) * 3px)); }
+  20%  { clip-path: inset(38% 0 30% 0); transform: translateX(calc(var(--split) * -4px)); }
+  40%  { clip-path: inset(70% 0 0 0);  transform: translateX(calc(var(--split) * 2px)); }
+  60%  { clip-path: inset(20% 0 45% 0); transform: translateX(calc(var(--split) * -2px)); }
+  80%  { clip-path: none; transform: translateX(calc(var(--split) * 1px)); }
+  100% { clip-path: none; transform: none; }
+}
+[data-cyber="hard"] .cat-head h2 {
+  text-shadow:
+    1px 0 0 color-mix(in srgb, var(--neon-a) 60%, transparent),
+    -1px 0 0 color-mix(in srgb, var(--neon-b) 60%, transparent),
+    0 0 calc(10px * var(--glow)) color-mix(in srgb, var(--neon-b) 55%, transparent);
+}
+
+/* neon rules: the header's bottom edge and the nav's dividers run magenta → violet → cyan */
+[data-cyber="hard"] .mast { border-bottom: 0; }
+[data-cyber="hard"] .mast::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--neon-a), var(--neon-c) 50%, var(--neon-b));
+  box-shadow: 0 0 calc(12px * var(--glow)) color-mix(in srgb, var(--neon-c) 70%, transparent);
+}
+[data-cyber="hard"] .nav section + section { border-left-color: color-mix(in srgb, var(--neon-c) 55%, var(--rule)); }
+[data-cyber="hard"] .releases tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--neon-a); }
+[data-cyber="hard"] .releases tbody tr:hover { background: var(--row-hover); }
+
+/* the grid floor: perspective lines in the glass's lower half, over the frost, under the text */
+.cc-grid {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 52%; z-index: 2;
+  overflow: hidden; pointer-events: none; perspective: 260px; perspective-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+}
+.cc-grid::before {
+  content: ""; position: absolute; left: -60%; right: -60%; top: 0; height: 220%;
+  transform-origin: 50% 0; transform: rotateX(62deg);
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--neon-b) 55%, transparent) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--neon-a) 50%, transparent) 0 1px, transparent 1px 48px);
+  opacity: calc(0.35 + 0.25 * var(--glow));
+  animation: cc-drive 3.2s linear infinite;
+}
+/* the horizon: a soft violet line where the floor meets the frost */
+.cc-grid::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 34%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-c) 20%, var(--neon-c) 80%, transparent);
+  box-shadow: 0 0 calc(10px * var(--glow)) var(--neon-c);
+  opacity: 0.6;
+}
+@keyframes cc-drive { to { background-position: 0 0, 0 48px; } }
+:root[data-cyber="hard"]:not([data-theme="dark"]) .cc-grid::before { opacity: 0.32; }
+@media (prefers-color-scheme: dark) {
+  :root[data-cyber="hard"]:not([data-theme="light"]) .cc-grid::before { opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-grid::before { animation: none; }
+  [data-cyber="hard"] .wordmark.cc-glitch { animation: none; }
+}
+@media print {
+  .cc-grid, [data-cyber="hard"] .mast::after { display: none; }
+  [data-cyber="hard"] .mast { border-bottom: 2px solid #000; }
+}
