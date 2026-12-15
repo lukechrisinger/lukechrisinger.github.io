@@ -1,4 +1,4 @@
-/* /cyberf/ — cyber F, datamosh (see cyberf.css). Every ~5 s: draw the stills showing in the header
+/* cyberf layer of /cyberg/ (was the /cyberf/ page, archived 2026-12-15) — cyber F, datamosh (see cyberf.css). Every ~5 s: draw the stills showing in the header
    glass into a small canvas, pixel-sort runs of columns (by brightness, downward) and shift a few
    macroblocks, then crossfade it in. Every 8–20 s one visible row smears. Paused in hidden tabs; off
    for reduced motion. The stills are same-origin, so getImageData is allowed. */

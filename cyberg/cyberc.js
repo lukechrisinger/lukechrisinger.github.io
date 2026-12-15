@@ -1,4 +1,4 @@
-/* /cyberc/ — harder cyber (see cyberc.css). Adds the grid floor to the header glass and, every
+/* cyberc layer of /cyberg/ (was the /cyberc/ page, archived 2026-12-15) — harder cyber (see cyberc.css). Adds the grid floor to the header glass and, every
    6–18 s, a ~260 ms slice glitch on the name. Glitches skip reduced motion and hidden tabs. */
 (function () {
   var glass = document.querySelector('.mast-glass');

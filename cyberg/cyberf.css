@@ -1,4 +1,4 @@
-/* /cyberf/ — cyber F, datamosh. Loads after /stylesheets/styles.css and only acts under
+/* cyberf layer of /cyberg/ (was the /cyberf/ page, archived 2026-12-15) — cyber F, datamosh. Loads after /stylesheets/styles.css and only acts under
    <html data-tilt="cyber" data-cyber="mosh">. The header glass corrupts like broken video: cyberf.js
    renders the dealt stills at low resolution into a canvas, pixel-sorts runs of columns into streaks and
    shifts a few macroblocks, then crossfades the new frame in over 1.4 s every ~5 s (.cf-mosh, two

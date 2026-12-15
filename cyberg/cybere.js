@@ -1,4 +1,4 @@
-/* /cybere/ — cyber E, wet neon (see cybere.css). Adds the rain layer to the header glass and the name's
+/* cybere layer of /cyberg/ (was the /cybere/ page, archived 2026-12-15) — cyber E, wet neon (see cybere.css). Adds the rain layer to the header glass and the name's
    reflection under it. The reflection copies the name's text and its fitted size/axes whenever type.js
    refits it (style changes, resizes, Shuffle), so it always lines up. The ripple is an SVG turbulence
    whose base frequency drifts over 9 s; reduced motion drops the animate element. */
