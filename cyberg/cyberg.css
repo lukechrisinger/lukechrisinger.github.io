@@ -1,0 +1,26 @@
+/* /cyberg/ — cyber G: C (hard), F (mosh) and E (wet) merged on <html data-cyber="hard wet mosh">.
+   Loads after cyberc.css, cyberf.css and cybere.css, which act on their own tokens (~=); this file only
+   settles where they meet. Glass, bottom to top: stills, frost, mosh canvas (F), grid floor (C), rain +
+   neon pools (E), the halftone. The name: C's wide split + violet ghost inside E's neon tube bloom; it
+   still slice-glitches (C) and keeps its wet reflection (E). Rows: C's magenta edge bar, E's sheen, F's
+   smear. No flashing, as in each part; reduced motion stops all three. */
+:root[data-cyber~="hard"][data-cyber~="wet"] { --tube: 0.6; }
+@media (prefers-color-scheme: dark) {
+  :root[data-cyber~="hard"][data-cyber~="wet"]:not([data-theme="light"]) {
+    --paper: #07050d; --row-hover: #14102a; --tube: 1; --mosh: 0.45;
+  }
+}
+:root[data-cyber~="hard"][data-cyber~="wet"][data-theme="dark"] {
+  --paper: #07050d; --row-hover: #14102a; --tube: 1; --mosh: 0.45;
+}
+[data-cyber~="hard"][data-cyber~="wet"] .wordmark {
+  text-shadow:
+    calc(var(--split) * 1px) 0 0 color-mix(in srgb, var(--neon-a) 80%, transparent),
+    calc(var(--split) * -1px) 0 0 color-mix(in srgb, var(--neon-b) 80%, transparent),
+    calc(var(--split) * 2px) calc(var(--split) * 0.5px) 0 color-mix(in srgb, var(--neon-c) 35%, transparent),
+    0 0 calc(4px * var(--tube)) color-mix(in srgb, var(--neon-a) 85%, transparent),
+    0 0 calc(18px * var(--tube)) color-mix(in srgb, var(--neon-a) 60%, transparent),
+    0 0 calc(44px * var(--tube)) color-mix(in srgb, var(--neon-c) 40%, transparent);
+}
+/* the rain and pools sit over the grid floor; keep the floor's lines legible through them */
+[data-cyber~="hard"][data-cyber~="wet"] .ce-rain::after { opacity: 0.8; }

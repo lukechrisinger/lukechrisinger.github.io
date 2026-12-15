@@ -5,18 +5,18 @@
    cyan light pooling at the glass's foot, and a puddle sheen on the hovered row. No flashing: the tube
    keeps the tilt's gentle 9 s hum, rain and ripple are slow, steady drifts. Reduced motion stops the
    rain and the ripple (the reflection stays, still). Light: overcast, the neon kept to accents. */
-:root[data-cyber="wet"] { --rain: rgb(13 11 22 / 0.10); --pool: 0.18; --tube: 0.55; }
+:root[data-cyber~="wet"] { --rain: rgb(13 11 22 / 0.10); --pool: 0.18; --tube: 0.55; }
 @media (prefers-color-scheme: dark) {
-  :root[data-cyber="wet"]:not([data-theme="light"]) {
+  :root[data-cyber~="wet"]:not([data-theme="light"]) {
     --paper: #06070d; --row-hover: #0f1220; --rain: rgb(190 235 255 / 0.13); --pool: 0.42; --tube: 1;
   }
 }
-:root[data-cyber="wet"][data-theme="dark"] {
+:root[data-cyber~="wet"][data-theme="dark"] {
   --paper: #06070d; --row-hover: #0f1220; --rain: rgb(190 235 255 / 0.13); --pool: 0.42; --tube: 1;
 }
 
 /* the tube: a white-hot core, a tight magenta sheath and a wide soft bloom (text-shadow: fit untouched) */
-[data-cyber="wet"] .wordmark {
+[data-cyber~="wet"] .wordmark {
   text-shadow:
     calc(var(--split) * 1px) 0 0 color-mix(in srgb, var(--neon-a) 60%, transparent),
     calc(var(--split) * -1px) 0 0 color-mix(in srgb, var(--neon-b) 60%, transparent),
@@ -62,13 +62,13 @@
 }
 
 /* the row: a puddle sheen sweeping in from the left, a thin lit edge underneath */
-[data-cyber="wet"] .releases tbody tr:is(:hover, :focus-within) {
+[data-cyber~="wet"] .releases tbody tr:is(:hover, :focus-within) {
   background:
     linear-gradient(90deg, color-mix(in srgb, var(--neon-a) 16%, transparent), transparent 45%, color-mix(in srgb, var(--neon-b) 10%, transparent)),
     var(--row-hover);
   box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--neon-b) 55%, transparent);
 }
-[data-cyber="wet"] .mast { border-bottom-color: color-mix(in srgb, var(--neon-a) 60%, var(--rule-strong)); }
+[data-cyber~="wet"] .mast { border-bottom-color: color-mix(in srgb, var(--neon-a) 60%, var(--rule-strong)); }
 
 @media (prefers-reduced-motion: reduce) {
   .ce-rain { animation: none; background: none; -webkit-mask-image: none; mask-image: none; }

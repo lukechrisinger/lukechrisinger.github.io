@@ -5,11 +5,11 @@
    canvases). Now and then one visible row smears sideways for ~0.3 s (.cf-smear). No flashing: the
    pixels are the stills' own, so overall brightness holds, and every change fades or slides.
    Reduced motion: no mosh, no smear. */
-:root[data-cyber="mosh"] { --mosh: 0.38; }
+:root[data-cyber~="mosh"] { --mosh: 0.38; }
 @media (prefers-color-scheme: dark) {
-  :root[data-cyber="mosh"]:not([data-theme="light"]) { --mosh: 0.62; --paper: #08070b; }
+  :root[data-cyber~="mosh"]:not([data-theme="light"]) { --mosh: 0.62; --paper: #08070b; }
 }
-:root[data-cyber="mosh"][data-theme="dark"] { --mosh: 0.62; --paper: #08070b; }
+:root[data-cyber~="mosh"][data-theme="dark"] { --mosh: 0.62; --paper: #08070b; }
 
 .cf-mosh {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
@@ -23,7 +23,7 @@
 .cf-mosh canvas.on { opacity: var(--mosh); }
 
 /* the smear: the row's text trailed by fading copies to one side, and a small slip */
-[data-cyber="mosh"] .releases tbody tr.cf-smear td {
+[data-cyber~="mosh"] .releases tbody tr.cf-smear td {
   text-shadow:
     3px 0 0 color-mix(in srgb, currentColor 60%, transparent), 6px 0 0 color-mix(in srgb, currentColor 45%, transparent),
     10px 0 0 color-mix(in srgb, var(--neon-a) 35%, transparent), 15px 0 0 color-mix(in srgb, var(--neon-b) 25%, transparent),
@@ -31,7 +31,7 @@
   animation: cf-slip 300ms steps(3) 1;
 }
 @keyframes cf-slip { 0% { transform: translateX(0); } 33% { transform: translateX(4px); } 66% { transform: translateX(-2px); } 100% { transform: none; } }
-[data-cyber="mosh"] .wordmark { image-rendering: pixelated; }
+[data-cyber~="mosh"] .wordmark { image-rendering: pixelated; }
 
 @media (prefers-reduced-motion: reduce) { .cf-mosh { display: none; } }
 @media print { .cf-mosh { display: none; } }
