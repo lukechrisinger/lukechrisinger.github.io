@@ -1,0 +1,77 @@
+/* /cybere/ — cyber E, wet neon. Loads after /stylesheets/styles.css and only acts under
+   <html data-tilt="cyber" data-cyber="wet">. A rain-street sign: the name lit as neon tubing, its
+   reflection below on wet tarmac (.ce-reflect, cybere.js: a flipped, blurred, faded copy that ripples
+   slowly through an SVG displacement), fine slanted rain over the header glass (.ce-rain), magenta and
+   cyan light pooling at the glass's foot, and a puddle sheen on the hovered row. No flashing: the tube
+   keeps the tilt's gentle 9 s hum, rain and ripple are slow, steady drifts. Reduced motion stops the
+   rain and the ripple (the reflection stays, still). Light: overcast, the neon kept to accents. */
+:root[data-cyber="wet"] { --rain: rgb(13 11 22 / 0.10); --pool: 0.18; --tube: 0.55; }
+@media (prefers-color-scheme: dark) {
+  :root[data-cyber="wet"]:not([data-theme="light"]) {
+    --paper: #06070d; --row-hover: #0f1220; --rain: rgb(190 235 255 / 0.13); --pool: 0.42; --tube: 1;
+  }
+}
+:root[data-cyber="wet"][data-theme="dark"] {
+  --paper: #06070d; --row-hover: #0f1220; --rain: rgb(190 235 255 / 0.13); --pool: 0.42; --tube: 1;
+}
+
+/* the tube: a white-hot core, a tight magenta sheath and a wide soft bloom (text-shadow: fit untouched) */
+[data-cyber="wet"] .wordmark {
+  text-shadow:
+    calc(var(--split) * 1px) 0 0 color-mix(in srgb, var(--neon-a) 60%, transparent),
+    calc(var(--split) * -1px) 0 0 color-mix(in srgb, var(--neon-b) 60%, transparent),
+    0 0 calc(4px * var(--tube)) color-mix(in srgb, var(--neon-a) 90%, transparent),
+    0 0 calc(18px * var(--tube)) color-mix(in srgb, var(--neon-a) 70%, transparent),
+    0 0 calc(46px * var(--tube)) color-mix(in srgb, var(--neon-a) 45%, transparent);
+}
+
+/* the reflection: a flipped copy under the name, cropped to ~half its height, fading into the tarmac */
+.ce-reflect {
+  grid-column: 1; margin: 0; overflow: hidden; pointer-events: none; user-select: none;
+  height: 0.5em; line-height: 0.95; white-space: nowrap; text-transform: uppercase;
+  font-family: var(--hero); color: inherit;
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent 92%);
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent 92%);
+}
+.ce-reflect span {
+  display: block; transform: scaleY(-1); transform-origin: 50% 47.5%;
+  margin-top: -0.06em; /* meet the baseline of the name above */
+  filter: blur(1.2px) url(#ce-ripple);
+  text-shadow: 0 0 calc(20px * var(--tube)) color-mix(in srgb, var(--neon-a) 60%, transparent);
+}
+
+/* rain: two slanted layers of fine streaks drifting down the glass at different speeds */
+.ce-rain {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    repeating-linear-gradient(104deg, transparent 0 13px, var(--rain) 13px 14px, transparent 14px 37px),
+    repeating-linear-gradient(101deg, transparent 0 29px, var(--rain) 29px 30px, transparent 30px 71px);
+  background-size: 100% 46px, 100% 83px;
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 9px, transparent 9px 23px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 9px, transparent 9px 23px);
+  animation: ce-rain 1.1s linear infinite;
+}
+@keyframes ce-rain { to { background-position: -10px 46px, -14px 83px; } }
+/* neon pooling on the wet ground at the glass's foot */
+.ce-rain::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%;
+  background:
+    radial-gradient(40% 60% at 22% 100%, color-mix(in srgb, var(--neon-a) calc(var(--pool) * 100%), transparent), transparent 70%),
+    radial-gradient(35% 55% at 78% 100%, color-mix(in srgb, var(--neon-b) calc(var(--pool) * 90%), transparent), transparent 70%);
+  -webkit-mask-image: none; mask-image: none;
+}
+
+/* the row: a puddle sheen sweeping in from the left, a thin lit edge underneath */
+[data-cyber="wet"] .releases tbody tr:is(:hover, :focus-within) {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--neon-a) 16%, transparent), transparent 45%, color-mix(in srgb, var(--neon-b) 10%, transparent)),
+    var(--row-hover);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--neon-b) 55%, transparent);
+}
+[data-cyber="wet"] .mast { border-bottom-color: color-mix(in srgb, var(--neon-a) 60%, var(--rule-strong)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ce-rain { animation: none; background: none; -webkit-mask-image: none; mask-image: none; }
+  .ce-reflect span { filter: blur(1.2px); }
+}
+@media print { .ce-reflect, .ce-rain { display: none; } }
