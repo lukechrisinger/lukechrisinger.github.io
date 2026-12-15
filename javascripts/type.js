@@ -41,7 +41,8 @@
       });
       var dv = window.lcDevice;
       if (dv) el.appendChild(document.createTextNode(' · device ' + dv.dead + ' dead pixels, ' + dv.lines + ' stuck lines'));
-      if (document.documentElement.getAttribute('data-tilt') === 'cyber') el.appendChild(document.createTextNode(' · tilt cyber'));
+      var tilt = document.documentElement.getAttribute('data-tilt');
+      if (tilt) el.appendChild(document.createTextNode(' · tilt ' + tilt));
       el.appendChild(document.createTextNode(' — sitting out: '));
       hand.out.forEach(function (name, i) {
         if (i) el.appendChild(document.createTextNode(', '));
@@ -70,7 +71,8 @@
   // each letter keeps its width. Off under prefers-reduced-motion and while the tab is hidden.
   var DK_SEL = '.wordmark, .cat-head h2, .nav a, .nav .label, .mast .meta, .releases td.rel a, ' +
     '.releases td.proj, .releases td.no, .lost-link, .projects a, .back, .lost-page h1, .lost-page td';
-  var NOISE = '░▒▓▚▞▖▗▘▝▙▛▜▟:·.';
+  // Teleweb tilt: teletext mosaic blocks only (CSS colours them in the seven teletext colours).
+  var NOISE = document.documentElement.getAttribute('data-tilt') === 'teleweb' ? '▖▗▘▝▙▚▛▜▞▟▀▄▌▐█' : '░▒▓▚▞▖▗▘▝▙▛▜▟:·.';
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var live = 0, SLOW = 4; // tempo: every letter step and the gap between decays, ×4 (quarter speed)
   function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -172,7 +174,11 @@
   // move, the events are brief, small and paper-toned, and they stop for reduced motion and hidden tabs.
   // Cyber tilt (<html data-tilt="cyber">): scanlines + vignette + roll band (.cy, drawn by CSS) and
   // neon fringes on tears. '#rrggbb' → [r, g, b] in 0–1 for feColorMatrix.
-  var CY = document.documentElement.getAttribute('data-tilt') === 'cyber';
+  // Teleweb tilt (<html data-tilt="teleweb">, 70s teletext × 90s early web): the same .cy overlay and
+  // fringed tears (in teletext red/cyan), plus a teletext page header inside a 90s title bar (.tw-bar,
+  // its clock ticking once a second: a text change, not a flash) and a 90s hit counter in the footer.
+  var TILT = document.documentElement.getAttribute('data-tilt');
+  var CY = TILT === 'cyber' || TILT === 'teleweb', TW = TILT === 'teleweb';
   function rgb(hex) {
     var m = /#([0-9a-f]{6})/i.exec(hex || '') || [0, 'ffffff'];
     return [0, 2, 4].map(function (i) { return (parseInt(m[1].substr(i, 2), 16) / 255).toFixed(3); });
@@ -182,6 +188,30 @@
     cy.className = 'cy';
     cy.setAttribute('aria-hidden', 'true');
     document.body.appendChild(cy);
+  }
+  if (TW && !document.querySelector('.tw-bar')) {
+    var bar = document.createElement('div'), D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      page = 100 + Math.floor(Math.random() * 800);
+    bar.className = 'tw-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<span class="tw-p">P' + page + '</span><span class="tw-s">LCC ' + page +
+      '</span><span class="tw-d"></span><span class="tw-t"></span><span class="tw-x">_ □ ×</span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+    var two = function (n) { return (n < 10 ? '0' : '') + n; };
+    (function tick() {
+      var n = new Date();
+      bar.querySelector('.tw-d').textContent = D[n.getDay()] + ' ' + two(n.getDate()) + ' ' + M[n.getMonth()];
+      bar.querySelector('.tw-t').textContent = two(n.getHours()) + ':' + two(n.getMinutes()) + '/' + two(n.getSeconds());
+      setTimeout(tick, 1000 - n.getMilliseconds());
+    })();
+    document.querySelectorAll('footer.foot').forEach(function (f) {
+      if (f.querySelector('.tw-hits')) return;
+      var s = document.createElement('span');
+      s.className = 'tw-hits';
+      s.innerHTML = 'You are visitor <b>' + String(1000 + Math.floor(Math.random() * 98000)).padStart(6, '0') + '</b>';
+      f.appendChild(s);
+    });
   }
 
   var device = (function () {

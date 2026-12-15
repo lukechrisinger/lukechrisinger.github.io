@@ -1755,3 +1755,103 @@ footer.foot {
   .filter { display: none; }
   .releases th { position: static; }
 }
+
+/* Tilt: teleweb (<html data-tilt="teleweb">): 70s teletext merged with the 90s early web, from fork C's
+   two decades, across every page. Same deal, faces, glass, reel, decay and device. Light shows the 90s
+   face (silver desktop, blue underlined links), dark the 70s face (black field, the seven pure teletext
+   colours); both carry the merged chrome: bevelled buttons, teletext blue/yellow label bands, a colour-bar
+   rule, a WordArt-blue drop under the name, mosaic decay in teletext colours, teletext header in a 90s
+   title bar (.tw-bar) and a hit counter (type.js adds both), CRT scanlines (.cy) and red/cyan tear fringes. */
+:root[data-tilt="teleweb"] {
+  --paper: #c0c0c0; --ink: #000000; --muted: #404040; --rule: #9a9a9a; --rule-strong: #000000;
+  --accent: #0000ee; --on-accent: #ffffff; --row-hover: #ffff80;
+  --link: #0000ee; --visited: #551a8b; --band-ink: #ffff00; --band: #0000ff;
+  --neon-a: #ff0000; --neon-b: #00b0c0;
+  --bev-hi: #ffffff; --bev-lo: #404040; --btn: #c0c0c0; --btn-ink: #000000;
+  --scanlines: 0.05; --glow: 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-tilt="teleweb"]:not([data-theme="light"]) {
+    --paper: #000000; --ink: #ffffff; --muted: #00ffff; --rule: #303030; --rule-strong: #ffffff;
+    --accent: #ffff00; --on-accent: #000000; --row-hover: #00007a;
+    --link: #00ffff; --visited: #ff00ff;
+    --neon-a: #ff0000; --neon-b: #00ffff;
+    --bev-hi: #ffffff; --bev-lo: #5a5a5a; --btn: #000000; --btn-ink: #ffff00;
+    --scanlines: 0.18; --glow: 0.6;
+  }
+}
+:root[data-tilt="teleweb"][data-theme="dark"] {
+  --paper: #000000; --ink: #ffffff; --muted: #00ffff; --rule: #303030; --rule-strong: #ffffff;
+  --accent: #ffff00; --on-accent: #000000; --row-hover: #00007a;
+  --link: #00ffff; --visited: #ff00ff;
+  --neon-a: #ff0000; --neon-b: #00ffff;
+  --bev-hi: #ffffff; --bev-lo: #5a5a5a; --btn: #000000; --btn-ink: #ffff00;
+  --scanlines: 0.18; --glow: 0.6;
+}
+/* the name: Sixtyfour's own RGB palette kept, plus a hard WordArt drop in teletext blue (layout untouched) */
+[data-tilt="teleweb"] .wordmark { text-shadow: 3px 3px 0 #0000ff; }
+/* labels and headings: double-height teletext bands, yellow on blue, edged like a 90s panel */
+[data-tilt="teleweb"] .label, [data-tilt="teleweb"] .releases th {
+  color: var(--band-ink); background: var(--band); padding: 2px 6px;
+  box-shadow: inset 1px 1px 0 color-mix(in srgb, #fff 45%, transparent), inset -1px -1px 0 color-mix(in srgb, #000 45%, transparent);
+}
+[data-tilt="teleweb"] .cat-head h2 { color: var(--ink); text-shadow: 2px 2px 0 color-mix(in srgb, #0000ff 70%, transparent); }
+/* links: underlined, link blue and visited purple (90s), cyan and magenta on the teletext field */
+[data-tilt="teleweb"] .releases td.rel a, [data-tilt="teleweb"] .nav a, [data-tilt="teleweb"] .projects a,
+[data-tilt="teleweb"] .lost-link a, [data-tilt="teleweb"] .back {
+  color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px;
+}
+[data-tilt="teleweb"] .releases td.rel a:visited, [data-tilt="teleweb"] .nav a:visited, [data-tilt="teleweb"] .projects a:visited { color: var(--visited); }
+[data-tilt="teleweb"] .releases td.proj a { color: var(--ink); }
+/* buttons: outset bevel, pressed inset; hover lights teletext yellow */
+[data-tilt="teleweb"] .shuffle, [data-tilt="teleweb"] button.order {
+  border-radius: 0; background: var(--btn); color: var(--btn-ink);
+  border: 2px solid; border-color: var(--bev-hi) var(--bev-lo) var(--bev-lo) var(--bev-hi); box-shadow: 1px 1px 0 #000;
+}
+[data-tilt="teleweb"] .shuffle:hover, [data-tilt="teleweb"] .shuffle:focus-visible,
+[data-tilt="teleweb"] button.order:hover, [data-tilt="teleweb"] button.order:focus-visible { background: #ffff00; color: #000; border-color: var(--bev-hi) var(--bev-lo) var(--bev-lo) var(--bev-hi); }
+[data-tilt="teleweb"] .shuffle:active, [data-tilt="teleweb"] button.order:active { border-color: var(--bev-lo) var(--bev-hi) var(--bev-hi) var(--bev-lo); box-shadow: none; }
+/* the six-colour teletext bar as the rule above the nav */
+[data-tilt="teleweb"] .nav { border-top: 6px solid; border-image: linear-gradient(90deg, #ff0000 0 16.6%, #00ff00 0 33.3%, #ffff00 0 50%, #0000ff 0 66.6%, #ff00ff 0 83.3%, #00ffff 0) 1; }
+/* glass: teletext-saturated stills under a chunky 6px mosaic grid, then the usual fade to paper */
+[data-tilt="teleweb"] .mast-glass-track { filter: saturate(1.7) contrast(1.2); }
+[data-tilt="teleweb"] .mast-glass::after {
+  background:
+    linear-gradient(to bottom, transparent 45%, color-mix(in srgb, var(--paper) 80%, transparent) 85%, var(--paper)),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--paper) 22%, transparent) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--paper) 22%, transparent) 0 1px, transparent 1px 6px),
+    color-mix(in srgb, var(--paper) 14%, transparent);
+}
+/* reel tiles: 90s window bevels */
+[data-tilt="teleweb"] .mast-reel img, [data-tilt="teleweb"] .mast-reel video {
+  border: 2px solid; border-color: var(--bev-hi) var(--bev-lo) var(--bev-lo) var(--bev-hi); border-radius: 0;
+}
+[data-tilt="teleweb"] .releases tbody tr:hover td { background: var(--row-hover); }
+/* decay: mosaic blocks in the seven teletext colours (light keeps them darker for contrast) */
+[data-tilt="teleweb"] .dk-n::after { opacity: 1; color: #d00000; }
+[data-tilt="teleweb"] .dk-c:nth-child(3n+1).dk-n::after { color: #0000ff; }
+[data-tilt="teleweb"] .dk-c:nth-child(3n+2).dk-n::after { color: #008000; }
+@media (prefers-color-scheme: dark) {
+  [data-tilt="teleweb"]:not([data-theme="light"]) .dk-n::after { color: #ff00ff; }
+  [data-tilt="teleweb"]:not([data-theme="light"]) .dk-c:nth-child(3n+1).dk-n::after { color: #00ff00; }
+  [data-tilt="teleweb"]:not([data-theme="light"]) .dk-c:nth-child(3n+2).dk-n::after { color: #ffff00; }
+}
+/* the teletext header row inside a 90s title bar (type.js) */
+.tw-bar {
+  position: relative; z-index: 3; /* above the glass, which runs 56px up into the wrapper's top padding */
+  display: flex; gap: 0 1.2em; align-items: center; padding: 3px 10px; overflow: hidden; white-space: nowrap;
+  font: 400 13px/1.3 var(--pixel), ui-monospace, monospace; color: #fff;
+  background: linear-gradient(90deg, #000080, #1084d0);
+}
+.tw-bar .tw-p { color: #ffff00; }
+.tw-bar .tw-s { color: #00ff00; }
+.tw-bar .tw-d { color: #00ffff; }
+.tw-bar .tw-t { color: #ffff00; }
+.tw-bar .tw-x { margin-left: auto; font-family: ui-monospace, Menlo, monospace; letter-spacing: .3em; opacity: .85; }
+.tw-hits b { font: 400 1em var(--pixel), ui-monospace, monospace; background: #000; color: #00ff00; padding: 0 5px; letter-spacing: .08em; }
+@media (max-width: 480px) { .tw-bar .tw-s, .tw-bar .tw-x { display: none; } }
+@media print {
+  .tw-bar { display: none; }
+  :root[data-tilt="teleweb"] { --paper: #fff; --ink: #000; --muted: #444; --rule: #bbb; }
+  [data-tilt="teleweb"] .wordmark, [data-tilt="teleweb"] .cat-head h2 { text-shadow: none; }
+}
