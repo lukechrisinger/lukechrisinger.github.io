@@ -21,7 +21,7 @@
   image-rendering: pixelated; opacity: 0; transition: opacity 1.4s linear;
   /* a light blur of its own (the mosh sits above the frost pane): softens the stills' Sora watermark
      in the glitch while the streaks and blocks still read; 10px lost the effect (2026-12-16) */
-  filter: blur(1.5px) saturate(1.15);
+  filter: blur(1.5px) saturate(1.15) brightness(0.8); /* slight darkening (user, 2026-12-16) */
 }
 .cf-mosh canvas.on { opacity: var(--mosh); }
 
