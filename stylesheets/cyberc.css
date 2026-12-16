@@ -1,8 +1,8 @@
-/* /cyberi/ — cyber I = main (A + F datamosh) + Cyber C without its grid floor — harder cyber. Loads after
-   styles.css and cyberf.css and only acts under <html data-tilt="cyber" data-cyber="hard …">.
+/* Cyber C layer of the main site (from /cyberi/ "cyber I", 2026-12-16) — harder cyber on top of the datamosh.
+   Loads after styles.css and cyberf.css and only acts under <html data-tilt="cyber" data-cyber="hard …">.
    A wider dealt split (3–6px, head script), a violet ghost on the name, heavier scanlines + glow + frost
-   tint, neon rules and row bars. The slice glitch on the name was dropped (user, 2026-12-16), so this
-   layer is CSS only. */
+   tint, neon rules and row bars. No grid floor and no slice glitch (both dropped by the user), so this
+   layer is CSS only. /cyberi/ loads the same file. */
 :root[data-cyber~="hard"] {
   --neon-c: #6a00d8;
   --glow: 0.45; --scanlines: 0.07; --tint: 16%;
