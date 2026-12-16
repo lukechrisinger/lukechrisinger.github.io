@@ -56,6 +56,10 @@
 [data-cyber~="hard"] .releases tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--neon-a); }
 [data-cyber~="hard"] .releases tbody tr:hover { background: var(--row-hover); }
 
+/* no screen tear here (user, 2026-12-16): type.js still deals the dead pixels, stuck lines and dropouts,
+   but its tear works by an inline SVG filter on .wrapper, which this holds off */
+[data-cyber~="hard"] .wrapper { filter: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
   [data-cyber~="hard"] .wordmark.cc-glitch { animation: none; }
 }
