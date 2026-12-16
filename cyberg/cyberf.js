@@ -44,9 +44,65 @@
       }
       cv[cur].classList.remove('on'); cur = 1 - cur; cv[cur].classList.add('on');
     }
-    function loop() { if (!document.hidden) frame(); setTimeout(loop, 4500 + Math.random() * 1500); }
+    // the page layer (2026-12-16): the same mosh carried down the whole document behind the content,
+    // tiled from the header's dealt stills, dimming toward the bottom (mask in cyberf.css). The canvas
+    // stays small (192 px wide, height in proportion), so the sort is cheap even on a long page.
+    var pg = document.createElement('div'), pv = [document.createElement('canvas'), document.createElement('canvas')], pcur = 0;
+    pg.className = 'cf-page'; pg.setAttribute('aria-hidden', 'true');
+    pv.forEach(function (c) { pg.appendChild(c); });
+    document.body.appendChild(pg);
+    function sizePage() {
+      var g = glass.getBoundingClientRect(), top = g.bottom + scrollY;
+      pg.style.height = Math.max(document.body.offsetHeight, innerHeight) + 'px';
+      pg.style.setProperty('--cf-in', Math.round(top - g.height * 0.5) + 'px');
+      pg.style.setProperty('--cf-full', Math.round(top + g.height * 0.4) + 'px');
+    }
+    function pageFrame() {
+      sizePage();
+      var vw = document.documentElement.clientWidth, ph = pg.offsetHeight;
+      if (!vw || !ph) return;
+      var tiles = [], seen = {};
+      glass.querySelectorAll('.still').forEach(function (s) {
+        var first = s.querySelector('img'); if (!first || seen[first.src]) return; seen[first.src] = 1;
+        var best = null, bo = -1;
+        s.querySelectorAll('img').forEach(function (im) { var o = +getComputedStyle(im).opacity; if (o > bo && im.complete && im.naturalWidth) { bo = o; best = im; } });
+        if (best) tiles.push({ im: best, w: s.offsetWidth, h: s.offsetHeight });
+      });
+      if (!tiles.length) return;
+      var sc = W / vw, sy = Math.min(sc, 4096 / ph), H = Math.max(24, Math.round(ph * sy)), c = pv[1 - pcur], x = c.getContext('2d', { willReadFrequently: true });
+      c.width = W; c.height = H; x.clearRect(0, 0, W, H);
+      // height capped at 4096 rows: on long, narrow pages the tiles stretch a little taller
+      var th = tiles[0].h * sy, rows = Math.ceil(H / th), t = Math.floor(Math.random() * tiles.length), r, px0, k;
+      for (r = 0; r < rows; r++) {
+        for (px0 = -Math.random() * tiles[0].w * sc; px0 < W; px0 += tw) {
+          var tl = tiles[t++ % tiles.length], tw = tl.w * sc;
+          try { x.drawImage(tl.im, px0, r * th, tw, th); } catch (e) {}
+        }
+      }
+      var img; try { img = x.getImageData(0, 0, W, H); } catch (e) { return; }
+      // sort keys pack brightness above the 32-bit pixel, so a plain numeric Float64Array sort does it
+      var d = img.data, u = new Uint32Array(d.buffer), key = new Float64Array(H), col, y, i, n, m, q;
+      for (col = 0; col < W; col++) for (k = 0; k < rows; k++) {
+        if (Math.random() > 0.34) continue;
+        var y0 = Math.floor((k + Math.random() * 0.6) * th), y1 = Math.min(H, y0 + Math.floor(th * (0.15 + Math.random() * 0.5)));
+        for (y = y0, m = 0; y < y1; y++, m++) { i = y * W + col; q = i * 4; key[m] = ((d[q] * 77 + d[q + 1] * 150 + d[q + 2] * 29) >> 8) * 4294967296 + u[i]; }
+        var ks = key.subarray(0, m).sort();
+        for (y = y0, n = m - 1; y < y1; y++, n--) u[y * W + col] = ks[n] % 4294967296;
+      }
+      // macroblocks shifted in the array (drawImage of a canvas onto itself copies the whole bitmap each time)
+      for (n = 0; n < 10 * rows; n++) {
+        var bx = Math.floor(Math.random() * (W / 8)) * 8, by = Math.floor(Math.random() * (H / 8)) * 8,
+            sx0 = Math.max(0, Math.min(W - 8, bx + (Math.random() < 0.5 ? -8 : 8) * Math.ceil(Math.random() * 2)));
+        for (y = by; y < Math.min(H, by + 8); y++) u.copyWithin(y * W + bx, y * W + sx0, y * W + sx0 + 8);
+      }
+      x.putImageData(img, 0, 0);
+      pv[pcur].classList.remove('on'); pcur = 1 - pcur; pv[pcur].classList.add('on');
+    }
+    var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(sizePage, 200); });
+    if (window.ResizeObserver) new ResizeObserver(function () { sizePage(); }).observe(document.body);
+    function loop() { if (!document.hidden) { frame(); setTimeout(pageFrame, 60); } setTimeout(loop, 4500 + Math.random() * 1500); }
     setTimeout(loop, 1200);
-    window.cfMosh = frame;
+    window.cfMosh = function () { frame(); pageFrame(); };
   }
   function smear() {
     if (!document.hidden) {
