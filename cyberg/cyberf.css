@@ -19,9 +19,9 @@
 .cf-mosh canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
   image-rendering: pixelated; opacity: 0; transition: opacity 1.4s linear;
-  /* the mosh sits above the frost pane, so it takes the frost's blur itself: the stills' Sora watermark
-     dissolves into the glass instead of showing sharp in the sorted streaks (2026-12-16) */
-  filter: blur(10px) saturate(1.25);
+  /* a light blur of its own (the mosh sits above the frost pane): softens the stills' Sora watermark
+     in the glitch while the streaks and blocks still read; 10px lost the effect (2026-12-16) */
+  filter: blur(1.5px) saturate(1.15);
 }
 .cf-mosh canvas.on { opacity: var(--mosh); }
 
