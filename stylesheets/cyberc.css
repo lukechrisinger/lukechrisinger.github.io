@@ -1,10 +1,9 @@
 /* Cyber C layer of the main site (from /cyberi/ "cyber I", 2026-12-16) — harder cyber on top of the datamosh.
    Loads after styles.css and cyberf.css and only acts under <html data-tilt="cyber" data-cyber="hard …">.
    A wider dealt split (3–6px, head script), a violet ghost on the name, heavier scanlines + glow + frost
-   tint, neon rules and row bars, and a slice glitch on the name (.cc-glitch, every 6–18 s,
-   /javascripts/cyberc.js; dropped then restored by the user 2026-12-16). No grid floor. No flashing:
-   glitches are short sideways slips with no change in brightness; reduced motion stops them.
-   /cyberi/ loads the same files. */
+   tint, neon rules and row bars. No grid floor. The slice glitch on the name (.cc-glitch, every 6–18 s,
+   from /javascripts/cyberc.js) was dropped, restored, then removed for good by the user 2026-12-17:
+   the script is gone (git history has it), and /cyberg/ keeps its own copy. */
 :root[data-cyber~="hard"] {
   --neon-c: #6a00d8;
   --glow: 0.45; --scanlines: 0.07; --tint: 16%;
@@ -28,16 +27,6 @@
     calc(var(--split) * 2px) calc(var(--split) * 0.5px) 0 color-mix(in srgb, var(--neon-c) 35%, transparent),
     0 0 calc(28px * var(--glow)) color-mix(in srgb, var(--neon-a) calc(50% * var(--glow)), transparent);
 }
-/* slice glitch: three bands of the name slip sideways for ~260 ms; same colours, same brightness */
-[data-cyber~="hard"] .wordmark.cc-glitch { animation: cc-slice 260ms steps(1) 1, cy-hum 9s steps(1) infinite; }
-@keyframes cc-slice {
-  0%   { clip-path: inset(0 0 62% 0);  transform: translateX(calc(var(--split) * 3px)); }
-  20%  { clip-path: inset(38% 0 30% 0); transform: translateX(calc(var(--split) * -4px)); }
-  40%  { clip-path: inset(70% 0 0 0);  transform: translateX(calc(var(--split) * 2px)); }
-  60%  { clip-path: inset(20% 0 45% 0); transform: translateX(calc(var(--split) * -2px)); }
-  80%  { clip-path: none; transform: translateX(calc(var(--split) * 1px)); }
-  100% { clip-path: none; transform: none; }
-}
 [data-cyber~="hard"] .cat-head h2 {
   text-shadow:
     1px 0 0 color-mix(in srgb, var(--neon-a) 60%, transparent),
@@ -60,9 +49,6 @@
    but its tear works by an inline SVG filter on .wrapper, which this holds off */
 [data-cyber~="hard"] .wrapper { filter: none !important; }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-cyber~="hard"] .wordmark.cc-glitch { animation: none; }
-}
 @media print {
   [data-cyber~="hard"] .mast::after { display: none; }
   [data-cyber~="hard"] .mast { border-bottom: 2px solid #000; }
