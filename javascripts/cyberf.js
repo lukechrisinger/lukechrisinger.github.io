@@ -119,3 +119,80 @@
   }
   setTimeout(smear, 6000);
 })();
+
+/* Reel rot (2026-12-17, user: "further degrade the reels"): each dealt clip is redrawn ~10 fps into a
+   canvas laid over its tile, at a dealt 1/3–1/4 resolution with hard pixels, posterised colour and the
+   red/blue channels pulled 1–2 low-res pixels apart. Every 3–9 s a tile bleeds like a lost keyframe:
+   for 0.5–1.4 s only scattered 8px blocks take the new picture and the rest hold. Every 2.5–8 s a clip
+   stutters (freeze), skips (4–6x burst) or slice-slips. No brightness flashes: the grade is fixed per
+   tile and held blocks are the previous frame. The video stays underneath; a canvas only draws once its
+   clip has a frame. Clips are never seeked (the VP9 WebMs report seekable [0,0]). Off for reduced
+   motion (posters then) and paused in hidden tabs. window.cfRot(i, 'bleed'|'stutter'|'skip'|'slice'). */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var reel = document.querySelector('.mast-reel');
+  if (!reel) return;
+  var R = function (a, b) { return a + Math.random() * (b - a); };
+  var tiles = [].map.call(reel.querySelectorAll('video'), function (v) {
+    var c = document.createElement('canvas');
+    c.className = 'cf-rot'; c.setAttribute('aria-hidden', 'true');
+    reel.appendChild(c);
+    var div = Math.random() < 0.5 ? 3 : 4, w = Math.round(216 / div), h = Math.round(392 / div);
+    c.width = w; c.height = h;
+    var t = { v: v, c: c, x: c.getContext('2d', { willReadFrequently: true }), w: w, h: h,
+      split: Math.random() < 0.5 ? 1 : 2, lv: Math.round(R(5, 9)), bleed: 0, prev: null };
+    v.addEventListener('playing', function () { v.playbackRate = 8; setTimeout(function () { v.playbackRate = 1; }, R(0, 2200)); }, { once: true });
+    return t;
+  });
+  if (!tiles.length) return;
+  function place() {
+    var rb = reel.getBoundingClientRect();
+    tiles.forEach(function (t) {
+      var b = t.v.getBoundingClientRect(), s = t.c.style;
+      if (!b.width) { s.display = 'none'; return; }
+      s.display = ''; s.left = (b.left - rb.left + t.v.clientLeft) + 'px'; s.top = (b.top - rb.top + t.v.clientTop) + 'px';
+      s.width = t.v.clientWidth + 'px'; s.height = t.v.clientHeight + 'px';
+    });
+  }
+  place();
+  addEventListener('resize', place);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(place); ro.observe(reel); tiles.forEach(function (t) { ro.observe(t.v); }); }
+  tiles.forEach(function (t) { t.v.addEventListener('loadeddata', place, { once: true }); });
+  function draw(t) {
+    if (t.v.readyState < 2) return;
+    var x = t.x, w = t.w, h = t.h, i, k, q = 255 / (t.lv - 1);
+    x.drawImage(t.v, 0, 0, w, h);
+    var img = x.getImageData(0, 0, w, h), d = img.data, src = new Uint8ClampedArray(d), s = t.split * 4;
+    for (i = 0; i < d.length; i += 4) {
+      var col = (i / 4) % w;
+      d[i] = Math.round((col >= t.split ? src[i - s] : src[i]) / q) * q;              // red pulled right
+      d[i + 1] = Math.round(src[i + 1] / q) * q;
+      d[i + 2] = Math.round((col < w - t.split ? src[i + 2 + s] : src[i + 2]) / q) * q; // blue pulled left
+    }
+    if (t.bleed > Date.now() && t.prev) {        // lost keyframe: most 8px blocks hold the last picture
+      for (var by = 0; by < h; by += 8) for (var bx = 0; bx < w; bx += 8) {
+        if (Math.random() < 0.3) continue;
+        for (k = by; k < Math.min(h, by + 8); k++) {
+          var o = (k * w + bx) * 4; d.set(t.prev.subarray(o, o + Math.min(8, w - bx) * 4), o);
+        }
+      }
+    }
+    x.putImageData(img, 0, 0);
+    t.prev = new Uint8ClampedArray(d);
+  }
+  setInterval(function () { if (!document.hidden) tiles.forEach(draw); }, 100);
+  function hit(t, kind) {
+    t = t || tiles[Math.floor(Math.random() * tiles.length)];
+    kind = kind || ['bleed', 'bleed', 'stutter', 'skip', 'slice'][Math.floor(Math.random() * 5)];
+    if (kind === 'bleed') t.bleed = Date.now() + R(500, 1400);
+    else if (kind === 'stutter') { t.v.pause(); setTimeout(function () { var p = t.v.play(); if (p) p.catch(function () {}); }, R(120, 600)); }
+    else if (kind === 'skip') { t.v.playbackRate = R(4, 6); setTimeout(function () { t.v.playbackRate = 1; }, R(80, 140)); }
+    else { t.c.classList.remove('cf-rs'); void t.c.offsetWidth; t.c.classList.add('cf-rs'); setTimeout(function () { t.c.classList.remove('cf-rs'); }, 340); }
+    return kind;
+  }
+  window.cfRot = function (i, kind) { return hit(i == null ? null : tiles[i], kind); };
+  (function go() {
+    if (!document.hidden) { hit(); if (Math.random() < 0.3) setTimeout(hit, R(80, 260)); }
+    setTimeout(go, R(2500, 8000));
+  })();
+})();

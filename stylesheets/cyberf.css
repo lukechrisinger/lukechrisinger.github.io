@@ -50,5 +50,23 @@
 @keyframes cf-slip { 0% { transform: translateX(0); } 33% { transform: translateX(4px); } 66% { transform: translateX(-2px); } 100% { transform: none; } }
 [data-cyber~="mosh"] .wordmark { image-rendering: pixelated; }
 
-@media (prefers-reduced-motion: reduce) { .cf-mosh, .cf-page { display: none; } }
-@media print { .cf-mosh, .cf-page { display: none; } }
+/* reel rot (cyberf.js): a low-res canvas over each dealt clip, above the video and under the stipple
+   grain (.mast-reel::after, z 1); scanlines on the reel itself; a slice slip moves bands sideways */
+/* doubled class: outranks styles.css's narrow-screen `.mast-reel > :nth-child(n+5) { display: none }`
+   (the canvases come after the clips); cyberf.js hides a canvas inline when its clip is hidden */
+.mast-reel > .cf-rot.cf-rot { display: block; position: absolute; z-index: 0; pointer-events: none; image-rendering: pixelated; }
+.cf-rot.cf-rs { animation: cf-reel-slice 320ms steps(1) 1; }
+@keyframes cf-reel-slice {
+  0%   { clip-path: inset(0 0 55% 0);  transform: translateX(3px); }
+  25%  { clip-path: inset(30% 0 35% 0); transform: translateX(-4px); }
+  50%  { clip-path: inset(62% 0 0 0);  transform: translateX(2px); }
+  75%  { clip-path: inset(12% 0 60% 0); transform: translateX(-2px); }
+  100% { clip-path: none; transform: none; }
+}
+[data-cyber~="mosh"] .mast-reel::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.28) 2px 3px);
+}
+
+@media (prefers-reduced-motion: reduce) { .cf-mosh, .cf-page, .cf-rot { display: none; } }
+@media print { .cf-mosh, .cf-page, .cf-rot { display: none; } [data-cyber~="mosh"] .mast-reel::before { display: none; } }
