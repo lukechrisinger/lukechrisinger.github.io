@@ -411,6 +411,8 @@ LCC405: "https://monkaii.bandcamp.com/album/vii"
 # i = EPs i–v, ii = vi–x, iii = xi–xv, iv = xvi–xx, v = xxi–xxv, vi = xxvi–xxxiii; vii is the LP.
 
 "Giant Travel Avant Garde":
+  "Self-Titled EP": "https://gianttravelavantgarde.bandcamp.com/album/s-t-ep"
+  "Self-Titled LP": "https://gianttravelavantgarde.bandcamp.com/album/s-t"
   "Apres": "https://gianttravelavantgarde.bandcamp.com/album/apres"
   "Anagramatic": "https://gianttravelavantgarde.bandcamp.com/album/anagramatic"
   "La Maladie D'Amour": "https://gianttravelavantgarde.bandcamp.com/album/la-maladie-damour"
