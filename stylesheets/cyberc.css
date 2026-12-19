@@ -7,17 +7,29 @@
 :root[data-cyber~="hard"] {
   --neon-c: #6a00d8;
   --glow: 0.45; --scanlines: 0.07; --tint: 16%;
+  /* the one brightness dial for the imagery (glass, mosh, reel): 1 = as before 2026-12-19, lower = darker.
+     Text and neon are left alone (user: "a bit darker", 2026-12-19) */
+  --shade: 0.84;
+}
+/* light's paper, a step down to match; screen only, so print keeps styles.css's white */
+@media screen {
+  :root[data-cyber~="hard"] { --paper: #dfdce8; --rule: #c0bad2; --row-hover: #d3cee2; }
 }
 @media (prefers-color-scheme: dark) {
   :root[data-cyber~="hard"]:not([data-theme="light"]) {
-    --paper: #07040d; --row-hover: #1a0f2e; --neon-c: #b14aff;
+    --paper: #040207; --row-hover: #1a0f2e; --neon-c: #b14aff;
     --glow: 1.5; --scanlines: 0.22; --tint: 30%;
   }
 }
 :root[data-cyber~="hard"][data-theme="dark"] {
-  --paper: #07040d; --row-hover: #1a0f2e; --neon-c: #b14aff;
+  --paper: #040207; --row-hover: #1a0f2e; --neon-c: #b14aff;
   --glow: 1.5; --scanlines: 0.22; --tint: 30%;
 }
+[data-cyber~="hard"] .mast-glass::after {
+  -webkit-backdrop-filter: blur(10px) saturate(1.25) brightness(var(--shade));
+  backdrop-filter: blur(10px) saturate(1.25) brightness(var(--shade));
+}
+[data-cyber~="hard"] .mast-reel :is(img, video, .cf-rot) { filter: brightness(var(--shade)); }
 
 /* the name: split pair + a violet ghost at twice the split + glow (text-shadow keeps the fit exact) */
 [data-cyber~="hard"] .wordmark {
