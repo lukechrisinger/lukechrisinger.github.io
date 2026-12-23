@@ -1,0 +1,37 @@
+/* /weaver/ (2026-12-23): fork of the home page with the neon weaver in place of the Sora reels. Loads after the
+   main styles, cyberf.css and cyberc.css. The picture file carries its own small colour split; the scanlines and
+   grain are drawn here, as on .mast-reel, so they stay whole pixels at any size. */
+.mast-weaver { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+/* the glass is sized for a header a third as tall: keep it to the top, so the edge where its mosh starts
+   to fade (40%, cyberf.css) sits level with the top of the picture; below that the page mosh takes over */
+.mast-weaver .mast-glass { bottom: auto; height: 462px; }
+.mast-art {
+  position: relative;
+  margin: 18px 0 2px;
+  border: 1px solid color-mix(in srgb, var(--neon-b) 50%, var(--rule));
+  background: #040207;
+  overflow: hidden;
+}
+.mast-art img { display: block; width: 100%; height: auto; }
+.mast-art::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.28) 2px 3px);
+}
+.mast-art::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: url("/images/stipple-2.webp") 0 0 / 1500px auto repeat;
+  mix-blend-mode: hard-light;
+  opacity: 0.05;
+  animation: dust 3.2s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) { .mast-art::after { animation: none; } }
+@media (max-width: 699px) {
+  .mast-art { margin: 12px 0 0; }
+  .mast-weaver .mast-glass { height: 200px; }
+}
+@media print { .mast-art { display: none; } }
+/* the picture is brighter than the stills: dim the page mosh so the faint catalogue numbers stay readable */
+.cf-page canvas.on { opacity: calc(var(--mosh) * 0.5); }
+/* the signs and the name (weaver.js): its pixels fly over the header and the top of the picture */
+.wv-name { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; }
+@media print { .wv-name { display: none; } }
