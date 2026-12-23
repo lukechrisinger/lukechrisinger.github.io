@@ -1,4 +1,4 @@
-# Solo releases with no surviving page (Lost in the Dropbox purge), listed on /lost/ in this order.
+# Solo releases with no surviving page (Lost in the Dropbox and MediaFire purge), listed on /lost/ in this order.
 # They sit outside the LCC canon, so they carry no catalogue number; "was" keeps the old one for reference.
 # "url" = the release recovered on archive.org (its /lost/ title links there). To bring one back into the canon instead: add it to releases.yml with the next LCC number (tools/add-release.py), give it a link in album_urls.yml, and delete it here.
 

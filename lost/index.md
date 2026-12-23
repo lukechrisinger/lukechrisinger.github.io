@@ -1,7 +1,7 @@
 ---
 layout: lost
 title: Lost
-meta: in the Dropbox purge
+meta: in the Dropbox and MediaFire purge
 description: Luke Chrisinger — releases with no surviving page.
 ---
 {%- comment -%}
