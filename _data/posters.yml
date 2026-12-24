@@ -1,6 +1,21 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: loudspeaker-eye
+  title: "Loudspeaker Eye"
+  width: 2240
+  height: 3360
+  filesize: "7.2 MB"
+  alt: "On a bright red ground, a huge round loudspeaker with an eye at its centre, striped pink, lilac and yellow. Below it a bald man in a purple sweater and orange trousers sits on a green cane chair with a blue laptop, eyes closed. Around them are a bent lamp with a mint shade, a lime green cat, a blue mixer with one big dial and a teal television with an aerial."
+  sizes:
+    - "8 × 12 in: 280 dpi"
+    - "12 × 18 in: 187 dpi"
+    - "16 × 24 in: 140 dpi"
+    - "24 × 36 in: 93 dpi, best from across a room"
+  credits:
+    - "Drawing: Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: sleeping-giant
   title: "Sleeping Giant"
   width: 2268
