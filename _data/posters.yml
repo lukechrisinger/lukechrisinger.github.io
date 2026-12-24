@@ -1,6 +1,20 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: telescope
+  title: "Telescope"
+  width: 2804
+  height: 2244
+  filesize: "6.1 MB"
+  alt: "A bald man with a tall pink head and closed eyes stands behind a cream wall in a purple sweater with a big cream collar, holding an orange mug. With his other hand he steers a huge yellow telescope on a green post, and out of its red-rimmed lens looks a giant orange eye with long lashes on pale blue. A pink owl sleeps on top of the telescope. Behind them are a brown sky with a pale green ringed planet and a red rocket, and turquoise hills with two white observatory domes and a small round tree."
+  sizes:
+    - "10 × 8 in: 280 dpi"
+    - "20 × 16 in: 140 dpi"
+    - "30 × 24 in: 93 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: soup
   title: "Soup"
   width: 2804
