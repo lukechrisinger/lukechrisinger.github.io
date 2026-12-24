@@ -1,6 +1,20 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: cactus
+  title: "Cactus"
+  width: 2804
+  height: 2244
+  filesize: "5.7 MB"
+  alt: "A huge round red cactus with cream spines and a yellow flower on top has one giant turquoise eye with long black lashes, looking sideways at a bald man. The man has a tall pink head, closed eyes and a blue sweater with a big cream collar, and he pours water from an orange watering can onto the cream ground. A green frog sleeps at the foot of the cactus. Behind them are a teal sky with a thin yellow moon, and yellow dunes where a small flying saucer with a blue dome has landed."
+  sizes:
+    - "10 × 8 in: 280 dpi"
+    - "20 × 16 in: 140 dpi"
+    - "30 × 24 in: 93 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6, high effort"
+    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: bed-sheet
   title: "Bed Sheet"
   width: 2804
