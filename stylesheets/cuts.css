@@ -1,5 +1,5 @@
 /* Cuts layer of the main site (2026-12-24): figures cut from the posters on /print-your-own-poster/, dealt
-   per load and on Shuffle by /javascripts/cuts.js. Three pieces: a figure standing on each category
+   per load and on Shuffle by /javascripts/cuts.js. Three pieces and a surprise (.cut-chute, on some Shuffles): a figure standing on each category
    heading's rule (.cut-sitter), a plane or saucer that now and then crosses the header behind the name
    (.cut-sky), and a small poster scene above the footer that links to the poster page (.cut-scene).
    Same rule as poster.css: figures and scenes lie above the scanlines (.cy) and the broken device (.bd),
@@ -12,6 +12,14 @@
 
 .cut-sky { position: absolute; z-index: -1; top: -56px; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; overflow: hidden; pointer-events: none; }
 .cut-flyer { position: absolute; left: 0; width: clamp(72px, 9vw, 130px); height: auto; max-width: none; will-change: transform; }
+
+/* the parachutist comes down the window after some Shuffles (cuts.js sets left, width and the fall). On dark paper
+   his black lines need a hair of light, or he falls loose from his canopy */
+.cut-chute {
+  position: fixed; z-index: 2147483001; top: 0; height: auto; max-width: none; transform-origin: 50% 20%; will-change: transform;
+  filter: drop-shadow(0 0 0.7px light-dark(transparent, #fff)) drop-shadow(0 0 0.7px light-dark(transparent, #fff));
+}
+.cut-chute.cut-behind { z-index: -1; }
 
 .cut-scene {
   position: relative; z-index: 2147483001; display: block; aspect-ratio: 3 / 1; margin-top: 72px; overflow: hidden;
@@ -43,5 +51,5 @@
   .cut-scene > .cut-air { height: 12%; left: auto !important; right: 10% !important; }
   .cut-scene.cut-left > .cut-air { left: 10% !important; right: auto !important; }
 }
-@media (prefers-reduced-motion: reduce) { .cut-sky { display: none; } }
-@media print { .cut-sitter, .cut-sky, .cut-scene { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cut-sky, .cut-chute { display: none; } }
+@media print { .cut-sitter, .cut-sky, .cut-chute, .cut-scene { display: none; } }

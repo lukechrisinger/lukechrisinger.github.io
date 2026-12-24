@@ -1,15 +1,15 @@
 /* Cuts layer (2026-12-24, see /stylesheets/cuts.css): figures cut from the posters, dealt like the faces.
    Files: /images/cuts/<name>.webp. CUTS and GROUNDS are copied from the web-effect kit's
    kit/posters/cuts.json, which its cutouts.py writes along with the files.
-   window.lcCuts: deal() again, fly(name) sends one across the header, place() re-measures the sitters, sit(name)
+   window.lcCuts: deal() again, fly(name) sends one across the header, drop() the parachutist, place() re-measures the sitters, sit(name)
    puts that figure on the headings,
    scene('beast'|'cat'|'green-cat'|'lime-cat') deals the scene with that animal. */
 (function () {
   // name: [role, width, height]. sit = stands on a rule; scene = the same, but black, so only on a coloured
-  // scene; fly = crosses the sky; hang = the big eyes
+  // scene; fly = crosses the sky; drop = comes down the window; hang = the big eyes
   var CUTS = { cat: ['sit', 560, 215], 'reader-table': ['sit', 360, 485], beast: ['scene', 560, 343], 'reader-rock': ['sit', 360, 391],
     squatter: ['sit', 400, 459], 'green-cat': ['sit', 200, 216], 'lime-cat': ['sit', 200, 293], listener: ['sit', 360, 548],
-    plane: ['fly', 300, 168], 'orange-plane': ['fly', 300, 176], saucer: ['fly', 260, 112],
+    plane: ['fly', 300, 168], 'orange-plane': ['fly', 300, 176], saucer: ['fly', 260, 112], parachutist: ['drop', 200, 329],
     'striped-eye': ['hang', 640, 338], 'speaker-eye': ['hang', 560, 568], 'pink-eye': ['hang', 480, 219] };
   // sky, hill, road (null = a flat floor), sampled from each poster
   var GROUNDS = [['#fa650e', '#91c35e', '#ec352c'], ['#4a207f', '#91c35e', '#ec352c'], ['#fcd911', '#e62222', '#f66615'],
@@ -72,7 +72,7 @@
       under: [[118, 111], [208, 95], [221, 95], [216, 101], [208, 102], [207, 125], [203, 145], [198, 157], [191, 165], [182, 169], [166, 171], [152, 169], [140, 163], [131, 152], [126, 138], [121, 122]],
       shoe: [[131, 484], [145, 489], [165, 491], [182, 489], [195, 483], [200, 492], [203, 506], [200, 519], [185, 531], [165, 538], [143, 541], [122, 538], [108, 530], [103, 518], [105, 508], [112, 498], [120, 491]],
       hem: [[127, 430], [199, 430], [198, 478], [194, 483], [180, 489], [163, 491], [145, 489], [131, 483]] },
-    'reader-rock': { rows: [0, 132], air: 69, neck: [190, 105], cream: '#f3e6c8', spine: [190, 159, 54, 23],
+    'reader-rock': { rows: [0, 132], air: 69, neck: [190, 105], jaw: true, cream: '#f3e6c8', spine: [190, 159, 54, 23],
       head: [[203, -2], [185, 2], [170, 14], [160, 32], [158, 44], [152, 44], [146, 54], [147, 63], [152, 71], [156, 73], [154, 85], [156, 97], [160, 107], [170, 111], [187, 113], [200, 112], [212, 109], [220, 102], [227, 88], [229, 79], [236, 76], [241, 64], [238, 53], [232, 52], [235, 38], [232, 22], [222, 6]],
       under: [[155, 74], [228, 82], [227, 88], [220, 102], [212, 110], [200, 113], [187, 114], [170, 112], [160, 107], [156, 97], [154, 85]],
       front: [[138, 92], [146, 99], [158, 106], [170, 110], [187, 112], [200, 111], [212, 107], [219, 103], [225, 95], [226, 90], [238, 90], [238, 140], [124, 140], [124, 92]],
@@ -96,7 +96,7 @@
     var PAD = 40, el = document.createElement('div'), cv = document.createElement('canvas'), c = cv.getContext('2d'), im = new Image();
     var raf = 0, last = 0, t = rnd(0, 9), next = t + rnd(2, 4), blink = -1;
     var tx = 0, dir = -1, face = 1, gait = 0, step = 0, graze = 0, walking = true, until = 0;
-    var M = MEN[n], q = M ? 0.5 : 1, L = {}, act = '', since = 0, reps = 0; // the men are only drawn small: half size will do
+    var M = MEN[n], q = M ? 0.5 : 1, L = {}, act = '', since = 0, reps = 0, ramp = 0; // the men are only drawn small: half size will do
     el.className = cls; el.setAttribute('data-cut', n); el.setAttribute('aria-hidden', 'true');
     el.style.aspectRatio = W + ' / ' + H;
     cv.width = Math.ceil((W + 2 * PAD) * q); cv.height = Math.ceil((H + PAD) * q);
@@ -168,6 +168,11 @@
         });
       });
       L.head = lift(M.head);
+      if (M.jaw) L.head = layer(function (g) { // the line of the jaw stayed on the collar: ink it again, behind the face
+        g.lineWidth = 5; g.lineJoin = g.lineCap = 'round'; g.strokeStyle = '#14090a';
+        g.beginPath(); M.under.slice(1).concat([M.under[0]]).forEach(function (a) { g.lineTo(a[0], a[1]); }); g.stroke();
+        g.drawImage(L.head, 0, 0);
+      });
       ['front', 'book', 'hem'].forEach(function (k) { if (M[k]) L[k] = lift(M[k]); });
       if (M.shoe) L.shoe = lift(M.shoe, true);
     }
@@ -199,12 +204,15 @@
         tilt = 0.045 * Math.sin(t * 1.1);
         if (act === 'page') { page = since / 0.9; if (page >= 1) { page = -1; act = ''; } }
         if (act === 'doze') {
-          k = since < 4.4 ? Math.pow(Math.min(1, since / 3.6), 1.7) : Math.exp(-5 * (since - 4.4)) * Math.cos(13 * (since - 4.4));
-          nod = 25 * k; tilt = tilt * (1 - Math.abs(k)) + 0.13 * k;
+          // he wakes in a quarter of a second. The head never springs above its rest: it is cut off at the chin, and
+          // that would show. Only the tilt swings a little past
+          p = Math.max(0, since - 4.4); k = p ? (1 + 15 * p) * Math.exp(-15 * p) : Math.pow(Math.min(1, since / 3.6), 1.7);
+          nod = 15 * k; tilt = tilt * (1 - k) + 0.09 * (p ? Math.exp(-6 * p) * Math.cos(9 * p) : k);
           if (since > 5.6) act = '';
         }
         if (!act && t > next) next = t + rnd(2, 5);
       }
+      ramp = Math.min(1, ramp + dt / 1.2); up *= ramp; nod *= ramp; tilt *= ramp; foot *= ramp; // from the still picture into the movement, without a jump
       clear(); rows(L.body, up);
       if (foot) { c.save(); c.translate(198, 525); c.rotate(foot); c.drawImage(L.shoe, -198, -525); c.restore(); c.drawImage(L.hem, 0, 0); }
       else if (L.shoe) c.drawImage(L.shoe, 0, 0);
@@ -223,7 +231,7 @@
     im.onload = function () {
       clear(); part(0, 0, W, H);
       if (calm.matches || !window.IntersectionObserver) return;
-      if (M) apart();
+      if (M) { apart(); man(0); } // the men start as put together again, so nothing changes when they begin to move
       var io = new IntersectionObserver(function (e) {
         if (!el.isConnected) { io.disconnect(); return; }
         if (e[e.length - 1].isIntersecting) { if (!raf) raf = requestAnimationFrame(frame); }
@@ -283,14 +291,38 @@
     setTimeout(function () { if (!document.hidden && !now) fly(); next(rnd(25000, 70000)); }, ms);
   })(rnd(4000, 12000));
 
+  // ---- the parachutist (user, 2026-12-24: back, but only now and then on Shuffle; he used to follow the scroll). About
+  // one Shuffle in four drops him: he swings down the window once and is gone. In the right margin where there is
+  // one, else small and behind the text.
+  var chute = null;
+  function drop() {
+    if (chute || calm.matches) return;
+    var i = chute = img('parachutist', 'cut-chute'), wide = document.documentElement.clientWidth, m = document.querySelector('main') || document.body;
+    var gap = wide - m.getBoundingClientRect().right, side = gap >= 84, w = side ? Math.min(92, gap - 28) : 44, h = w * CUTS.parachutist[2] / CUTS.parachutist[1];
+    var from = -h - 20, to = innerHeight + 20, steps = [], k, s;
+    if (!side) i.classList.add('cut-behind');
+    i.style.width = w + 'px';
+    i.style.left = (side ? wide - gap / 2 - w / 2 : wide - w - 84) + 'px'; // narrow: left of the format badges
+    for (k = 0; k <= 48; k++) {
+      s = Math.sin(k / 48 * 7 * Math.PI);
+      steps.push({ transform: 'translate3d(' + (s * 7).toFixed(1) + 'px,' + (from + (to - from) * k / 48).toFixed(1) + 'px,0) rotate(' + (s * -7).toFixed(2) + 'deg)' });
+    }
+    function gone() { i.remove(); if (chute === i) chute = null; }
+    i.onerror = gone;
+    i.onload = function () {
+      document.body.appendChild(i);
+      i.animate(steps, { duration: Math.max(9000, (to - from) * 14), easing: 'linear', fill: 'both' }).onfinish = gone;
+    };
+  }
+
   function deal() {
     order = shuffle(names('sit'));
     place();
     document.querySelectorAll('.cut-scene').forEach(function (el) { scene(el); });
   }
-  window.lcCuts = { deal: deal, fly: fly, place: place, sit: function (n) { order = [n]; place(); }, scene: function (n) { document.querySelectorAll('.cut-scene').forEach(function (el) { scene(el, n); }); } };
+  window.lcCuts = { deal: deal, fly: fly, drop: drop, place: place, sit: function (n) { order = [n]; place(); }, scene: function (n) { document.querySelectorAll('.cut-scene').forEach(function (el) { scene(el, n); }); } };
   deal();
-  document.querySelectorAll('.shuffle').forEach(function (b) { b.addEventListener('click', deal); });
+  document.querySelectorAll('.shuffle').forEach(function (b) { b.addEventListener('click', function () { deal(); if (Math.random() < 0.25) drop(); }); });
   // the dealt faces change the heading's and the box's widths: measure again whenever they do
   addEventListener('resize', place);
   if (document.fonts) document.fonts.ready.then(place);
