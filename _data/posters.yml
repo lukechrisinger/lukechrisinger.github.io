@@ -1,6 +1,20 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: gong
+  title: "Gong"
+  width: 2804
+  height: 2244
+  filesize: "6.0 MB"
+  alt: "A big round orange gong hangs in a dark green frame, and on it a giant turquoise eye with short black lashes looks sideways and up. Beside it stands a bald man with a tall pink head, closed eyes and a yellow sweater with a big cream collar, holding a long cream mallet with a blue ball at the top. A white rooster with a red comb and a blue tail sleeps at the foot of the frame. Behind them are a lilac sky with a cream wheel floating in it, a yellow sun setting behind green hills, and three small white domes."
+  sizes:
+    - "10 × 8 in: 280 dpi"
+    - "20 × 16 in: 140 dpi"
+    - "30 × 24 in: 93 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6, high effort"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: cactus
   title: "Cactus"
   width: 2804
