@@ -338,10 +338,10 @@
     function dog(dt) {
       var s = 0.112 * k, w = 270 * s, stop = label ? (label.offsetLeft + label.offsetWidth) * 100 / el.clientHeight + 3 : 0;
       var lo = Math.max(land + wide * 0.08, stop) + w / 2, room = Math.max(1, W - 3 - w / 2 - lo), v = 52 / 0.95 * s;
+      face = dir > 0 ? Math.min(1, face + dt / 0.14) : Math.max(-1, face - dt / 0.14); // he turns like a paper figure, and always all the way round
       if (walking) {
-        face += (dir - face) * Math.min(1, dt / 0.12); if (Math.abs(face - dir) < 0.05) face = dir; // he turns like a paper figure
         if (face === dir) { gait += (1 - gait) * Math.min(1, dt / 0.25); x += dir * v * dt * gait / room; step += dt / 0.95 * gait; }
-        if (x <= 0 || x >= 1) { x = Math.max(0, Math.min(1, x)); walking = false; until = t + rnd(3, 6); }
+        if (dir < 0 ? x <= 0 : x >= 1) { x = Math.max(0, Math.min(1, x)); walking = false; until = t + rnd(3, 6); } // only the end he walks towards stops him
         else if (fly >= 0 && fly < 0.5) { walking = false; until = t + rnd(5, 8); }
       } else {
         gait += -gait * Math.min(1, dt / 0.2);
