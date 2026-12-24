@@ -32,6 +32,8 @@
 .cut-scene > .cut-fig.cut-wide { width: 36%; height: auto; }
 .cut-scene > .cut-eye { height: 50%; top: 6%; }
 .cut-scene > .cut-air { height: 17%; top: 9%; }
+/* the seaside set is one canvas, the whole scene */
+.cut-scene > .cut-shore { inset: 0; width: 100%; height: 100%; }
 /* the mushroom cloud comes first in the scene, so the hill covers its foot; it stands between the eye and the animal */
 .cut-scene > .cut-boom { height: 60%; bottom: 23%; right: 35%; }
 .cut-scene.cut-left > .cut-boom { right: auto; left: 35%; }
