@@ -1,6 +1,21 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: sitting-on-air
+  title: "Sitting on Air"
+  width: 2176
+  height: 3264
+  filesize: "7.5 MB"
+  alt: "A bald man in a green T-shirt with a wide cream collar, red trousers and olive shoes sits on nothing, eyes closed, holding a big orange bowl; his shadow lies on the pale green road below him. Around him are yellow hills under a red sky with a blue sun with wavy rays, an orange cloud, a pink helicopter and three blue towers. A small orange car drives over a hill, two people sit on a lilac blanket, a purple dog with blue eyes stands by the road, and three red flowers grow in front."
+  sizes:
+    - "8 × 12 in: 272 dpi"
+    - "12 × 18 in: 181 dpi"
+    - "16 × 24 in: 136 dpi"
+    - "24 × 36 in: 91 dpi, best from across a room"
+  credits:
+    - "Drawing: Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: eye-keeps-watch
   title: "Eye Keeps Watch"
   width: 2176
