@@ -1,6 +1,36 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: evening-broadcast
+  title: "Evening Broadcast"
+  width: 2176
+  height: 3264
+  filesize: "8.0 MB"
+  alt: "Three giant eyes, yellow, pink and lilac, shine blue beams from a green sky over blue and pink mountains. On a red plain with three small yellow animals, a barefoot bald man in a long ochre robe holds out his arms toward a green television that shows the same eyes and peaks. In front, someone in an orange cap watches from a lilac sofa, beside a table with grapes and a drink with a straw."
+  sizes:
+    - "8 × 12 in: 272 dpi"
+    - "12 × 18 in: 181 dpi"
+    - "16 × 24 in: 136 dpi"
+    - "24 × 36 in: 91 dpi, best from across a room"
+  credits:
+    - "Drawing: Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+- id: eye-spring
+  title: "Eye Spring"
+  width: 2176
+  height: 3264
+  filesize: "7.4 MB"
+  alt: "On an orange plain under a red sky, a bald man in an ochre jumpsuit pulls a red lever set in the pupil of a giant pink eye, and three streams of blue water run from it into a pool and a winding river. A second man stands by with his hands in his pockets. Behind them are a purple sun with wavy rays, a small long-necked animal, a row of green trees, blue clouds and a smaller eye in the sky."
+  sizes:
+    - "8 × 12 in: 272 dpi"
+    - "12 × 18 in: 181 dpi"
+    - "16 × 24 in: 136 dpi"
+    - "24 × 36 in: 91 dpi, best from across a room"
+  credits:
+    - "Drawing: Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: serenade-to-the-moons-ear
   title: "Serenade to the Moon’s Ear"
   width: 2240
