@@ -1,6 +1,36 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: open-air-aisle
+  title: "Open-Air Aisle"
+  width: 2176
+  height: 3264
+  filesize: "7.4 MB"
+  alt: "On a bright red ground, a man with brown hair, a purple sweater with a cloud and two trees drawn on it, and dark red trousers leans on the yellow handle of an empty blue shopping cart, eyes closed. Behind him a long grey supermarket shelf, packed with plain boxes in yellow, blue, pink, green, orange and purple, runs off into the distance. A dark red tree with a blue trunk and bare blue roots stands on the right, and three green fish swim in a mint green pond in front."
+  sizes:
+    - "8 × 12 in: 272 dpi"
+    - "12 × 18 in: 181 dpi"
+    - "16 × 24 in: 136 dpi"
+    - "24 × 36 in: 91 dpi, best from across a room"
+  credits:
+    - "Drawing: Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+- id: umbrella
+  title: "Umbrella"
+  width: 2176
+  height: 3264
+  filesize: "7.5 MB"
+  alt: "Blue raindrops fall from a yellow sky onto a pink plain. A bald man in a long dark green coat, a cream scarf and orange rubber boots stands with his eyes closed under a huge red umbrella with a giant pale green eye on it. A light blue dog sits beside him, eyes closed too, next to a tall black pole with an orange ball on top. A cream rocket flies past, and there are a blue puddle, a blue stream, a purple tree and a small green sun."
+  sizes:
+    - "8 × 12 in: 272 dpi"
+    - "12 × 18 in: 181 dpi"
+    - "16 × 24 in: 136 dpi"
+    - "24 × 36 in: 91 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: sitting-on-air
   title: "Sitting on Air"
   width: 2176
