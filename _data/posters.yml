@@ -1,6 +1,20 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: suitcase
+  title: "Suitcase"
+  width: 2804
+  height: 2244
+  filesize: "5.7 MB"
+  alt: "A huge light blue suitcase has one giant orange eye with long black lashes on its side, looking sideways at a turquoise rabbit asleep next to it. Behind the suitcase stands a bald man with a tall pink head, closed eyes and a lilac sweater with a big cream collar, holding its dark blue handle with both hands. Behind them are a bright green sky with a cream moon and a small white rocket with purple fins taking off, and red hills with a white cloud and a round green tree."
+  sizes:
+    - "10 × 8 in: 280 dpi"
+    - "20 × 16 in: 140 dpi"
+    - "30 × 24 in: 93 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6, high effort"
+    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: gong
   title: "Gong"
   width: 2804
