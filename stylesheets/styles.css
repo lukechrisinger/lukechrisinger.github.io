@@ -1395,6 +1395,7 @@ body { overflow-x: clip; } /* the 100vw pane must not add a sideways scroll; cli
 }
 .nav section { padding: 18px 0 20px; }
 .nav section + section { padding-left: 24px; border-left: 1px solid var(--rule); }
+.nav .nav-row.nav-row { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); } /* a full-width row under the two columns */
 .label {
   display: block;
   margin: 0 0 8px;

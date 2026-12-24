@@ -18,17 +18,18 @@
 <meta property="og:title" content="{{ page.title }} — Luke Chrisinger">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:url" content="https://www.lukechrisinger.com{{ page.url }}">
-<meta property="og:image" content="https://www.lukechrisinger.com/images/og.jpg">
+<meta property="og:image" content="https://www.lukechrisinger.com{% if page.image %}{{ page.image }}{% else %}/images/og.jpg{% endif %}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Luke Chrisinger in pixel type over five dark video stills">
+<meta property="og:image:alt" content="{% if page.image_alt %}{{ page.image_alt }}{% else %}Luke Chrisinger in pixel type over five dark video stills{% endif %}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/stylesheets/styles.css">
 <link rel="stylesheet" href="/stylesheets/cyberf.css">
-<link rel="stylesheet" href="/stylesheets/cyberc.css">
+<link rel="stylesheet" href="/stylesheets/cyberc.css">{% if page.stylesheet %}
+<link rel="stylesheet" href="{{ page.stylesheet }}">{% endif %}
 </head>
 <body>
 <div class="wrapper">
@@ -38,7 +39,7 @@
 <div class="mast-reel" aria-hidden="true"></div><script>(function(){var r=document.currentScript.previousElementSibling,n=[],i,j,t,h="";for(i=1;i<=66;i++)if(i!=17&&(i<24||i>36))n.push(i);for(i=n.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=n[i];n[i]=n[j];n[j]=t}for(i=0;i<(matchMedia("(max-width: 699px)").matches?4:8);i++)h+=matchMedia("(prefers-reduced-motion: reduce)").matches?'<img src="/images/sora-'+n[i]+'.png" width="216" height="392" alt="">':'<video poster="/images/sora-'+n[i]+'.png" width="216" height="392" autoplay muted loop playsinline disablepictureinpicture><source src="/images/sora-'+n[i]+'.webm" type="video/webm"><source src="/images/sora-'+n[i]+'.mp4" type="video/mp4"></video>';r.innerHTML=h;r.querySelectorAll("video").forEach(function(v){v.muted=true;var p=v.play();if(p)p.catch(function(){})})})()</script>
 </header>
 <a class="back" href="/">← Index</a>
-<main class="lost-page">
+<main class="{% if page.main %}{{ page.main }}{% else %}lost-page{% endif %}">
 {{ content }}
 </main>
 <footer class="foot"><span>lukechrisinger.com</span><span class="typeset-credit">Set in ninety-six faces: a pseudo-broken display: the name and readouts in Sixtyfour Convergence, headings and labels in Workbench, three more dealt at random</span></footer>

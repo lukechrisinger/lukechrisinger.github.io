@@ -1,0 +1,46 @@
+/* /print-your-own-poster/ only (linked through the page's `stylesheet:` front matter). */
+.poster-page { margin-top: 40px; }
+.poster { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: 32px; align-items: end; margin: 0; }
+.poster + .poster { margin-top: 80px; }
+/* above the scanlines (.cy) and the broken device (.bd): the page is broken, the poster is not,
+   so its colours on screen are the file's own */
+.poster-art { position: relative; z-index: 2147483001; display: block; }
+.poster-art img { display: block; width: 100%; height: auto; }
+.poster-art:focus-visible { outline: 2px solid var(--neon-a); outline-offset: 4px; }
+.poster figcaption { font-size: 13px; line-height: 1.6; }
+.poster h2 { margin: 0 0 16px; font-family: var(--display); font-size: 22px; font-weight: var(--w-strong); }
+.poster p { margin: 0 0 16px; }
+.poster ul { list-style: none; margin: 0 0 16px; padding: 0; }
+.poster .poster-credits { margin: 0; color: var(--muted); font-size: 12px; }
+.poster-do { display: flex; flex-wrap: wrap; gap: 10px; }
+.poster-do button, .poster-do a {
+  padding: 9px 14px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+}
+.poster-do button { background: var(--ink); color: var(--paper); }
+.poster-do :is(button, a):is(:hover, :focus-visible) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); outline: none; }
+.poster-do button:disabled { opacity: 0.6; cursor: default; }
+
+@media (max-width: 720px) { .poster { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+
+/* On paper: the poster alone, as large as the sheet allows. The margin keeps it inside what home
+   printers can reach, so nothing is cut off. */
+@media print {
+  @page { margin: 0.25in; }
+  html, body { background: #fff; }
+  .wrapper { max-width: none; margin: 0; padding: 0; }
+  .mast, .back, .foot, .poster figcaption { display: none !important; }
+  .poster-page { margin: 0; }
+  .poster { display: block; break-inside: avoid; }
+  .poster + .poster { margin: 0; break-before: page; }
+  .poster-page:has(.printing) .poster:not(.printing) { display: none; }
+  .poster.printing { break-before: auto; }
+  .poster-art img { width: 100%; height: 99vh; object-fit: contain; } /* grows as well as shrinks; 99 so rounding never adds a blank page */
+}

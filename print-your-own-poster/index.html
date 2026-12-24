@@ -1,0 +1,46 @@
+---
+layout: lost
+title: Print Your Own Poster
+meta: download it, print it, hang it
+description: Luke Chrisinger — posters to download and print.
+main: poster-page
+stylesheet: /stylesheets/poster.css
+image: /images/posters/pyramid-eye-og.jpg
+image_alt: A giant pink eye over a red stepped pyramid, with yellow clouds in a green sky
+---
+{% for p in site.data.posters %}<figure class="poster" id="{{ p.id }}">
+<a class="poster-art" href="/images/posters/{{ p.id }}.png"><img src="/images/posters/{{ p.id }}-1200.jpg" srcset="/images/posters/{{ p.id }}-700.jpg 700w, /images/posters/{{ p.id }}-1200.jpg 1200w" sizes="(max-width: 720px) calc(100vw - 32px), 600px" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.alt }}"></a>
+<figcaption>
+<h2>{{ p.title }}</h2>
+<p class="poster-do"><button type="button" class="poster-print" data-full="/images/posters/{{ p.id }}.png">Print</button> <a href="/images/posters/{{ p.id }}.png" download="lukechrisinger-{{ p.id }}.png">Download PNG</a></p>
+<p>{{ p.width }} × {{ p.height }} px, {{ p.filesize }}. Print prepares the full-size file and fits it to your paper; for anything bigger, take the PNG to a print shop.</p>
+<ul>
+{% for s in p.sizes %}<li>{{ s }}</li>
+{% endfor %}</ul>
+<ul class="poster-credits">
+{% for c in p.credits %}<li>{{ c }}</li>
+{% endfor %}</ul>
+</figcaption>
+</figure>
+{% endfor %}<script>
+// Print one poster: swap the full-size PNG in first, so the paper gets it and not the page's JPEG.
+// poster.css hides everything but figure.printing while the dialog is up.
+document.querySelectorAll('.poster-print').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var fig = b.closest('.poster'), img = fig.querySelector('img'), label = b.textContent;
+    b.disabled = true;
+    b.textContent = 'Loading…';
+    img.removeAttribute('srcset');
+    img.src = b.dataset.full;
+    img.decode().catch(function () { img.src = '/images/posters/' + fig.id + '-1200.jpg'; return img.decode(); }).catch(function () {}).then(function () {
+      b.disabled = false;
+      b.textContent = label;
+      document.querySelectorAll('.poster').forEach(function (f) { f.classList.toggle('printing', f === fig); });
+      window.print();
+    });
+  });
+});
+window.addEventListener('afterprint', function () {
+  document.querySelectorAll('.printing').forEach(function (f) { f.classList.remove('printing'); });
+});
+</script>

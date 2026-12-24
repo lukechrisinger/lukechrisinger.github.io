@@ -1,0 +1,17 @@
+# Posters on /print-your-own-poster/, newest first.
+# Images live in /images/posters/: <id>.png (the print file), <id>-1200.jpg and <id>-700.jpg (on the page).
+- id: pyramid-eye
+  title: "Pyramid Eye"
+  width: 2048
+  height: 3072
+  filesize: "6.9 MB"
+  alt: "A bald man in a purple shirt with a wide cream collar squats with a red dumbbell in each hand beside a green cat, both with their eyes closed. Behind them a yellow path crosses blue hills to a red stepped pyramid under a giant pink eye; balloons grow from a grey bowl."
+  sizes:
+    - "8 × 12 in: 256 dpi"
+    - "12 × 18 in: 171 dpi"
+    - "16 × 24 in: 128 dpi"
+    - "24 × 36 in: 85 dpi, best from across a room"
+  credits:
+    - "Drawing: Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
