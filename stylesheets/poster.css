@@ -1,5 +1,6 @@
 /* /print-your-own-poster/ only (linked through the page's `stylesheet:` front matter). */
 .poster-page { margin-top: 40px; }
+.poster-how { margin: 0 0 32px; font-size: 13px; line-height: 1.6; }
 .poster { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: 32px; align-items: end; margin: 0; }
 .poster + .poster { margin-top: 80px; }
 /* above the scanlines (.cy) and the broken device (.bd): the page is broken, the poster is not,
@@ -36,7 +37,7 @@
   @page { margin: 0.25in; }
   html, body { background: #fff; }
   .wrapper { max-width: none; margin: 0; padding: 0; }
-  .mast, .back, .foot, .poster figcaption { display: none !important; }
+  .mast, .back, .foot, .poster-how, .poster figcaption { display: none !important; }
   .poster-page { margin: 0; }
   .poster { display: block; break-inside: avoid; }
   .poster + .poster { margin: 0; break-before: page; }

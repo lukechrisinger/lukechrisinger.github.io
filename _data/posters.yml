@@ -1,6 +1,79 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
-# <id>-1200.jpg and <id>-700.jpg (on the page).
+# <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: sleeping-giant
+  title: "Sleeping Giant"
+  width: 2268
+  height: 3024
+  filesize: "7.0 MB"
+  alt: "A giant with closed eyes in a long green hood, a pink city skyline across the chest. The tip of the hood curls over into a blue head with one open eye, tied by a green string to a red sun in a yellow sky. A plane, a flying saucer and pink clouds float on the right; two small figures walk an orange path over red hills."
+  sizes:
+    - "9 × 12 in: 252 dpi"
+    - "12 × 16 in: 189 dpi"
+    - "18 × 24 in: 126 dpi"
+  credits:
+    - "Drawing: Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+- id: striped-eye-bus
+  title: "Striped Eye Bus"
+  width: 2924
+  height: 2340
+  filesize: "8.0 MB"
+  alt: "A huge eye striped pink, yellow and blue on a red ground. An orange bus of sleepy passengers drives down a blue road, a hooded winged figure hovers below it, and a large man with a green bag holds a child's hand. Around them are painted hedges, gravestones with yellow flowers, a sleeper on a blanket and a small orange dog."
+  sizes:
+    - "10 × 8 in: 292 dpi"
+    - "20 × 16 in: 146 dpi"
+    - "30 × 24 in: 97 dpi, best from across a room"
+  credits:
+    - "Drawing: Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+- id: purple-room
+  title: "Purple Room"
+  width: 2144
+  height: 3216
+  filesize: "6.9 MB"
+  alt: "A purple room. A bald man in an orange sweater with three stars reads a red book at a round table, a red television glows pale green, and a figure in a pink dress stands in a doorway holding a yellow balloon. A giant blue cat sleeps across the foreground."
+  sizes:
+    - "8 × 12 in: 268 dpi"
+    - "12 × 18 in: 179 dpi"
+    - "16 × 24 in: 134 dpi"
+    - "24 × 36 in: 89 dpi, best from across a room"
+  credits:
+    - "Drawing: Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+- id: black-beast-purple-sky
+  title: "Black Beast, Purple Sky"
+  width: 2144
+  height: 3216
+  filesize: "5.1 MB"
+  alt: "Under a purple sky, a huge black beast with one white eye stands on a green hill at the end of a red path. A bald man in a yellow sweater reads a red book on a purple rock, while a parachutist drifts down from a blue plane toward a grey city."
+  sizes:
+    - "8 × 12 in: 268 dpi"
+    - "12 × 18 in: 179 dpi"
+    - "16 × 24 in: 134 dpi"
+    - "24 × 36 in: 89 dpi, best from across a room"
+  credits:
+    - "After a drawing by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+- id: black-beast
+  title: "Black Beast"
+  width: 2144
+  height: 3216
+  filesize: "6.3 MB"
+  alt: "Under an orange sky, a huge black beast with one white eye stands on a green hill at the end of a red path. A bald man in a yellow sweater reads a red book on a purple rock, while a parachutist drifts down from a blue plane toward a grey city."
+  sizes:
+    - "8 × 12 in: 268 dpi"
+    - "12 × 18 in: 179 dpi"
+    - "16 × 24 in: 134 dpi"
+    - "24 × 36 in: 89 dpi, best from across a room"
+  credits:
+    - "After a drawing by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: pyramid-eye
   title: "Pyramid Eye"
   width: 2048

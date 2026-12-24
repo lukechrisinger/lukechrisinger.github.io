@@ -8,12 +8,13 @@ stylesheet: /stylesheets/poster.css
 image: /images/posters/pyramid-eye-og.jpg
 image_alt: A giant pink eye over a red stepped pyramid, with yellow clouds in a green sky
 ---
+<p class="poster-how">Print uses a full-size copy and fits it to your paper. For anything bigger, take the PNG to a print shop.</p>
 {% for p in site.data.posters %}<figure class="poster" id="{{ p.id }}">
-<a class="poster-art" href="/images/posters/{{ p.id }}.png"><img src="/images/posters/{{ p.id }}-1200.jpg" srcset="/images/posters/{{ p.id }}-700.jpg 700w, /images/posters/{{ p.id }}-1200.jpg 1200w" sizes="(max-width: 720px) calc(100vw - 32px), 600px" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.alt }}"></a>
+<a class="poster-art" href="/images/posters/{{ p.id }}.png"><img src="/images/posters/{{ p.id }}-1200.jpg" srcset="/images/posters/{{ p.id }}-700.jpg 700w, /images/posters/{{ p.id }}-1200.jpg 1200w" sizes="(max-width: 720px) calc(100vw - 32px), 600px" width="{{ p.width }}" height="{{ p.height }}" loading="lazy" alt="{{ p.alt }}"></a>
 <figcaption>
 <h2>{{ p.title }}</h2>
-<p class="poster-do"><button type="button" class="poster-print" data-full="/images/posters/{{ p.id }}-print.jpg">Print</button> <a href="/images/posters/{{ p.id }}.png" download="lukechrisinger-{{ p.id }}.png">Download PNG</a></p>
-<p>{{ p.width }} × {{ p.height }} px, {{ p.filesize }}. Print uses a full-size copy and fits it to your paper; for anything bigger, take the PNG to a print shop.</p>
+<p class="poster-do"><button type="button" class="poster-print" data-full="/images/posters/{{ p.id }}-print.jpg" aria-label="Print {{ p.title }}">Print</button> <a href="/images/posters/{{ p.id }}.png" download="lukechrisinger-{{ p.id }}.png" aria-label="Download PNG of {{ p.title }}">Download PNG</a></p>
+<p>{{ p.width }} × {{ p.height }} px, {{ p.filesize }}</p>
 <ul>
 {% for s in p.sizes %}<li>{{ s }}</li>
 {% endfor %}</ul>
@@ -25,23 +26,32 @@ image_alt: A giant pink eye over a red stepped pyramid, with yellow clouds in a 
 {% endfor %}<script>
 // Print one poster: swap the full-size JPEG in first, so the paper gets it and not the page's smaller one
 // (the PNG is the same size in pixels but many times the download).
-// poster.css hides everything but figure.printing while the dialog is up.
+// poster.css hides everything but figure.printing while the dialog is up; the sheet turns with the poster
+// where the browser allows it.
+var sheet = document.head.appendChild(document.createElement('style'));
 document.querySelectorAll('.poster-print').forEach(function (b) {
   b.addEventListener('click', function () {
     var fig = b.closest('.poster'), img = fig.querySelector('img'), label = b.textContent;
     b.disabled = true;
     b.textContent = 'Loading…';
+    img.loading = 'eager';
     img.removeAttribute('srcset');
     img.src = b.dataset.full;
     img.decode().catch(function () { img.src = '/images/posters/' + fig.id + '-1200.jpg'; return img.decode(); }).catch(function () {}).then(function () {
       b.disabled = false;
       b.textContent = label;
       document.querySelectorAll('.poster').forEach(function (f) { f.classList.toggle('printing', f === fig); });
+      sheet.textContent = '@media print { @page { size: ' + (+img.getAttribute('width') > +img.getAttribute('height') ? 'landscape' : 'portrait') + '; } }';
       window.print();
     });
   });
 });
+// lazy only until the page is up: Safari's Cmd-P prints a blank sheet for a picture not scrolled to yet
+window.addEventListener('load', function () {
+  document.querySelectorAll('.poster img').forEach(function (i) { i.loading = 'eager'; });
+});
 window.addEventListener('afterprint', function () {
   document.querySelectorAll('.printing').forEach(function (f) { f.classList.remove('printing'); });
+  sheet.textContent = '';
 });
 </script>
