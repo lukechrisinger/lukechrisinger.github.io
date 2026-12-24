@@ -1,6 +1,20 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: saucer
+  title: "Saucer"
+  width: 2804
+  height: 2244
+  filesize: "5.1 MB"
+  alt: "A big yellow flying saucer with a red dome stands on three black legs, and on its side is one giant purple eye with short black lashes, its lid half closed. A bald man with a tall pink head, closed eyes and a green sweater with a big cream collar leans over to wash the dome with a long-handled brush and white foam. At his feet are a white duck, asleep, and a light blue bucket. Behind them are a turquoise sky with an orange sun, and crimson hills."
+  sizes:
+    - "10 × 8 in: 280 dpi"
+    - "20 × 16 in: 140 dpi"
+    - "30 × 24 in: 93 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6, high effort"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: suitcase
   title: "Suitcase"
   width: 2804
