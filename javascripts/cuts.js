@@ -70,21 +70,25 @@
   // the part of it that lies on the collar; air: above this row there is only head; neck: what it turns on; front: collar that stays before the chin.
   // Movements are large in the artwork, because a man is 96 px tall on the page.
   var MEN = {
-    listener: { rows: [0, 205], air: 92, neck: [166, 150], cream: '#e7ccac',
+    listener: { rows: [0, 205], air: 92, neck: [166, 150], cream: '#e7ccac', pen: 3.3,
+      chin: [[117, 97], [120, 110], [124, 126], [129, 143], [137, 157], [148, 165.5], [163, 169.5], [176, 168.5], [187, 164], [195, 155], [201, 142], [204, 128], [206, 108], [206.5, 94]],
       head: [[162, -2], [140, 4], [125, 16], [115, 34], [111, 52], [112, 68], [105, 74], [102, 86], [105, 98], [110, 104], [118, 106], [121, 122], [126, 138], [131, 152], [140, 163], [152, 169], [166, 171], [182, 169], [191, 165], [198, 157], [203, 145], [207, 125], [208, 102], [216, 101], [221, 94], [227, 80], [226, 68], [218, 57], [210, 58], [208, 42], [202, 25], [190, 9], [176, 1]],
       under: [[118, 111], [208, 95], [221, 95], [216, 101], [208, 102], [207, 125], [203, 145], [198, 157], [191, 165], [182, 169], [166, 171], [152, 169], [140, 163], [131, 152], [126, 138], [121, 122]],
       shoe: [[131, 484], [145, 489], [165, 491], [182, 489], [195, 483], [200, 492], [203, 506], [200, 519], [185, 531], [165, 538], [143, 541], [122, 538], [108, 530], [103, 518], [105, 508], [112, 498], [120, 491]],
       hem: [[127, 430], [199, 430], [198, 478], [194, 483], [180, 489], [163, 491], [145, 489], [131, 483]] },
-    'reader-rock': { rows: [0, 132], air: 69, neck: [190, 105], jaw: true, cream: '#f3e6c8', spine: [190, 159, 54, 23],
-      head: [[203, -2], [185, 2], [170, 14], [160, 32], [158, 44], [152, 44], [146, 54], [147, 63], [152, 71], [156, 73], [154, 85], [156, 97], [160, 107], [170, 111], [187, 113], [200, 112], [212, 109], [220, 102], [227, 88], [229, 79], [236, 76], [241, 64], [238, 53], [232, 52], [235, 38], [232, 22], [222, 6]],
-      under: [[155, 74], [228, 82], [227, 88], [220, 102], [212, 110], [200, 113], [187, 114], [170, 112], [160, 107], [156, 97], [154, 85]],
-      front: [[138, 92], [146, 99], [158, 106], [170, 110], [187, 112], [200, 111], [212, 107], [219, 103], [225, 95], [226, 90], [238, 90], [238, 140], [124, 140], [124, 92]],
+    'reader-rock': { rows: [0, 132], air: 69, neck: [190, 105], cream: '#f3e6c8', spine: [190, 159, 54, 23],
+      head: [[203, -2], [185, 2], [170, 14], [160, 32], [158, 44], [152, 44], [146, 54], [147, 63], [152, 71], [156, 72], [155.5, 78], [155.5, 90], [157.5, 100], [160.5, 108], [172, 111], [186, 112], [200, 111], [213, 108], [218.5, 100], [223, 90], [226, 79], [229, 79], [236, 76], [241, 64], [238, 53], [232, 52], [235, 38], [232, 22], [222, 6]],
+      // his jaw goes down inside the collar: both sides of it, the collar's inner and outer rim (x, y, rx, ry, slant), and what of the head lies on the collar
+      jaw: { left: [[156.5, 72], [155.4, 79], [155.4, 89], [157.4, 100], [160.5, 108]], right: [[227.5, 74], [226, 80], [222.8, 90], [218.4, 100], [213, 108]], rim: [183, 93.6, 42.6, 20.4, 0.05], ring: [182, 94, 52.5, 30, 0.05],
+        off: [[[149, 60], [230, 60], [230, 84], [222, 98], [158, 98], [153, 84], [153, 74], [149, 72]], [[226, 50], [243, 50], [243, 76], [234, 80.5], [226, 80.5]]] },
       book: [[126, 137], [140, 133], [160, 137], [178, 147], [190, 156], [203, 147], [225, 136], [244, 133], [255, 138], [252, 170], [126, 170]] },
-    'reader-table': { rows: [0, 197], air: 78, neck: [183, 120], cream: '#efd3ae', spine: [180, 218, 54, 17],
+    'reader-table': { rows: [0, 197], air: 78, neck: [183, 120], cream: '#efd3ae', pen: 2.7,
+      chin: [[149.5, 72], [148, 80], [147.7, 90], [148.5, 104], [152, 114], [158, 123], [167, 129.5], [176, 132.4], [184, 132.6], [194, 130.4], [204, 124.5], [212, 114.5], [217, 103], [220.5, 91], [222, 83]], spine: [180, 218, 54, 17],
       head: [[194, -2], [178, 1], [163, 14], [155, 32], [152, 49], [146, 49], [138, 58], [137, 68], [141, 76], [147, 81], [147, 98], [150, 112], [157, 124], [168, 131], [182, 134], [196, 131], [208, 122], [216, 108], [221, 95], [223, 85], [230, 82], [236, 72], [235, 62], [229, 55], [226, 54], [226, 38], [222, 20], [212, 6]],
       under: [[147, 82], [221, 94], [216, 108], [208, 122], [196, 131], [182, 134], [168, 131], [157, 124], [150, 112], [147, 98]],
       book: [[115, 207], [127, 198], [145, 200], [165, 207], [180, 216], [195, 207], [215, 200], [234, 199], [246, 208], [243, 230], [118, 230]] },
-    squatter: { rows: [298, 376], air: 85, neck: [208, 140], cream: '#e7d2ae',
+    squatter: { rows: [298, 376], air: 85, neck: [208, 140], cream: '#e7d2ae', pen: 3.6,
+      chin: [[166.3, 87], [166.5, 100], [167.5, 118], [171.5, 133], [179, 144.5], [190, 152.5], [203, 156], [213, 156], [227, 152.5], [238, 143.5], [245.5, 130], [248.5, 115], [249.5, 100], [250, 87]],
       head: [[210, -2], [193, 1], [177, 12], [167, 30], [164, 48], [164, 62], [158, 61], [151, 72], [152, 85], [159, 96], [165, 98], [166, 112], [170, 128], [179, 143], [192, 153], [207, 158], [222, 155], [236, 147], [246, 133], [250, 116], [251, 98], [258, 97], [265, 84], [265, 72], [259, 62], [253, 62], [252, 44], [247, 22], [236, 8], [222, 0]],
       under: [[155, 89], [262, 89], [258, 97], [251, 98], [250, 116], [246, 133], [236, 147], [222, 155], [207, 158], [192, 153], [179, 143], [170, 128], [166, 112], [165, 98], [159, 96]] }
   };
@@ -203,22 +207,49 @@
     function layer(draw) { var l = document.createElement('canvas'), g = l.getContext('2d'); l.width = W; l.height = H; draw(g); return l; }
     function trace(g, p) { g.beginPath(); p.forEach(function (a) { g.lineTo(a[0], a[1]); }); g.closePath(); }
     function lift(p, line) { return layer(function (g) { trace(g, p); if (line) { g.lineWidth = 5; g.strokeStyle = '#14090a'; g.stroke(); } g.clip(); g.drawImage(im, 0, 0); }); }
+    // a head inside a collar: the collar is wiped clean and its rims drawn again, whole; the head gets its own jaw line
+    // and a chin that goes on below the rim; the near side of the collar covers it
+    function collar(J) {
+      function rim(g, r, more, a, b) { g.ellipse(r[0], r[1], r[2] + more, r[3] + more, r[4], a || 0, b || 7); }
+      function pen(g) { g.lineWidth = 2.7; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#14090a'; }
+      function line(g, p) { g.beginPath(); p.forEach(function (a) { g.lineTo(a[0], a[1]); }); g.stroke(); }
+      L.body = layer(function (g) {
+        g.drawImage(im, 0, 0); g.clearRect(0, 0, W, M.air); pen(g);
+        g.globalCompositeOperation = 'destination-out'; J.off.forEach(function (p) { trace(g, p); g.fill(); }); g.beginPath(); rim(g, J.rim, 2); g.fill();
+        g.globalCompositeOperation = 'source-over'; g.fillStyle = M.cream;
+        g.save(); g.beginPath(); rim(g, J.ring, 0); g.clip(); trace(g, J.off[0]); g.fill(); g.beginPath(); rim(g, J.rim, 2.6); g.fill(); g.restore();
+        g.beginPath(); rim(g, J.rim, 0); g.stroke();
+        g.save(); trace(g, J.off[0]); g.clip(); g.beginPath(); rim(g, J.ring, 0); g.stroke(); g.restore();
+      });
+      L.head = layer(function (g) {
+        var a = J.left[J.left.length - 1], b = J.right[J.right.length - 1];
+        g.beginPath(); g.moveTo(a[0], a[1] - 6); g.lineTo(a[0], a[1]); g.bezierCurveTo(a[0] + 8, a[1] + 16, b[0] - 8, b[1] + 16, b[0], b[1]); g.lineTo(b[0], b[1] - 6); g.fillStyle = '#fb9797'; g.fill();
+        g.drawImage(L.head, 0, 0); pen(g); line(g, J.left); line(g, J.right);
+      });
+      L.front = layer(function (g) {
+        var r = J.rim;
+        g.save(); g.beginPath(); rim(g, r, 0.8, 0, Math.PI); g.lineTo(r[0] - r[2] - 14, r[1]); g.lineTo(r[0] - r[2] - 14, 140); g.lineTo(r[0] + r[2] + 13, 140); g.lineTo(r[0] + r[2] + 13, r[1]); g.closePath(); g.clip(); g.drawImage(im, 0, 0); g.restore();
+        pen(g); g.beginPath(); rim(g, r, 0, 0, Math.PI); g.stroke();
+      });
+    }
     function apart() {
       L.body = layer(function (g) {
-        g.drawImage(im, 0, 0); g.clearRect(0, 0, W, M.air); g.lineWidth = 4; g.lineJoin = 'round';
+        g.drawImage(im, 0, 0); g.clearRect(0, 0, W, M.air); g.lineWidth = 6; g.lineJoin = 'round';
         [[M.head, M.under, M.cream], [M.shoe, M.shoe, '#14090a']].forEach(function (a) { // take it off, paint in what it hid
-          if (!a[0]) return;
+          if (!a[0] || !a[1]) return; // no "under": collar() does it
           g.globalCompositeOperation = 'destination-out'; trace(g, a[0]); g.fill(); trace(g, a[1]); g.stroke(); // the stroke takes the soft edge too
           g.globalCompositeOperation = 'destination-over'; g.fillStyle = g.strokeStyle = a[2]; trace(g, a[1]); g.fill(); g.stroke();
         });
       });
       L.head = lift(M.head);
-      if (M.jaw) L.head = layer(function (g) { // the line of the jaw stayed on the collar: ink it again, behind the face
-        g.lineWidth = 5; g.lineJoin = g.lineCap = 'round'; g.strokeStyle = '#14090a';
-        g.beginPath(); M.under.slice(1).concat([M.under[0]]).forEach(function (a) { g.lineTo(a[0], a[1]); }); g.stroke();
-        g.drawImage(L.head, 0, 0);
+      if (M.chin) L.head = layer(function (g) { // the line round the jaw, drawn again whole
+        var p = M.chin, k;
+        g.drawImage(L.head, 0, 0); g.lineWidth = M.pen; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#14090a'; g.beginPath(); g.moveTo(p[0][0], p[0][1]);
+        for (k = 1; k < p.length - 1; k++) g.quadraticCurveTo(p[k][0], p[k][1], k === p.length - 2 ? p[k + 1][0] : (p[k][0] + p[k + 1][0]) / 2, k === p.length - 2 ? p[k + 1][1] : (p[k][1] + p[k + 1][1]) / 2);
+        g.stroke();
       });
-      ['front', 'book', 'hem'].forEach(function (k) { if (M[k]) L[k] = lift(M[k]); });
+      if (M.jaw) collar(M.jaw);
+      ['book', 'hem'].forEach(function (k) { if (M[k]) L[k] = lift(M[k]); });
       if (M.shoe) L.shoe = lift(M.shoe, true);
     }
     function rows(l, up) { // everything above row y2 rises by up; the slices overlap by a pixel, so no seam shows
@@ -252,7 +283,7 @@
           // he wakes in a quarter of a second. The head never springs above its rest: it is cut off at the chin, and
           // that would show. Only the tilt swings a little past
           p = Math.max(0, since - 4.4); k = p ? (1 + 15 * p) * Math.exp(-15 * p) : Math.pow(Math.min(1, since / 3.6), 1.7);
-          nod = 15 * k; tilt = tilt * (1 - k) + 0.09 * (p ? Math.exp(-6 * p) * Math.cos(9 * p) : k);
+          nod = (M.jaw ? 7 : 15) * k; tilt = tilt * (1 - k) + (M.jaw ? 0.11 : 0.09) * (p ? Math.exp(-6 * p) * Math.cos(9 * p) : k); // jaw: the collar must not reach his mouth or ear
           if (since > 5.6) act = '';
         }
         if (!act && t > next) next = t + rnd(2, 5);
