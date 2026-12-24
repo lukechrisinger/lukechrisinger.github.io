@@ -1,6 +1,20 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: setting-out
+  title: "Setting Out"
+  width: 2316
+  height: 3088
+  filesize: "6.9 MB"
+  alt: "Under a red sky with a giant pink eye, someone with orange hair, a purple zip-up jacket with a wide cream collar and green trousers stands with eyes closed on a blue plain, holding a short red sword and a coil of pink rope. A yellow path winds from the foreground to a small yellow tree on the horizon, beside a lilac sun. A dark green dog waits by the path, and a pale blue plane flies past green clouds."
+  sizes:
+    - "9 × 12 in: 257 dpi"
+    - "12 × 16 in: 193 dpi"
+    - "18 × 24 in: 129 dpi"
+  credits:
+    - "Drawing: Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: serenade-to-the-moons-ear
   title: "Serenade to the Moon’s Ear"
   width: 4800
