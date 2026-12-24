@@ -1,6 +1,21 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: eye-keeps-watch
+  title: "Eye Keeps Watch"
+  width: 2176
+  height: 3264
+  filesize: "7.3 MB"
+  alt: "Under an orange sky, a giant pink eye with a blue and red iris looks out over red hills. A bald man in a purple sweater with a wide cream collar and green trousers sits asleep on an orange chair, his head sunk to one side, and a long blue dog sleeps on the ground in front of him. A pale green river winds down from the hills, below a red cloud, two birds and an olive green sun with rays like leaves."
+  sizes:
+    - "8 × 12 in: 272 dpi"
+    - "12 × 18 in: 181 dpi"
+    - "16 × 24 in: 136 dpi"
+    - "24 × 36 in: 91 dpi, best from across a room"
+  credits:
+    - "Drawing: Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: setting-out
   title: "Setting Out"
   width: 2316
