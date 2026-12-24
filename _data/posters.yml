@@ -1,6 +1,21 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: mountain-eye
+  title: "Mountain Eye"
+  width: 2176
+  height: 3264
+  filesize: "8.0 MB"
+  alt: "A giant green eye with a yellow and red iris sends blue rays from a pink sky with bright green clouds over blue mountains. On the red plain below, two bald men in ochre robes and cream collars sit cross-legged on orange mats with their eyes closed, and someone with red hair in a ponytail, a blue T-shirt and yellow sneakers eats a pink ice cream cone. A small brown dog stands by the mountains, and a big pink ant with red eyes walks along a purple hill in front."
+  sizes:
+    - "8 × 12 in: 272 dpi"
+    - "12 × 18 in: 181 dpi"
+    - "16 × 24 in: 136 dpi"
+    - "24 × 36 in: 91 dpi, best from across a room"
+  credits:
+    - "Drawing: Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: evening-broadcast
   title: "Evening Broadcast"
   width: 2176
@@ -31,21 +46,6 @@
     - "Drawing: Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
     - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
-- id: serenade-to-the-moons-ear
-  title: "Serenade to the Moon’s Ear"
-  width: 2240
-  height: 3360
-  filesize: "7.2 MB"
-  alt: "Against a black night sky with a few small stars, a huge cream moon carries a red ear. Below it a man with a black moustache, yellow headphones and a blue suit stands on a curved yellow ground and blows into a long yellow horn, held up to the moon on a tripod."
-  sizes:
-    - "8 × 12 in: 280 dpi"
-    - "12 × 18 in: 187 dpi"
-    - "16 × 24 in: 140 dpi"
-    - "24 × 36 in: 93 dpi, best from across a room"
-  credits:
-    - "Drawing: Luke Chrisinger"
-    - "Prompt: Claude Opus 5.6"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: loudspeaker-eye
   title: "Loudspeaker Eye"
   width: 2240
