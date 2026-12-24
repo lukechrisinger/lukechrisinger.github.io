@@ -76,7 +76,7 @@
       '<path d="' + (g[2] ? 'M-5 74 C15 60 32 58 50 63 S84 72 105 58 V105 H-5Z' : 'M-5 74 H105 V105 H-5Z') + '" fill="' + g[1] + '" ' + ink + '/>' +
       (g[2] ? '<path d="M50.5 63.2 C56 68 43 70 45 76 S62 84 50 105 H33 C46 88 33 82 38 74 S51 68 48.8 62.9Z" fill="' + g[2] + '" ' + ink + '/>' : '') + '</svg>');
     var a = img(fig, 'cut-fig' + (CUTS[fig][1] > CUTS[fig][2] ? ' cut-wide' : ''), true);
-    var b = img(pick(names('hang')), 'cut-eye', true), c = img(pick(names('fly').filter(ok)), 'cut-air', true);
+    var b = img(pick(names('hang')), 'cut-eye', true), c = img(pick(names('fly').filter(function (n) { return ok(n) && n !== 'parachutist'; })), 'cut-air', true); // he has the page
     a.style[left ? 'left' : 'right'] = '6%'; b.style[other] = '6%'; c.style[other] = rnd(44, 48) + '%';
     [b, c, a].forEach(function (i) { el.appendChild(i); });
   }
@@ -103,6 +103,34 @@
   (function next(ms) {
     setTimeout(function () { if (!document.hidden && !now) fly(); next(rnd(25000, 70000)); }, ms);
   })(rnd(4000, 12000));
+
+  // ---- the parachutist (user, 2026-12-24): comes down the window as the page is scrolled, from the top of the page
+  // to a landing at its foot, swinging a little; scrolling back lifts him again. In the right margin where there is
+  // one, else small and behind the text. Position comes from the scroll alone, so nothing moves by itself.
+  var chute = null, due = 0, span = [0, 0];
+  function drop() {
+    due = 0;
+    if (!chute) return;
+    var doc = document.documentElement, max = doc.scrollHeight - innerHeight, y = Math.max(0, Math.min(scrollY, max));
+    var top = span[0] + (max > 0 ? y / max : 0) * (span[1] - span[0]), swing = Math.sin(y / 260);
+    chute.style.transform = 'translate3d(' + (swing * 5).toFixed(1) + 'px,' + top.toFixed(1) + 'px,0) rotate(' + (swing * -6).toFixed(2) + 'deg)';
+  }
+  function dropSoon() { if (!due) due = requestAnimationFrame(drop); }
+  function hang() {
+    if (calm.matches) { if (chute) chute.remove(); chute = null; return; }
+    if (!chute) { chute = img('parachutist', 'cut-chute'); document.body.appendChild(chute); }
+    var wide = document.documentElement.clientWidth, m = document.querySelector('main') || document.body;
+    var gap = wide - m.getBoundingClientRect().right, side = gap >= 84, w = side ? Math.min(92, gap - 28) : 44;
+    chute.classList.toggle('cut-behind', !side);
+    chute.style.width = w + 'px';
+    chute.style.left = (side ? wide - gap / 2 - w / 2 : wide - w - 84) + 'px'; // narrow: left of the format badges, whose width follows the dealt face
+    span = [20, innerHeight - w * CUTS.parachutist[2] / CUTS.parachutist[1] - 14];
+    drop();
+  }
+  hang();
+  addEventListener('scroll', dropSoon, { passive: true });
+  addEventListener('resize', hang);
+  if (calm.addEventListener) calm.addEventListener('change', hang);
 
   function deal() {
     order = shuffle(names('sit'));
