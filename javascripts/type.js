@@ -327,6 +327,24 @@
     return (window.lcDevice = d);
   })();
 
+  // The tab icon is dealt too: the red ear or one of three drawings from the posters, never the same
+  // one twice running. The favicon.ico link goes too, since a browser that prefers it would never change.
+  function icon() {
+    var last, pool, next = document.createElement('link');
+    try { last = localStorage.getItem('lcIcon'); } catch (e) {}
+    pool = ['/favicon.svg', '/icons/eye.svg', '/icons/stripe.svg', '/icons/cat.svg'].filter(function (u) {
+      return u !== last;
+    });
+    last = pool[Math.floor(Math.random() * pool.length)];
+    next.rel = 'icon';
+    next.type = 'image/svg+xml';
+    next.href = last;
+    document.querySelectorAll('link[rel="icon"]').forEach(function (l) { l.remove(); });
+    document.head.appendChild(next);
+    try { localStorage.setItem('lcIcon', last); } catch (e) {}
+  }
+
+  icon();
   credit();
   fit();
   if (document.fonts) document.fonts.ready.then(fit);
@@ -334,6 +352,7 @@
   document.querySelectorAll('.shuffle').forEach(function (btn) {
     btn.addEventListener('click', function () {
       if (window.lcDeal) window.lcDeal();
+      icon();
       credit();
       refit();
     });
