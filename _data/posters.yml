@@ -1,6 +1,20 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: serenade-to-the-moons-ear
+  title: "Serenade to the Moon’s Ear"
+  width: 4800
+  height: 7200
+  filesize: "0.7 MB"
+  alt: "Against a black night sky with a few small stars, a huge cream moon carries a red ear. Below it a man with a black moustache, yellow headphones and a blue suit stands on a curved yellow ground and blows into a long yellow horn on a tripod, its blue bell turned up to the moon."
+  sizes:
+    - "8 × 12 in: 600 dpi"
+    - "12 × 18 in: 400 dpi"
+    - "16 × 24 in: 300 dpi"
+    - "24 × 36 in: 200 dpi"
+  credits:
+    - "Prompt and vector art: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: mountain-eye
   title: "Mountain Eye"
   width: 2176
