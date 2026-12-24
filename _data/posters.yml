@@ -1,6 +1,20 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: bed-sheet
+  title: "Bed Sheet"
+  width: 2804
+  height: 2244
+  filesize: "4.6 MB"
+  alt: "A bald man with a tall pink head and closed eyes, in a red sweater with a big cream collar, holds the top of a pale green bed sheet that hangs from a washing line on two pegs. On the sheet is a giant blue eye with long black lashes. The line is tied to a tall blue surfboard with a cream band, and an orange sock hangs at its other end. A green turtle with a bright pink shell sleeps on the cream ground. Behind them are a yellow sky with a small white moon and purple hills with one round tree."
+  sizes:
+    - "10 × 8 in: 280 dpi"
+    - "20 × 16 in: 140 dpi"
+    - "30 × 24 in: 93 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6, high effort"
+    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: telescope
   title: "Telescope"
   width: 2804
