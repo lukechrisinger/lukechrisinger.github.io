@@ -42,5 +42,8 @@
   .poster + .poster { margin: 0; break-before: page; }
   .poster-page:has(.printing) .poster:not(.printing) { display: none; }
   .poster.printing { break-before: auto; }
-  .poster-art img { width: 100%; height: 99vh; object-fit: contain; } /* grows as well as shrinks; 99 so rounding never adds a blank page */
+  /* height by % all the way down, not vh: in Safari vh is the window's height, not the sheet's.
+     It grows as well as shrinks; 99 so rounding never adds a blank page. */
+  html, body, .wrapper, .poster-page, .poster, .poster-art { height: 100%; }
+  .poster-art img { width: 100%; height: 99%; object-fit: contain; }
 }

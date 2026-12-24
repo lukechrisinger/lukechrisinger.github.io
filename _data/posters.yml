@@ -1,5 +1,6 @@
 # Posters on /print-your-own-poster/, newest first.
-# Images live in /images/posters/: <id>.png (the print file), <id>-1200.jpg and <id>-700.jpg (on the page).
+# Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
+# <id>-1200.jpg and <id>-700.jpg (on the page).
 - id: pyramid-eye
   title: "Pyramid Eye"
   width: 2048
