@@ -3,17 +3,17 @@
    kit/posters/cuts.json, which its cutouts.py writes along with the files.
    window.lcCuts: deal() again, fly(name) sends one across the header, drop() the parachutist, place() re-measures the sitters, sit(name)
    puts that figure on the headings,
-   scene('beast'|'cat'|'green-cat'|'lime-cat'|'orange-cat') deals the scene with that animal, scene(name, true) with the mushroom cloud too, scene('shore') the seaside. */
+   scene('beast'|'cat'|'green-cat'|'lime-cat'|'orange-cat') deals the scene with that animal, scene(name, true) with the mushroom cloud too, scene('shore') the seaside, scene('camp') the tent's day. */
 (function () {
   // name: [role, width, height]. sit = stands on a rule; scene = the same, but black, so only on a coloured
   // scene; fly = crosses the sky; drop = comes down the window; hang = the big eyes; rise = comes up behind the hill;
-  // set = the parts of the seaside scene
+  // set = the parts of a painted scene (the seaside, the tent's day)
   var CUTS = { cat: ['sit', 560, 215], 'reader-table': ['sit', 360, 485], beast: ['scene', 560, 343], 'reader-rock': ['sit', 360, 391],
     squatter: ['sit', 400, 459], 'green-cat': ['sit', 200, 216], 'lime-cat': ['sit', 200, 293], listener: ['sit', 360, 548],
     plane: ['fly', 300, 168], 'orange-plane': ['fly', 300, 176], saucer: ['fly', 260, 112], parachutist: ['drop', 200, 329],
     'striped-eye': ['hang', 640, 338], 'speaker-eye': ['hang', 560, 568], 'pink-eye': ['hang', 480, 219],
     'orange-cat': ['sit', 360, 405], mushroom: ['rise', 280, 276],
-    rocket: ['fly', 300, 145], shore: ['set', 1100, 1258] };
+    rocket: ['fly', 300, 145], shore: ['set', 1100, 1258], camp: ['set', 1100, 1504] };
   // sky, hill, road (null = a flat floor), sampled from each poster
   var GROUNDS = [['#fa650e', '#91c35e', '#ec352c'], ['#4a207f', '#91c35e', '#ec352c'], ['#fcd911', '#e62222', '#f66615'],
     ['#67861f', '#2d6bbe', '#fcb917'], ['#942ac9', '#9792a9', null]];
@@ -288,6 +288,42 @@
     im.src = src;
     return el;
   }
+  // ---- stage() is what the painted scenes share: one canvas as big as the scene, drawn 30 times a second while it is near the
+  // window; with reduced motion once, and again only when its size changes. draw(c, im, W, dt, still): 100 units high, W wide.
+  function stage(el, src, cls, draw) {
+    var cv = document.createElement('canvas'), c = cv.getContext('2d'), im = new Image(), raf = 0, last = 0;
+    cv.className = cls; cv.setAttribute('aria-hidden', 'true');
+    function paint(dt, still) {
+      var w = el.clientWidth, h = el.clientHeight, d = Math.min(window.devicePixelRatio || 1, 2, 1800 / w), u;
+      if (!w || !h) return;
+      if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+      u = cv.height / 100; c.setTransform(u, 0, 0, u, 0, 0); draw(c, im, cv.width / u, dt, still);
+    }
+    function frame(now) {
+      raf = 0;
+      if (!cv.isConnected) return;
+      var dt = (now - last) / 1000;
+      if (dt > 0.03) { last = now; paint(Math.min(dt, 0.1)); }
+      raf = requestAnimationFrame(frame);
+    }
+    im.onload = function () {
+      if (!cv.isConnected) return;
+      if (calm.matches || !window.IntersectionObserver) {
+        paint(0, true);
+        if (window.ResizeObserver) new ResizeObserver(function (e, o) { if (!cv.isConnected) o.disconnect(); else paint(0, true); }).observe(el);
+        return;
+      }
+      paint(0);
+      var io = new IntersectionObserver(function (e) {
+        if (!cv.isConnected) { io.disconnect(); return; }
+        if (e[e.length - 1].isIntersecting) { if (!raf) raf = requestAnimationFrame(frame); }
+        else { cancelAnimationFrame(raf); raf = 0; }
+      }, { rootMargin: '100px' });
+      io.observe(el);
+    };
+    im.src = src;
+    return cv;
+  }
   // ---- the seaside set (user, 2026-12-24: four sheets of loose parts). shore() draws one scene on one canvas out of
   // shore.webp: a turning sun, hills, a boat on two rows of waves, and on the land a tent that blinks, a tree and the
   // blue dog, put together from body, head and tail. He walks, stops, wags, and looks up when the rocket plane comes.
@@ -297,19 +333,10 @@
     var PART = { tree: [0, 0, 256, 291],
       tent: [260, 0, 459, 273], sun: [723, 0, 278, 271], boat: [0, 295, 276, 230], hills: [0, 529, 1087, 178], rocket: [0, 711, 332, 161], open: [336, 711, 237, 151], body: [577, 711, 195, 136], half: [776, 711, 242, 134], shut: [0, 876, 242, 131], head: [246, 876, 125, 108], land: [0, 1011, 1091, 102],
       open2: [0, 1117, 104, 82], half2: [108, 1117, 106, 74], near: [218, 1117, 588, 71], shut2: [814, 1117, 104, 71], tail: [922, 1117, 72, 69], far: [0, 1203, 618, 55] };
-    var cv = document.createElement('canvas'), c = cv.getContext('2d'), im = new Image(), label = el.querySelector('span');
-    var W = 300, u = 1, k = 1, land = 100, wide = 198, rise = 0, raf = 0, last = 0, t = rnd(0, 60), dip = [16, 121, 167][Math.floor(rnd(0, 3))], boat = rnd(0.2, 0.45);
+    var c, im, label = el.querySelector('span');
+    var W = 300, k = 1, land = 100, wide = 198, rise = 0, t = rnd(0, 60), dip = [16, 121, 167][Math.floor(rnd(0, 3))], boat = rnd(0.2, 0.45);
     var next = t + rnd(1, 3), lids = [], fly = -1, comes = t + rnd(2, 5), high = 12;
     var x = 0.4, dir = 1, face = -1, gait = 0, step = 0, up = 0, walking = true, until = 0; // the dog; x is 0–1 of his way
-    cv.className = cls; cv.setAttribute('aria-hidden', 'true');
-    function size() {
-      var w = el.clientWidth, h = el.clientHeight, d = Math.min(window.devicePixelRatio || 1, 2, 1800 / w);
-      if (!w || !h) return false;
-      if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
-      u = cv.height / 100; W = cv.width / u; k = Math.min(1, 0.4 + W / 500); // a narrow scene: smaller pieces
-      wide = W * (W < 200 ? 0.74 : 0.66); land = W - wide; rise = W < 200 ? 12 : 0; // narrow: a higher shore, so the tent stands clear of the caption
-      return true;
-    }
     // part n with its point (ax, ay) at (x, y); s = units per pixel of the picture
     function put(n, x, y, s, ax, ay, turn, slant) {
       var p = PART[n];
@@ -360,9 +387,11 @@
       put('head', 19.5, 25 - bob, 1, 96, 68, up + 0.03 * Math.sin(t * 1.3) + 0.05 * gait * Math.sin(step * 4 * Math.PI));
       c.restore();
     }
-    function draw(dt) {
+    return stage(el, src, cls, function (ctx, pic, w, dt, still) {
+      c = ctx; im = pic; W = w; t += dt; k = Math.min(1, 0.4 + W / 500); // a narrow scene: smaller pieces
+      wide = W * (W < 200 ? 0.74 : 0.66); land = W - wide; rise = W < 200 ? 12 : 0; // narrow: a higher shore, so the tent stands clear of the caption
+      if (still) { walking = false; until = next = 1e9; fly = 0.62; x = 0.5; }
       var bx, s = 0.13 * k;
-      c.setTransform(u, 0, 0, u, 0, 0);
       c.fillStyle = '#fc0201'; c.fillRect(0, 0, W, 100);
       put('sun', W * 0.25, 23, 0.13 * (0.5 + k / 2) * (1 + 0.015 * Math.sin(t * 2)), 141, 135, t * 0.1);
       row('hills', 16.6, 0.168, dip - W * 0.25); // a dip in the ridge lies under the sun
@@ -382,31 +411,172 @@
       put('tree', land + wide * 0.81, 91.5 - rise, 0.16 * k, 128, 286, 0, 0.035 * Math.sin(t * 0.9) + 0.012 * Math.sin(t * 2.3));
       tent();
       dog(dt);
-    }
-    function frame(now) {
-      raf = 0;
-      if (!cv.isConnected) return;
-      var dt = (now - last) / 1000;
-      if (dt > 0.03) { last = now; dt = Math.min(dt, 0.1); t += dt; if (size()) draw(dt); }
-      raf = requestAnimationFrame(frame);
-    }
-    im.onload = function () {
-      if (!cv.isConnected) return;
-      if (calm.matches || !window.IntersectionObserver) { // one still picture, drawn again only when its size changes
-        walking = false; until = 1e9; next = 1e9; fly = 0.62; x = 0.5; if (size()) draw(0);
-        if (window.ResizeObserver) new ResizeObserver(function (e, o) { if (!cv.isConnected) o.disconnect(); else if (size()) draw(0); }).observe(el);
-        return;
-      }
-      if (size()) draw(0);
-      var io = new IntersectionObserver(function (e) {
-        if (!cv.isConnected) { io.disconnect(); return; }
-        if (e[e.length - 1].isIntersecting) { if (!raf) raf = requestAnimationFrame(frame); }
-        else { cancelAnimationFrame(raf); raf = 0; }
-      }, { rootMargin: '100px' });
-      io.observe(el);
+    });
+  }
+  // ---- the tent's day (user, 2026-12-24: four pictures as new material for the paper theatre). A play in four acts that
+  // slide in from the right like painted flats and go round: morning, the tent peeks while the man is not looking; close
+  // up, it watches his feet; night, it keeps watch; and it drifts out to sea and falls asleep. Every act is drawn in the
+  // pixels of its own picture. PART (from the kit's cutouts.py) is where a figure lies in camp.webp, BOX where it stood in
+  // its picture. The eyes are drawn here, so they can look about and shut.
+  function camp(el, src, cls) {
+    var PART = { night: [0, 0, 927, 522], raft: [0, 526, 846, 456], man: [0, 986, 252, 389], tent: [256, 986, 610, 364], feet: [0, 1379, 445, 125], dog: [449, 1379, 121, 89], isle: [574, 1379, 150, 85], dhead: [728, 1379, 78, 81], boat: [810, 1379, 88, 77] };
+    var BOX = { man: [396, 395, 340, 525], dog: [208, 684, 164, 120], dhead: [298, 722, 106, 110], tent: [660, 318, 872, 520], night: [152, 176, 1324, 746], raft: [148, 270, 1208, 652], feet: [100, 782, 556, 156], boat: [64, 320, 98, 86], isle: [28, 328, 188, 106] };
+    var INK = '#14100e', CLOTH = '#d2c912', c, im, W = 300, t = rnd(0, 60), act = 0, since = 0, old = -1, x0 = 0, x1 = 0, S = 1;
+    // an eye: its two corners, how high and low the lids go, iris, pupil, lashes, line; pane = the cloth it is painted on
+    var EYES = {
+      day: { l: [1064, 557], r: [1323, 551], top: 501, low: 597, iris: [36, 62], pupil: [11, 25], n: 9, lash: 27, line: 5 },
+      day2: { l: [834, 579], r: [946, 567], top: 536, low: 602, iris: [20, 40], pupil: [7, 17], n: 7, lash: 19, line: 5, pane: [[934, 377], [768, 718], [992, 768]] },
+      big: { l: [635, 393], r: [1318, 361], top: 234, low: 513, iris: [77, 128], pupil: [30, 63], n: 12, lash: 66, line: 10 },
+      night: { l: [748, 506], r: [1135, 501], top: 417, low: 575, iris: [52, 86], pupil: [16, 34], n: 9, lash: 42, line: 7 },
+      night2: { l: [441, 536], r: [595, 504], top: 463, low: 573, iris: [29, 56], pupil: [10, 26], n: 6, lash: 29, line: 6, pane: [[575, 250], [300, 814], [500, 820], [650, 766]] },
+      raft: { l: [655, 543], r: [985, 530], top: 465, low: 605, iris: [52, 76], pupil: [18, 35], n: 8, lash: 36, line: 6 },
+      raft2: { l: [377, 567], r: [552, 560], top: 517, low: 605, iris: [33, 50], pupil: [12, 24], n: 6, lash: 24, line: 6, pane: [[484, 342], [274, 773], [577, 824]] }
     };
-    im.src = src;
-    return cv;
+    function key(a, k) { // the value at time a between [time, value] pairs, eased
+      for (var i = 0; i < k.length && k[i][0] <= a; i++);
+      if (!i) return k[0][1];
+      if (i === k.length) return k[i - 1][1];
+      var p = (a - k[i - 1][0]) / (k[i][0] - k[i - 1][0]);
+      return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * p * p * (3 - 2 * p);
+    }
+    function trace(p) { c.beginPath(); p.forEach(function (a) { c.lineTo(a[0], a[1]); }); c.closePath(); }
+    function shape(d, fill, line) { var p = new Path2D(d); c.fillStyle = fill; c.fill(p); if (line) { c.lineWidth = line; c.strokeStyle = INK; c.lineJoin = 'round'; c.stroke(p); } }
+    function flat(y, h, fill, line) { c.fillStyle = fill; c.fillRect(x0 - 9, y, x1 - x0 + 18, h); if (line) { c.fillStyle = INK; c.fillRect(x0 - 9, y - line / 2, x1 - x0 + 18, line); } }
+    function disc(x, y, rx, ry, fill, line) { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fillStyle = fill; c.fill(); if (line) { c.lineWidth = line; c.strokeStyle = INK; c.stroke(); } }
+    // figure n where it stood in its picture, or only the piece x, y, w, h of it, moved and stretched to X, Y, w2, h2
+    function fig(n, x, y, w, h, X, Y, w2, h2) {
+      var p = PART[n], b = BOX[n], k = p[2] / b[2];
+      if (x === undefined) c.drawImage(im, p[0], p[1], p[2], p[3], b[0], b[1], b[2], b[3]);
+      else c.drawImage(im, p[0] + (x - b[0]) * k, p[1] + (y - b[1]) * k, w * k, h * k, X, Y, w2 || w, h2 || h);
+    }
+    // look: 0 left – 1 right; shut: 0–1; down: how far the pupil drops
+    function eye(n, look, shut, down) {
+      var e = EYES[n], l = e.l, r = e.r, mx = (l[0] + r[0]) / 2, my = (l[1] + r[1]) / 2, up = 2 * e.top - my, low = 2 * e.low - my, lid = up + (low - up) * shut, i, u, v, x, y, ix;
+      function curve(q) { c.beginPath(); c.moveTo(l[0], l[1]); c.quadraticCurveTo(mx, q, r[0], r[1]); }
+      c.save();
+      if (e.pane) { trace(e.pane); c.clip(); }
+      c.lineWidth = e.line; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = INK;
+      if (shut < 0.98) {
+        c.save(); curve(lid); c.quadraticCurveTo(mx, low, l[0], l[1]); c.clip();
+        c.fillStyle = '#ffa3ae'; c.fillRect(l[0], e.top - 9, r[0] - l[0], e.low - e.top + 18);
+        ix = l[0] + e.iris[0] * 1.5 + (r[0] - l[0] - e.iris[0] * 3) * look; y = my + (e.top + e.low - 2 * my) / 2;
+        disc(ix, y, e.iris[0], e.iris[1], '#ff8407', e.line * 0.8);
+        disc(ix + (look - 0.5) * e.iris[0] * 0.5, y + (down || 0) * e.iris[1] * 0.3, e.pupil[0], e.pupil[1], '#e81d14', e.line * 0.7);
+        c.restore();
+      }
+      if (shut < 0.98 || !e.pane) { curve(up); c.stroke(); }
+      curve(low); c.stroke(); curve(lid); c.stroke();
+      for (i = 0; i < e.n; i++) {
+        u = (i + 0.75) / (e.n + 0.5); v = 1 - u; x = v * v * l[0] + 2 * u * v * mx + u * u * r[0]; y = v * v * l[1] + 2 * u * v * lid + u * u * r[1];
+        c.beginPath(); c.moveTo(x, y); c.lineTo(x + (u - 0.5) * e.lash * 1.3, y - e.lash * (1 - 2 * shut)); c.stroke();
+      }
+      c.restore();
+    }
+    // the sleeping dog breathes and a foot twitches: the figure is drawn again over itself, a little taller
+    function swell(n, p, y, by) { c.save(); c.translate(0, y); c.scale(1, 1 + by); c.translate(0, -y); trace(p); c.clip(); fig(n); c.restore(); }
+    function breath() { return 0.5 - 0.5 * Math.cos(t * 1.5); }
+    function twitch(a, at) { var p = a - at; return p > 0 && p < 1.4 ? 0.09 * Math.pow(Math.sin(p * Math.PI / 0.7), 2) : 0; }
+    function dog(dx, gait, dip) { // dx: how far he still is from his place; his legs are pills, as in the picture
+      var step = dx / 88 * Math.PI, bob = -3 * gait * Math.abs(Math.sin(step)), wag = gait ? 5 * Math.sin(t * 8) : 11 * Math.sin(t * 15), i;
+      c.save(); c.translate(dx, 0); disc(297, 857, 107, 17, INK);
+      [[267, 846, 0.5, '#2583b8'], [337, 848, 0, '#2583b8'], [239, 850, 0, '#2b90c8'], [307, 851, 0.5, '#2b90c8']].forEach(function (g) {
+        var s = Math.sin(step + g[2] * 2 * Math.PI), lift = 5 * gait * Math.max(0, Math.cos(step + g[2] * 2 * Math.PI));
+        [[25, INK], [16, g[3]]].forEach(function (b) { c.lineCap = 'round'; c.lineWidth = b[0]; c.strokeStyle = b[1]; c.beginPath(); c.moveTo(g[0], 782 + bob); c.lineTo(g[0] - 20 * s * gait, g[1] - lift); c.stroke(); });
+      });
+      c.translate(0, bob);
+      for (i = 0; i < 28; i += 2) fig('dog', 208, 684 + i, 40, 3, 208 + wag * (28 - i) / 28, 684 + i); // the tail, row by row
+      fig('dog', 208, 712, 40, 92, 208, 712); fig('dog', 248, 684, 124, 120, 248, 684);
+      c.translate(340, 748); c.rotate(dip + 0.03 * Math.sin(t * 1.3) + 0.05 * gait * Math.sin(step * 2)); c.translate(-340, -748); fig('dhead');
+      c.restore();
+    }
+    function man(sway) { // breathes: the rows across his shoulders stretch; only the head leans, row by row
+      var up = 8 * breath(), y;
+      fig('man', 396, 544, 340, 376, 396, 544); fig('man', 396, 498, 340, 47, 396, 498 - up, 340, 47 + up);
+      for (y = 395; y < 498; y += 3) fig('man', 396, y, 340, 4, 396 + sway * Math.pow((498 - y) / 103, 1.3), y - up);
+    }
+    function sun(x, y) {
+      for (var i = 0; i < 8; i++) {
+        c.save(); c.translate(x, y); c.rotate(i * Math.PI / 4 + t * 0.12); c.beginPath(); c.moveTo(72, 0);
+        c.bezierCurveTo(92, -18, 100, 18, 120, 0); c.bezierCurveTo(136, -14, 144, 8, 160, -2); c.lineWidth = 10; c.lineCap = 'round'; c.strokeStyle = '#b9d98c'; c.stroke(); c.restore();
+      }
+      disc(x, y, 54, 54, '#b9d98c');
+    }
+    // the picture's pixel px stands at x, its row py at y (in units); s = units per pixel
+    function set(px, x, py, y, s) { S = s; c.translate(x, y); c.scale(s, s); c.translate(-px, -py); x0 = px - x / s; x1 = x0 + W / s; }
+    var ACTS = [
+      [15.5, function (a) { // morning
+        var slim = W < 200, walk = Math.min(1, a / 5.2), q;
+        set(1530, W - 4, 905, slim ? 82 : 91, Math.min(0.14, W * 0.95 / 1340));
+        flat(-300, 1500, '#fb0207'); if (!slim) sun(x0 + (x1 - x0) * 0.17, 385);
+        flat(425, 900, '#491985', 5);
+        c.save(); c.translate(x0 + (x1 - x0) * (slim ? 0.03 : 0.27) - 28, 0); fig('isle'); c.restore();
+        shape('M1000 360C1180 270 1270 190 1370 190S1560 260 1750 360V522H1000Z', '#125c35', 5);
+        shape('M190 522C300 420 330 370 470 322S680 177 790 177S1000 280 1190 360V522Z', '#125c35', 5);
+        shape('M1900 508L190 520C100 522 100 560 150 570C215 585 215 610 160 635C80 670 0 716 -120 745S-500 790 ' + (Math.min(x0, -500) - 60) + ' 798V935H1900Z', '#fd5a0c', 5);
+        fig('tent');
+        q = key(a, [[5.6, 1], [6.4, 0.55], [7, 0.6], [7.4, 0], [8.7, 0], [8.8, 1], [11, 1], [11.5, 0], [12.7, 0], [12.8, 1], [12.95, 0]]);
+        eye('day', key(a, [[7.6, 0], [8.1, 0.5], [11.5, 0.5], [11.9, 0], [13.2, 0], [13.7, 0.8]]), q, 0.4);
+        eye('day2', key(a, [[13.2, 0], [13.7, 0.8]]), key(a, [[11.2, 1], [11.7, 0], [12.7, 0], [12.8, 1], [12.95, 0]]), 0.3);
+        man(key(a, [[8.2, 0], [8.7, 13], [10.4, 13], [11, 0], [13.6, 0], [14.2, -8]]));
+        dog(Math.min(x0 - 420, -520) * (1 - walk), key( // in from the left edge
+a, [[0, 1], [4.9, 1], [5.2, 0]]), key(a, [[5.6, 0], [6.1, 0.14], [7.6, 0.14], [8, 0], [11.4, 0], [11.8, -0.1]]) + (a > 6.1 && a < 7.6 ? 0.03 * Math.sin(t * 14) : 0));
+      }],
+      [9.5, function (a) { // close up: the feet under the cloth
+        var slim = W < 200, tap = a > 2.6 && a < 6.4 ? 0.1 * Math.pow(Math.sin((a - 2.6) * Math.PI / 0.475), 2) : 0, d, x;
+        set(slim ? 730 : 800, W * (slim ? 0.5 : 0.55), 928, slim ? 83 : 92, Math.min(0.115, W * 0.1 / 150));
+        flat(780, 148, '#fcdcaa'); flat(928, 900, '#661ca0', 9);
+        fig('feet', 100, 782, 277, 156, 100, 782); fig('feet', 377, 782, 279, 156, 377, 782 - 156 * tap, 279, 156 * (1 + tap));
+        d = 'M' + (x0 - 20) + ' -400';
+        for (x = x0 - 20; x < x1 + 40; x += 20) d += 'L' + x.toFixed(0) + ' ' + (806 - 25 * Math.exp(-Math.pow((x - 378) / 190, 2)) + 3 * Math.sin(x / 90 + t * 1.3)).toFixed(1);
+        shape(d + 'V-400Z', '#d1d318', 9);
+        eye('big', key(a, [[0.9, 1], [1.4, 0], [5, 0], [5.3, 0.5], [6.6, 0.5], [6.9, 0], [8, 0], [8.4, 1]]), key(a, [[2.2, 0], [2.3, 1], [2.45, 0], [4.9, 0], [5, 1], [5.2, 0], [7, 0], [7.4, 0.4], [7.9, 0.4], [8.2, 0]]), key(a, [[1.2, 0], [1.6, 0.8], [5, 0.8], [5.3, 0], [6.6, 0], [6.9, 0.8]]));
+      }],
+      [14.5, function (a) { // night
+        var slim = W < 200, d, x, dogs = [[880, 835], [878, 820], [895, 805], [898, 770], [920, 745], [950, 737], [976, 740], [1000, 726], [1035, 718], [1080, 723], [1120, 750], [1143, 785], [1147, 820], [1140, 850], [1115, 860], [1030, 860], [960, 862], [910, 862], [885, 850]];
+        set(816, W * (slim ? 0.5 : 0.6), 918, slim ? 86 : 97, Math.min(0.12, W * 0.96 / 1320));
+        flat(-300, 1500, '#00585c'); disc(x0 + (x1 - x0) * (slim ? 0.15 : 0.13), key(a, [[0, 470], [9, slim ? 235 : 245]]), 77, 77, '#fde878');
+        d = 'M' + (x0 - 20) + ' 392';
+        for (x = x0 - 20; x < x1 + 40; x += 20) d += 'L' + x.toFixed(0) + ' ' + (330 - 17 * Math.sin(x / 41) - 9 * Math.sin(x / 73 + 1)).toFixed(1);
+        shape(d + 'V392Z', '#165c3c', 5); flat(392, 900, '#521d8c', 5);
+        shape('M' + (x1 + 60) + ' 420L1240 440L420 505C200 530 105 555 105 585S200 620 200 665S60 750 -40 790S-400 850 ' + (Math.min(x0, -400) - 60) + ' 860V958H' + (x1 + 60) + 'Z', '#fd5c0e', 5);
+        fig('night'); swell('night', dogs, 862, 0.05 * breath());
+        [[555, 833, 4], [660, 833, 9.6]].forEach(function (f) { var k = twitch(a, f[2]); if (k) { c.save(); c.translate(0, 878); c.scale(1, 1 + k); c.translate(0, -878); c.beginPath(); c.ellipse(f[0], f[1], 54, 48, 0, 0, 7); c.clip(); fig('night'); c.restore(); } });
+        d = key(a, [[0, 0.55], [1.4, 0.55], [1.9, 0], [3.5, 0], [3.6, 1], [3.75, 0], [7.4, 0], [7.6, 1], [8, 1], [8.2, 0], [11.5, 0], [11.6, 1], [11.75, 0], [11.8, 0], [11.9, 1], [12.05, 0]]);
+        x = key(a, [[2.4, 0], [4.2, 0], [4.8, 1], [6.4, 1], [6.8, 0.5], [8.6, 0.5], [9.1, 0], [10.6, 0], [11.1, 0.6]]);
+        eye('night', x, d, 0); eye('night2', x, d, 0);
+      }],
+      [16.5, function (a) { // out to sea
+        var s = Math.min(0.125, W * 0.92 / 1210), slim = W < 200, foot = slim ? 84 : 93, hz = foot - 525 * s, far = a / 16.5, k = s / 0.125, y = 0.9 * Math.sin(t * 1.2), q, x;
+        var dogs = [[848, 790], [846, 750], [865, 715], [905, 695], [940, 692], [970, 698], [995, 695], [1025, 691], [1055, 700], [1075, 720], [1083, 760], [1094, 790], [1090, 810], [1065, 818], [1020, 816], [970, 815], [900, 817], [865, 808]];
+        x0 = 0; x1 = W;
+        c.fillStyle = '#fd3371'; c.fillRect(-1, -1, W + 2, 102);
+        disc(W * 0.17, hz + 1 + 6 * far, 7.8, 7.8, '#c6e39b');
+        c.save(); c.translate(W + (slim ? -4 : -14) + 22 * far, hz); c.scale(k * (1 - 0.3 * far), k * (1 - 0.3 * far)); // the shore stays behind
+        shape('M-70 0C-55 -14 -48 -21 -39 -21S-22 -12 -8 0Z', '#175532', 0.7); shape('M-45 0C-26 -20 -19 -35 -6 -35S26 -12 60 0Z', '#175532', 0.7); c.restore();
+        flat(hz, 99, '#4c1580', 0.65);
+        c.save(); c.translate(W + (slim ? -4 : -14) + 22 * far, hz); c.scale(k * (1 - 0.3 * far), k * (1 - 0.3 * far));
+        shape('M90 0.3L-40 0.3C-68 0.5 -62 4 -45 5.5S-32 8 -34 10.5S-10 17 90 34Z', '#fd7a15', 0.7); c.restore();
+        c.save(); c.translate(W * (0.02 + 0.2 * far), hz + 0.4 + 0.25 * Math.sin(t * 1.4)); c.rotate(0.03 * Math.sin(t * 1.1)); c.scale(0.125, 0.125); c.translate(-112, -395); fig('boat'); c.restore();
+        x = W * (slim ? 0.52 - 0.04 * far : 0.6 - 0.14 * far);
+        c.translate(x, foot + y); c.rotate(0.017 * Math.sin(t * 0.9)); c.scale(s, s); c.translate(-750, -918);
+        fig('raft'); swell('raft', dogs, 816, 0.05 * breath());
+        q = key(a, [[2.6, 0], [2.7, 1], [2.85, 0], [5.4, 0], [5.5, 1], [5.7, 0], [9.4, 0], [9.5, 1], [9.7, 0], [11.4, 0], [12.4, 0.5], [12.9, 0.35], [14.2, 1]]);
+        x = key(a, [[5.4, 1], [5.8, 0], [9.4, 0], [9.8, 1], [11.4, 1], [12.2, 0.6]]);
+        eye('raft', x, q, 0); eye('raft2', x, q, 0);
+      }]
+    ];
+    function play(i, a) { c.save(); ACTS[i][1](a); c.restore(); }
+    return stage(el, src, cls, function (ctx, pic, w, dt, still) {
+      var p, x;
+      c = ctx; im = pic; W = w; t += dt; since += dt;
+      if (still) { play(2, 6); return; }
+      if (since >= ACTS[act][0]) { old = act; act = (act + 1) % ACTS.length; since = 0; }
+      p = old < 0 ? 1 : Math.min(1, since / 1.1); p = 1 - Math.pow(1 - p, 3); x = W * (1 - p);
+      if (p < 1) play(old, ACTS[old][0] + since); else old = -1;
+      c.save(); c.beginPath(); c.rect(x, 0, W, 100); c.clip(); c.translate(x, 0); play(act, since);
+      if (p < 1) { c.fillStyle = INK; c.fillRect(0, 0, 0.9, 100); } // the edge of the flat
+      c.restore();
+    });
   }
 
   var ANIMALS = ['beast', 'beast', 'cat', 'green-cat', 'lime-cat', 'orange-cat', 'orange-cat']; // the scene always has one; the beast and the orange cat come twice as often
@@ -420,9 +590,10 @@
   function scene(el, n, boom) {
     if (!el.offsetWidth) return; // the poster page hides it
     el.querySelectorAll('.cut, svg').forEach(function (x) { x.remove(); });
-    if (n === 'shore' || (!n && Math.random() < 0.5)) { // every other scene is the seaside
+    if (!n) n = [undefined, 'shore', 'camp'][Math.floor(Math.random() * 3)]; // a third each: a dealt poster, the seaside, the tent's day
+    if (n === 'shore' || n === 'camp') {
       el.style.setProperty('--sky', '#fc0201'); el.classList.remove('cut-left');
-      el.insertBefore(shore(el, '/images/cuts/shore.webp', 'cut cut-shore'), el.firstChild);
+      el.insertBefore((n === 'camp' ? camp : shore)(el, '/images/cuts/' + n + '.webp', 'cut cut-shore'), el.firstChild);
       return;
     }
     if (boom === undefined) boom = Math.random() < 0.5; // half the scenes have the mushroom cloud, in the flyer's place
