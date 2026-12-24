@@ -1,6 +1,35 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: doorway-visitor
+  title: "Doorway Visitor"
+  width: 2192
+  height: 3288
+  filesize: "7.1 MB"
+  alt: "In a purple room, a man with short black hair and a blue T-shirt with an orange giraffe on it sits at a round red table with his eyes closed. A magazine lies open in front of him, turned his way, with the headline World Affairs Ends Again; he holds a glass of green drink with a straw, and a cigarette smokes in a blue ashtray. Above him hang a glowing light bulb and a window with an orange sky, a tall black figure stands in an open doorway, and an orange cat with stripes gives off three pink hearts."
+  sizes:
+    - "8 × 12 in: 274 dpi"
+    - "12 × 18 in: 183 dpi"
+    - "16 × 24 in: 137 dpi"
+    - "24 × 36 in: 91 dpi, best from across a room"
+  credits:
+    - "Drawing: Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+- id: doorway-eye
+  title: "Doorway Eye"
+  width: 2924
+  height: 2340
+  filesize: "7.6 MB"
+  alt: "An orange house on a corner of a red ground, with a purple pavement around it. A giant pink, yellow and purple eye looks out of its black doorway. Through the windows are a man in an armchair with a black cat on his lap, and a room with a red television, a blue cat and a bald man in red. Outside, a bald man in a blue T-shirt sits on a stool beside a sleeping turquoise cat, someone in pink sleeps on flattened cardboard, a bald man leans on a cane, and a person with a big round head of black hair sits in a red armchair, seen from behind. Two people drive a light blue car past pink hills."
+  sizes:
+    - "10 × 8 in: 292 dpi"
+    - "20 × 16 in: 146 dpi"
+    - "30 × 24 in: 97 dpi, best from across a room"
+  credits:
+    - "Drawing: Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: open-air-aisle
   title: "Open-Air Aisle"
   width: 2176
