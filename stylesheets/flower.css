@@ -1,5 +1,5 @@
 /* The header picture, "The Flower at the End" (2026-12-25, /javascripts/flower.js), "The Moon's Bedtime" (2026-12-26,
-   bedtime.js) or "The Bomb in the Cabbages" (2026-12-26, cabbage.js), dealt by show.js: a full-bleed picture on top, the
+   bedtime.js), "The Bomb in the Cabbages" (cabbage.js) or "Down the River" (river.js), dealt by show.js: a full-bleed picture on top, the
    name across the whole column below it. It took the place of the Sora reel and the glass behind it (styles.css
    keeps their rules, because /cyberg/ still uses them). Like the posters' figures it lies above the scanlines and the
    broken device: the page is broken and the picture is not. */
@@ -13,6 +13,7 @@
 }
 .mast-show[data-show="bedtime"] { background: #f7636b; } /* its evening sky */
 .mast-show[data-show="cabbage"] { background: #8552c1; } /* its night sky */
+.mast-show[data-show="river"] { background: #105260; } /* its night sky */
 .mast-show canvas { display: block; width: 100%; height: 100%; }
 @media (max-width: 720px) { .mast-show { margin-top: -28px; } } /* the wrapper's smaller top padding */
 @media print { .mast-show { display: none; } }

@@ -1,12 +1,12 @@
 /* Which picture plays in the header (2026-12-26): each load and each Shuffle deals one of the paper theater films,
-   "The Flower at the End" (flower.js), "The Moon's Bedtime" (bedtime.js) or "The Bomb in the Cabbages" (cabbage.js).
-   Loaded after them. Only the dealt film's pictures are fetched, and the old film stays up until the new one is ready.
+   "The Flower at the End" (flower.js), "The Moon's Bedtime" (bedtime.js), "The Bomb in the Cabbages" (cabbage.js)
+   or "Down the River" (river.js). Loaded after them. Only the dealt film's pictures are fetched, and the old film stays up until the new one is ready.
    With data-theater the picture is the whole page's background, which only the flower can be. lcShow('flower'),
-   lcShow('bedtime') or lcShow('cabbage') forces one. */
+   lcShow('bedtime'), lcShow('cabbage') or lcShow('river') forces one. */
 (function () {
   var box = document.querySelector('.mast-show'), all = window.lcShows;
   if (!box || !all) return;
-  var names = box.hasAttribute('data-theater') ? ['flower'] : ['flower', 'bedtime', 'cabbage'], busy = {}, now, want;
+  var names = box.hasAttribute('data-theater') ? ['flower'] : ['flower', 'bedtime', 'cabbage', 'river'], busy = {}, now, want;
   function deal(name) {
     name = want = names.indexOf(name) >= 0 ? name : names[Math.floor(Math.random() * names.length)];
     if (!now) box.setAttribute('data-show', name); // the colour under the first picture (flower.css)
