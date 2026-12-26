@@ -1,6 +1,20 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: parachute
+  title: "Parachute"
+  width: 2804
+  height: 2604
+  filesize: "6.9 MB"
+  alt: "A big yellow parachute with one giant blue eye, looking down, floats through a hot pink sky. From its bar a bald man with a tall pink head, closed eyes, a white suit with a big cream collar and red shoes hangs by both hands. Below him sharp purple rocks stand in a row on mint green ground, with his small black shadow in a gap between them. An orange pelican flies past with its eyes closed."
+  sizes:
+    - "7 × 6.5 in: 400 dpi"
+    - "14 × 13 in: 200 dpi"
+    - "28 × 26 in: 100 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6, high effort"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: boulder
   title: "Boulder"
   width: 2804
