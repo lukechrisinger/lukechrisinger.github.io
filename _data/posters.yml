@@ -1,6 +1,20 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: egg
+  title: "Egg"
+  width: 2804
+  height: 2244
+  filesize: "4.5 MB"
+  alt: "A giant yellow egg stands in a red egg cup on a cream table, and on it is one giant blue eye with black lashes, looking sideways. Behind the table a bald man with a tall pink head, closed eyes and a teal sweater with a big cream collar holds up a long white spoon in both hands. At the other end of the table a hot pink hen with a cream comb sits asleep. Behind them are green hills with a small orange dome, and a purple sky."
+  sizes:
+    - "10 × 8 in: 280 dpi"
+    - "20 × 16 in: 140 dpi"
+    - "30 × 24 in: 93 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6, high effort"
+    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: shadow
   title: "Shadow"
   width: 2804
