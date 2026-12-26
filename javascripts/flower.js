@@ -101,7 +101,7 @@
     if (again && t < 0.5) { c.globalAlpha = 1 - t * 2; c.fillStyle = '#060506'; c.fillRect(-A, -B, 2 * A, 2 * B); c.globalAlpha = 1; } // out of the black
   }
 
-  var time = 0, last = 0, raf = 0, shown = -1, round = 0, held = false, seen = true;
+  var time = 0, last = 0, raf = 0, shown = -1, round = 0, held = false, seen = true, on = false, ready = false, wired = false;
   function frame(now) {
     raf = 0;
     time += Math.min(0.2, (now - (last || now)) / 1000); last = now;
@@ -110,7 +110,7 @@
     if (p !== shown) { shown = p; draw(p / 12, round > 0); }
     go();
   }
-  function go() { if (!raf && seen && !held && !calm.matches) raf = requestAnimationFrame(frame); }
+  function go() { if (on && !raf && seen && !held && !calm.matches) raf = requestAnimationFrame(frame); }
   function halt() { cancelAnimationFrame(raf); raf = 0; last = 0; }
   function still() { draw(held ? time : 12, false); }
 
@@ -161,19 +161,34 @@
       var s = sh[n] = document.createElement('canvas'), x = s.getContext('2d'); s.width = im[n].naturalWidth / 2; s.height = im[n].naturalHeight / 2;
       x.drawImage(im[n], 0, 0, s.width, s.height); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#080408'; x.fillRect(0, 0, s.width, s.height);
     });
-    if (box.hasAttribute('data-theater') && !calm.matches) return wholePage();
-    box.appendChild(cv);
-    if (calm.matches) still(); else draw(0, false);
-    if (window.ResizeObserver) new ResizeObserver(function () { if (calm.matches || held) still(); else draw(Math.max(0, shown) / 12, round > 0); }).observe(box);
-    if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen) go(); else halt(); }).observe(box);
-    if (calm.addEventListener) calm.addEventListener('change', function () { if (calm.matches) { halt(); still(); } else go(); });
-    go();
-    window.lcFlower = {
-      at: function (s) { held = true; halt(); time = s; draw(s, false); },
-      play: function () { held = false; go(); }
-    };
+    ready = true;
   }
-  ['leaves', 'trees', 'mushrooms', 'man', 'water', 'flower', 'eyes'].forEach(function (n) {
-    var i = im[n] = new Image(); i.onload = function () { if (!--left) begin(); }; i.src = '/images/flower/' + n + '.webp';
-  });
+  function wire() {
+    wired = true;
+    if (window.ResizeObserver) new ResizeObserver(function () { if (!on) return; if (calm.matches || held) still(); else draw(Math.max(0, shown) / 12, round > 0); }).observe(box);
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen) go(); else halt(); }).observe(box);
+    if (calm.addEventListener) calm.addEventListener('change', function () { if (!on) return; if (calm.matches) { halt(); still(); } else go(); });
+  }
+  // since 2026-12-26 show.js deals this film or the other one (bedtime.js) and starts it here
+  (window.lcShows = window.lcShows || {}).flower = {
+    ready: function (done) {
+      if (ready) return done();
+      left = 7;
+      ['leaves', 'trees', 'mushrooms', 'man', 'water', 'flower', 'eyes'].forEach(function (n) {
+        var i = im[n] = new Image(); i.onload = function () { if (!--left) { begin(); done(); } }; i.src = '/images/flower/' + n + '.webp';
+      });
+    },
+    on: function () {
+      if (box.hasAttribute('data-theater') && !calm.matches) return wholePage();
+      on = true; held = false; time = 0; round = 0; shown = -1; box.appendChild(cv);
+      if (calm.matches) still(); else draw(0, false);
+      if (!wired) wire();
+      go();
+    },
+    off: function () { on = false; halt(); cv.remove(); box.lcDark = false; }
+  };
+  window.lcFlower = {
+    at: function (s) { held = true; halt(); time = s; if (on) draw(s, false); },
+    play: function () { held = false; go(); }
+  };
 })();
