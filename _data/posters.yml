@@ -1,6 +1,51 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: cabbage-bomb
+  title: "Cabbage Bomb"
+  width: 3548
+  height: 2028
+  filesize: "7.8 MB"
+  alt: "Four panels, side by side, in a red cabbage field with a small grey hut that has cabbages on its roof. On purple, with three black planes and two searchlight beams in the sky, a turquoise bomb with one giant orange eye falls towards a bald man with a pink face, closed eyes, a blue suit with a cream collar, yellow boots and a grey helmet, who holds a white bucket; a white dove sleeps on his helmet. Still on purple, under a grey barrage balloon, the bomb stands nose down between two cabbages, looking at him, and he waters it. On pink, a tall green stem with leaves and three white flowers has grown out of its tail, and the eye looks up at it. On yellow, the stem has become a big round orange tree, the man holds his upturned helmet full of oranges, the bucket stands beside him, and the dove sleeps on his bare head."
+  sizes:
+    - "14 × 8 in: 253 dpi"
+    - "21 × 12 in: 169 dpi"
+    - "28 × 16 in: 127 dpi"
+    - "35 × 20 in: 101 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6, high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
+- id: hungry-tower
+  title: "Hungry Tower"
+  width: 3548
+  height: 2028
+  filesize: "7.4 MB"
+  alt: "Four panels, side by side, of a purple tower on pale blue ground, with a crooked dark blue witch's hat for a roof, one giant orange eye with black lashes, a crescent moon beside it and a grey bat asleep under the brim. On yellow, a bald man with a tall pink head, closed eyes, a teal suit with a cream collar and red shoes stands at its closed blue door with a pumpkin; a pair of green shoes and a pair of yellow boots stand on the ground. The door opens as a mouth with white teeth, and a long pink tongue comes down behind him. On red, the tongue has wrapped him up and lifts him in; his red shoes and the pumpkin are left beside the others. On yellow again, the door is shut with the tip of the tongue sticking out, the man looks out of the window in the hat, and the eye looks straight ahead."
+  sizes:
+    - "14 × 8 in: 253 dpi"
+    - "21 × 12 in: 169 dpi"
+    - "28 × 16 in: 127 dpi"
+    - "35 × 20 in: 101 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6, high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
+- id: goldfish-strip
+  title: "Goldfish Strip"
+  width: 3548
+  height: 2028
+  filesize: "7.8 MB"
+  alt: "Four panels, side by side, on a purple floor, with a pink cat asleep on a green stool. On yellow, a bald man with a tall pink head, closed eyes, a white space suit with a cream collar and red shoes holds a round fishbowl with a small orange goldfish that has one big green eye with black lashes. The fish has grown to fill the bowl, and the water spills over and rises to his knees. The turquoise water has nearly filled the room, the fish swims above him, and he puts on a round yellow helmet. In the last panel the fish is huge and looks down at the man, who sits dry on the stool inside a giant fishbowl of yellow air with a red mug, the cat asleep at his feet."
+  sizes:
+    - "14 × 8 in: 253 dpi"
+    - "21 × 12 in: 169 dpi"
+    - "28 × 16 in: 127 dpi"
+    - "35 × 20 in: 101 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6, high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: night-watchman
   title: "Night Watchman"
   width: 3548
