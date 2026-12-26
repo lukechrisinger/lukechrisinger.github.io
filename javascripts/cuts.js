@@ -738,7 +738,7 @@ a, [[0, 1], [4.9, 1], [5.2, 0]]), key(a, [[5.6, 0], [6.1, 0.14], [7.6, 0.14], [8
   // ---- the flyer: every 25–70 s one crosses the header, above the glass and behind the name and the reel
   var mast = document.querySelector('.mast'), sky = null, now = null;
   function fly(n) {
-    if (!mast || calm.matches) return;
+    if (!mast || calm.matches || mast.querySelector('.mast-show')) return; // none through the header picture (flower.js)
     if (!sky) {
       sky = document.createElement('div'); sky.className = 'cut-sky'; sky.setAttribute('aria-hidden', 'true');
       var glass = mast.querySelector('.mast-glass');

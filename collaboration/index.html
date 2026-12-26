@@ -16,6 +16,7 @@
 <script>(function(){var d=window.lcDeal;window.lcDeal=function(){var h=d(),s=document.documentElement.style;h.split=Math.round((3+Math.random()*3)*10)/10;s.setProperty("--split",h.split);return window.lcHand=h};window.lcDeal()})();</script>
 <script src="/javascripts/cyberf.js" defer></script>
 <script src="/javascripts/cuts.js" defer></script>
+<script src="/javascripts/flower.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#dfdce8" media="(prefers-color-scheme: light)">
@@ -39,13 +40,14 @@
 <link rel="stylesheet" href="/stylesheets/cyberf.css">
 <link rel="stylesheet" href="/stylesheets/cyberc.css">
 <link rel="stylesheet" href="/stylesheets/cuts.css">
+<link rel="stylesheet" href="/stylesheets/flower.css">
 </head>
 <body>
 <div class="wrapper">
 <header class="mast">
+<div class="mast-show" aria-hidden="true"></div>
 <h1 class="wordmark"><a href="/">Luke Chrisinger</a></h1>
 <div class="mast-row"><p class="meta">Collaborations<br>10 projects</p><button type="button" class="shuffle" aria-label="Shuffle the fonts">Shuffle</button></div>
-<div class="mast-reel" aria-hidden="true"></div><script>(function(){var r=document.currentScript.previousElementSibling,n=[],i,j,t,h="";for(i=1;i<=66;i++)if(i!=17&&(i<24||i>36))n.push(i);for(i=n.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=n[i];n[i]=n[j];n[j]=t}for(i=0;i<(matchMedia("(max-width: 699px)").matches?4:8);i++)h+=matchMedia("(prefers-reduced-motion: reduce)").matches?'<img src="/images/sora-'+n[i]+'.png" width="216" height="392" alt="">':'<video poster="/images/sora-'+n[i]+'.png" width="216" height="392" autoplay muted loop playsinline disablepictureinpicture><source src="/images/sora-'+n[i]+'.webm" type="video/webm"><source src="/images/sora-'+n[i]+'.mp4" type="video/mp4"></video>';r.innerHTML=h;r.querySelectorAll("video").forEach(function(v){v.muted=true;var p=v.play();if(p)p.catch(function(){})})})()</script>
 </header>
 <a class="back" href="/">← Index</a>
 <main>

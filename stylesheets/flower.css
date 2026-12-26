@@ -1,0 +1,15 @@
+/* The header picture, "The Flower at the End" (2026-12-25), drawn by /javascripts/flower.js: a full-bleed picture on top,
+   the name across the whole column below it. It took the place of the Sora reel and the glass behind it (styles.css
+   keeps their rules, because /cyberg/ still uses them). Like the posters' figures it lies above the scanlines and the
+   broken device: the page is broken and the picture is not. */
+.mast { display: block; isolation: auto; }
+.mast-show {
+  position: relative; z-index: 2147483001;
+  width: 100vw; height: 36vw; min-height: 220px; max-height: 56vh; /* wider than 16:9, so the name stays in the first view */
+  margin: -56px 0 20px calc(50% - 50vw);
+  overflow: hidden; pointer-events: none;
+  background: #4a1168; /* the leaves' violet, until the sheets are in */
+}
+.mast-show canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 720px) { .mast-show { margin-top: -28px; } } /* the wrapper's smaller top padding */
+@media print { .mast-show { display: none; } }

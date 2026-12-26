@@ -4,17 +4,19 @@
    for reduced motion. The stills are same-origin, so getImageData is allowed. */
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var glass = document.querySelector('.mast-glass');
+  // since 2026-12-25 the header is a picture (.mast-show, flower.js): no mosh on it, but on the home page
+  // (data-mosh) the page layer below takes its colours
+  var show = document.querySelector('.mast-show[data-mosh]'), glass = show || document.querySelector('.mast-glass');
   if (glass) {
     var wrap = document.createElement('div'), cv = [document.createElement('canvas'), document.createElement('canvas')], cur = 0;
     wrap.className = 'cf-mosh'; wrap.setAttribute('aria-hidden', 'true');
     cv.forEach(function (c) { wrap.appendChild(c); });
-    glass.appendChild(wrap);
+    if (!show) glass.appendChild(wrap);
     var W = 192;
     function lum(d, i) { return d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114; }
     function frame() {
       var g = glass.getBoundingClientRect();
-      if (!g.width || !g.height) return;
+      if (show || !g.width || !g.height) return;
       var H = Math.max(24, Math.round(W * g.height / g.width)), sx = W / g.width, sy = H / g.height;
       var c = cv[1 - cur], x = c.getContext('2d', { willReadFrequently: true });
       c.width = W; c.height = H; x.clearRect(0, 0, W, H);
@@ -54,7 +56,7 @@
     function sizePage() {
       var g = glass.getBoundingClientRect(), top = g.bottom + scrollY;
       pg.style.height = Math.max(document.body.offsetHeight, innerHeight) + 'px';
-      pg.style.setProperty('--cf-in', Math.round(top - g.height * 0.5) + 'px');
+      pg.style.setProperty('--cf-in', Math.round(show ? top : top - g.height * 0.5) + 'px');
       pg.style.setProperty('--cf-full', Math.round(top + g.height * 0.4) + 'px');
     }
     function pageFrame() {
@@ -68,6 +70,8 @@
         s.querySelectorAll('img').forEach(function (im) { var o = +getComputedStyle(im).opacity; if (o > bo && im.complete && im.naturalWidth) { bo = o; best = im; } });
         if (best) tiles.push({ im: best, w: s.offsetWidth, h: s.offsetHeight });
       });
+      var pic = show && !show.lcDark && show.querySelector('canvas');
+      if (pic) tiles.push({ im: pic, w: show.offsetWidth, h: show.offsetHeight });
       if (!tiles.length) return;
       var sc = W / vw, sy = Math.min(sc, 4096 / ph), H = Math.max(24, Math.round(ph * sy)), c = pv[1 - pcur], x = c.getContext('2d', { willReadFrequently: true });
       c.width = W; c.height = H; x.clearRect(0, 0, W, H);
