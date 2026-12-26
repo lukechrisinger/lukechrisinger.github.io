@@ -5,7 +5,7 @@
   title: "Night Watchman"
   width: 3548
   height: 2028
-  filesize: "8.3 MB"
+  filesize: "8.0 MB"
   alt: "Four panels, side by side, in front of a black city with towers and wires. In each a huge turquoise robot sits in a grey chair on green ground. On purple, the robot has no head, and a bald man with a tall pink head, closed eyes, a long yellow coat and red shoes holds a light blue bulb with one giant purple eye; a small white unicorn on wheels, with a plug for a tail, stands beside him. On orange, he screws the bulb onto the robot's neck. On pink, the bulb shines yellow, the windows and a green neon mushroom light up, and he holds a red lampshade. On blue, the lamp wears the shade low over its eye, the unicorn sleeps in the robot's lap, and the man sleeps on the ground under a pink blanket."
   sizes:
     - "14 × 8 in: 253 dpi"
@@ -20,7 +20,7 @@
   title: "The Moon’s Bedtime"
   width: 3548
   height: 2028
-  filesize: "7.7 MB"
+  filesize: "7.2 MB"
   alt: "Four panels, side by side, on a green hill with a tiny cream castle with purple roofs. On pink, a big yellow moon with one wide open purple eye hangs over a bald man with a tall pink head, closed eyes, a long white robe with a cream collar and red shoes, who holds a folded turquoise blanket; a small orange dragon stands beside him. On red, he holds the blanket up to the moon, whose eye is half closed. On purple, the moon is tucked in and asleep, the man holds a red mug, and the dragon has curled up. On dark blue, the moon's blanket hangs down over the man, asleep on the hill with the dragon on top of him, and in the hill below them a giant orange eye has opened."
   sizes:
     - "14 × 8 in: 253 dpi"
@@ -35,7 +35,7 @@
   title: "Egg"
   width: 2804
   height: 2244
-  filesize: "4.5 MB"
+  filesize: "4.2 MB"
   alt: "A giant yellow egg stands in a red egg cup on a cream table, and on it is one giant blue eye with black lashes, looking sideways. Behind the table a bald man with a tall pink head, closed eyes and a teal sweater with a big cream collar holds up a long white spoon in both hands. At the other end of the table a hot pink hen with a cream comb sits asleep. Behind them are green hills with a small orange dome, and a purple sky."
   sizes:
     - "10 × 8 in: 280 dpi"
@@ -44,12 +44,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt: Claude Opus 5.6, high effort"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: shadow
   title: "Shadow"
   width: 2804
   height: 2604
-  filesize: "6.5 MB"
+  filesize: "6.0 MB"
   alt: "Against a red wall, a bald man with a tall pink head, closed eyes, a white suit with a big cream collar and red shoes lunges with a sword, an orange mug of coffee calmly in his other hand. His opponent is his own black shadow, risen from the floor with a sword of its own and one orange eye with white lashes, looking at him. Black lines burst from where the blades cross. On the peach floor a turquoise cat sleeps curled up."
   sizes:
     - "7 × 6.5 in: 400 dpi"
@@ -58,12 +58,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6, high effort"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: cannon
   title: "Cannon"
   width: 2804
   height: 2604
-  filesize: "6.4 MB"
+  filesize: "5.8 MB"
   alt: "A big turquoise cannon with a crimson rim and one giant yellow eye, looking up, has just fired a man into a lilac sky with a puff of white smoke. He is bald, with a tall pink head, closed eyes, a white suit with a big cream collar and red shoes, and he holds three yellow tulips in both hands. Below him, on an orange plain, a brown dachshund stands with its eyes closed. A tiny cream house with a purple roof is on the horizon."
   sizes:
     - "7 × 6.5 in: 400 dpi"
@@ -72,12 +72,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6, high effort"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: tornado
   title: "Tornado"
   width: 2804
   height: 2604
-  filesize: "7.5 MB"
+  filesize: "7.0 MB"
   alt: "A huge purple tornado with one giant orange eye and black lashes stands on a dark green plain under a yellow sky, looking at a bald man with a tall pink head and closed eyes. In a white suit with a big cream collar and red shoes, he holds on to a cream pole with a black knob and is blown out straight, flat in the air. Above him float an upside-down turquoise chair and a red goat with its eyes closed."
   sizes:
     - "7 × 6.5 in: 400 dpi"
@@ -86,12 +86,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6, high effort"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: parachute
   title: "Parachute"
   width: 2804
   height: 2604
-  filesize: "6.9 MB"
+  filesize: "6.4 MB"
   alt: "A big yellow parachute with one giant blue eye, looking down, floats through a hot pink sky. From its bar a bald man with a tall pink head, closed eyes, a white suit with a big cream collar and red shoes hangs by both hands. Below him sharp purple rocks stand in a row on mint green ground, with his small black shadow in a gap between them. An orange pelican flies past with its eyes closed."
   sizes:
     - "7 × 6.5 in: 400 dpi"
@@ -100,12 +100,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6, high effort"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: boulder
   title: "Boulder"
   width: 2804
   height: 2604
-  filesize: "6.9 MB"
+  filesize: "6.4 MB"
   alt: "A giant cracked yellow boulder with one purple eye and black lashes rolls down a coral pink slope, right behind a running man. He is bald, with a tall pink head, closed eyes, a white suit with a big cream collar and red shoes, and he holds up a pale blue net to catch a crimson butterfly ahead of him. The sky is green, and one small round tree stands at the foot of the slope."
   sizes:
     - "7 × 6.5 in: 400 dpi"
@@ -114,12 +114,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6, high effort"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: goldfish
   title: "Goldfish"
   width: 2804
   height: 2604
-  filesize: "7.1 MB"
+  filesize: "6.5 MB"
   alt: "A bald man with a tall pink head, closed eyes, a white suit with a big cream collar and red shoes walks toward us across a dark plum plain, carrying a yellow goldfish in a round glass bowl. Behind him a huge orange explosion cloud rises into a turquoise sky, with one giant green eye and black lashes, looking at him. Yellow bars and short black lines fly out from the blast."
   sizes:
     - "7 × 6.5 in: 400 dpi"
@@ -128,12 +128,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6, high effort"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: helmet
   title: "Helmet"
   width: 2804
   height: 2244
-  filesize: "6.3 MB"
+  filesize: "5.9 MB"
   alt: "At a peach table under a lime green sky, a bald man with a tall pink head, closed eyes and a blue sweater with a big cream collar holds a yellow corn cob in both hands. Beside him on the table stands a big red space helmet, and in its lilac visor is one giant yellow eye with short black lashes, looking sideways at him. A crimson pig sleeps at the other end of the table. Behind them are turquoise hills with a small orange space capsule on three legs, and a long white cloud."
   sizes:
     - "10 × 8 in: 280 dpi"
@@ -142,12 +142,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6, high effort"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: mirror
   title: "Mirror"
   width: 3000
   height: 2400
-  filesize: "6.3 MB"
+  filesize: "5.9 MB"
   alt: "In an orange bathroom, a big purple-framed mirror shows not a face but one giant pink eye with long black lashes, looking sideways at a bald man with a tall pink head and closed eyes. He wears a white robe with a big cream collar and holds a blue toothbrush and a red cup. On the cream counter, beside a white sink and a grey tap, a lilac mouse sleeps on a folded lime green towel. A small window shows a dark blue night sky with three stars over a green hill."
   sizes:
     - "10 × 8 in: 300 dpi"
@@ -156,12 +156,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6, high effort"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: sail
   title: "Sail"
   width: 3000
   height: 2400
-  filesize: "5.6 MB"
+  filesize: "5.2 MB"
   alt: "A long crimson land yacht with yellow wheels rolls across a pale green plain. Its big orange sail has one giant green eye with short black lashes, looking ahead. A bald man with a tall pink head, closed eyes and a mustard sweater with a big cream collar steers with both hands on a black-knobbed lever, and a white sheep with a lilac face sleeps behind him. Behind them are low purple hills and a blue sky with a peach moon and a small yellow one."
   sizes:
     - "10 × 8 in: 300 dpi"
@@ -170,12 +170,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6, high effort"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: saucer
   title: "Saucer"
   width: 2804
   height: 2244
-  filesize: "5.1 MB"
+  filesize: "4.8 MB"
   alt: "A big yellow flying saucer with a red dome stands on three black legs, and on its side is one giant purple eye with short black lashes, its lid half closed. A bald man with a tall pink head, closed eyes and a green sweater with a big cream collar leans over to wash the dome with a long-handled brush and white foam. At his feet are a white duck, asleep, and a light blue bucket. Behind them are a turquoise sky with an orange sun, and crimson hills."
   sizes:
     - "10 × 8 in: 280 dpi"
@@ -184,12 +184,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6, high effort"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: suitcase
   title: "Suitcase"
   width: 2804
   height: 2244
-  filesize: "5.7 MB"
+  filesize: "5.3 MB"
   alt: "A huge light blue suitcase has one giant orange eye with long black lashes on its side, looking sideways at a turquoise rabbit asleep next to it. Behind the suitcase stands a bald man with a tall pink head, closed eyes and a lilac sweater with a big cream collar, holding its dark blue handle with both hands. Behind them are a bright green sky with a cream moon and a small white rocket with purple fins taking off, and red hills with a white cloud and a round green tree."
   sizes:
     - "10 × 8 in: 280 dpi"
@@ -198,12 +198,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt: Claude Opus 5.6, high effort"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: gong
   title: "Gong"
   width: 2804
   height: 2244
-  filesize: "6.0 MB"
+  filesize: "5.6 MB"
   alt: "A big round orange gong hangs in a dark green frame, and on it a giant turquoise eye with short black lashes looks sideways and up. Beside it stands a bald man with a tall pink head, closed eyes and a yellow sweater with a big cream collar, holding a long cream mallet with a blue ball at the top. A white rooster with a red comb and a blue tail sleeps at the foot of the frame. Behind them are a lilac sky with a cream wheel floating in it, a yellow sun setting behind green hills, and three small white domes."
   sizes:
     - "10 × 8 in: 280 dpi"
@@ -212,12 +212,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6, high effort"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: cactus
   title: "Cactus"
   width: 2804
   height: 2244
-  filesize: "5.7 MB"
+  filesize: "5.4 MB"
   alt: "A huge round red cactus with cream spines and a yellow flower on top has one giant turquoise eye with long black lashes, looking sideways at a bald man. The man has a tall pink head, closed eyes and a blue sweater with a big cream collar, and he pours water from an orange watering can onto the cream ground. A green frog sleeps at the foot of the cactus. Behind them are a teal sky with a thin yellow moon, and yellow dunes where a small flying saucer with a blue dome has landed."
   sizes:
     - "10 × 8 in: 280 dpi"
@@ -226,12 +226,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt: Claude Opus 5.6, high effort"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: bed-sheet
   title: "Bed Sheet"
   width: 2804
   height: 2244
-  filesize: "4.6 MB"
+  filesize: "4.3 MB"
   alt: "A bald man with a tall pink head and closed eyes, in a red sweater with a big cream collar, holds the top of a pale green bed sheet that hangs from a washing line on two pegs. On the sheet is a giant blue eye with long black lashes. The line is tied to a tall blue surfboard with a cream band, and an orange sock hangs at its other end. A green turtle with a bright pink shell sleeps on the cream ground. Behind them are a yellow sky with a small white moon and purple hills with one round tree."
   sizes:
     - "10 × 8 in: 280 dpi"
@@ -240,12 +240,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt: Claude Opus 5.6, high effort"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: telescope
   title: "Telescope"
   width: 2804
   height: 2244
-  filesize: "6.1 MB"
+  filesize: "5.7 MB"
   alt: "A bald man with a tall pink head and closed eyes stands behind a cream wall in a purple sweater with a big cream collar, holding an orange mug. With his other hand he steers a huge yellow telescope on a green post, and out of its red-rimmed lens looks a giant orange eye with long lashes on pale blue. A pink owl sleeps on top of the telescope. Behind them are a brown sky with a pale green ringed planet and a red rocket, and turquoise hills with two white observatory domes and a small round tree."
   sizes:
     - "10 × 8 in: 280 dpi"
@@ -254,12 +254,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt: Claude Opus 5.6"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: soup
   title: "Soup"
   width: 2804
   height: 2244
-  filesize: "5.9 MB"
+  filesize: "5.5 MB"
   alt: "A bald man with a tall pink head, closed eyes and a big cream collar on his dark green sweater sits at a yellow table, holding a spoon upright. In front of him is a large blue bowl of red soup, and a huge green eye with long lashes looks up out of it. On the table are also a round bread roll and a pink cat, sitting with its eyes closed. Behind them are an orange wall, a pale green sky with a red rocket, a blue half sun, and a small tree on a purple hill."
   sizes:
     - "10 × 8 in: 280 dpi"
@@ -268,12 +268,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt: Claude Opus 5.6"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: doorway-visitor
   title: "Doorway Visitor"
   width: 2192
   height: 3288
-  filesize: "7.1 MB"
+  filesize: "6.7 MB"
   alt: "In a purple room, a man with short black hair and a blue T-shirt with an orange giraffe on it sits at a round red table with his eyes closed. A magazine lies open in front of him, turned his way, with the headline World Affairs Ends Again; he holds a glass of green drink with a straw, and a cigarette smokes in a blue ashtray. Above him hang a glowing light bulb and a window with an orange sky, a tall black figure stands in an open doorway, and an orange cat with stripes gives off three pink hearts."
   sizes:
     - "8 × 12 in: 274 dpi"
@@ -283,12 +283,12 @@
   credits:
     - "Drawing: Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: doorway-eye
   title: "Doorway Eye"
   width: 2924
   height: 2340
-  filesize: "7.6 MB"
+  filesize: "7.3 MB"
   alt: "An orange house on a corner of a red ground, with a purple pavement around it. A giant pink, yellow and purple eye looks out of its black doorway. Through the windows are a man in an armchair with a black cat on his lap, and a room with a red television, a blue cat and a bald man in red. Outside, a bald man in a blue T-shirt sits on a stool beside a sleeping turquoise cat, someone in pink sleeps on flattened cardboard, a bald man leans on a cane, and a person with a big round head of black hair sits in a red armchair, seen from behind. Two people drive a light blue car past pink hills."
   sizes:
     - "10 × 8 in: 292 dpi"
@@ -297,12 +297,12 @@
   credits:
     - "Drawing: Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: open-air-aisle
   title: "Open-Air Aisle"
   width: 2176
   height: 3264
-  filesize: "7.4 MB"
+  filesize: "7.0 MB"
   alt: "On a bright red ground, a man with brown hair, a purple sweater with a cloud and two trees drawn on it, and dark red trousers leans on the yellow handle of an empty blue shopping cart, eyes closed. Behind him a long grey supermarket shelf, packed with plain boxes in yellow, blue, pink, green, orange and purple, runs off into the distance. A dark red tree with a blue trunk and bare blue roots stands on the right, and three green fish swim in a mint green pond in front."
   sizes:
     - "8 × 12 in: 272 dpi"
@@ -312,12 +312,12 @@
   credits:
     - "Drawing: Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: umbrella
   title: "Umbrella"
   width: 2176
   height: 3264
-  filesize: "7.5 MB"
+  filesize: "7.1 MB"
   alt: "Blue raindrops fall from a yellow sky onto a pink plain. A bald man in a long dark green coat, a cream scarf and orange rubber boots stands with his eyes closed under a huge red umbrella with a giant pale green eye on it. A light blue dog sits beside him, eyes closed too, next to a tall black pole with an orange ball on top. A cream rocket flies past, and there are a blue puddle, a blue stream, a purple tree and a small green sun."
   sizes:
     - "8 × 12 in: 272 dpi"
@@ -327,12 +327,12 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: sitting-on-air
   title: "Sitting on Air"
   width: 2176
   height: 3264
-  filesize: "7.5 MB"
+  filesize: "7.1 MB"
   alt: "A bald man in a green T-shirt with a wide cream collar, red trousers and olive shoes sits on nothing, eyes closed, holding a big orange bowl; his shadow lies on the pale green road below him. Around him are yellow hills under a red sky with a blue sun with wavy rays, an orange cloud, a pink helicopter and three blue towers. A small orange car drives over a hill, two people sit on a lilac blanket, a purple dog with blue eyes stands by the road, and three red flowers grow in front."
   sizes:
     - "8 × 12 in: 272 dpi"
@@ -342,12 +342,12 @@
   credits:
     - "Drawing: Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: eye-keeps-watch
   title: "Eye Keeps Watch"
   width: 2176
   height: 3264
-  filesize: "7.3 MB"
+  filesize: "6.9 MB"
   alt: "Under an orange sky, a giant pink eye with a blue and red iris looks out over red hills. A bald man in a purple sweater with a wide cream collar and green trousers sits asleep on an orange chair, his head sunk to one side, and a long blue dog sleeps on the ground in front of him. A pale green river winds down from the hills, below a red cloud, two birds and an olive green sun with rays like leaves."
   sizes:
     - "8 × 12 in: 272 dpi"
@@ -357,12 +357,12 @@
   credits:
     - "Drawing: Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: setting-out
   title: "Setting Out"
   width: 2316
   height: 3088
-  filesize: "6.9 MB"
+  filesize: "6.5 MB"
   alt: "Under a red sky with a giant pink eye, someone with orange hair, a purple zip-up jacket with a wide cream collar and green trousers stands with eyes closed on a blue plain, holding a short red sword and a coil of pink rope. A yellow path winds from the foreground to a small yellow tree on the horizon, beside a lilac sun. A dark green dog waits by the path, and a pale blue plane flies past green clouds."
   sizes:
     - "9 × 12 in: 257 dpi"
@@ -371,7 +371,7 @@
   credits:
     - "Drawing: Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: serenade-to-the-moons-ear
   title: "Serenade to the Moon’s Ear"
   width: 4800
@@ -385,12 +385,12 @@
     - "24 × 36 in: 200 dpi"
   credits:
     - "Prompt and vector art: Claude Opus 5.6"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: mountain-eye
   title: "Mountain Eye"
   width: 2176
   height: 3264
-  filesize: "8.0 MB"
+  filesize: "7.6 MB"
   alt: "A giant green eye with a yellow and red iris sends blue rays from a pink sky with bright green clouds over blue mountains. On the red plain below, two bald men in ochre robes and cream collars sit cross-legged on orange mats with their eyes closed, and someone with red hair in a ponytail, a blue T-shirt and yellow sneakers eats a pink ice cream cone. A small brown dog stands by the mountains, and a big pink ant with red eyes walks along a purple hill in front."
   sizes:
     - "8 × 12 in: 272 dpi"
@@ -400,12 +400,12 @@
   credits:
     - "Drawing: Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: evening-broadcast
   title: "Evening Broadcast"
   width: 2176
   height: 3264
-  filesize: "8.0 MB"
+  filesize: "7.7 MB"
   alt: "Three giant eyes, yellow, pink and lilac, shine blue beams from a green sky over blue and pink mountains. On a red plain with three small yellow animals, a barefoot bald man in a long ochre robe holds out his arms toward a green television that shows the same eyes and peaks. In front, someone in an orange cap watches from a lilac sofa, beside a table with grapes and a drink with a straw."
   sizes:
     - "8 × 12 in: 272 dpi"
@@ -415,12 +415,12 @@
   credits:
     - "Drawing: Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: eye-spring
   title: "Eye Spring"
   width: 2176
   height: 3264
-  filesize: "7.4 MB"
+  filesize: "7.0 MB"
   alt: "On an orange plain under a red sky, a bald man in an ochre jumpsuit pulls a red lever set in the pupil of a giant pink eye, and three streams of blue water run from it into a pool and a winding river. A second man stands by with his hands in his pockets. Behind them are a purple sun with wavy rays, a small long-necked animal, a row of green trees, blue clouds and a smaller eye in the sky."
   sizes:
     - "8 × 12 in: 272 dpi"
@@ -430,12 +430,12 @@
   credits:
     - "Drawing: Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
-    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: loudspeaker-eye
   title: "Loudspeaker Eye"
   width: 2240
   height: 3360
-  filesize: "7.2 MB"
+  filesize: "6.8 MB"
   alt: "On a bright red ground, a huge round loudspeaker with an eye at its centre, striped pink, lilac and yellow. Below it a bald man in a purple sweater and orange trousers sits on a green cane chair with a blue laptop, eyes closed. Around them are a bent lamp with a mint shade, a lime green cat, a blue mixer with one big dial and a teal television with an aerial."
   sizes:
     - "8 × 12 in: 280 dpi"
@@ -444,13 +444,13 @@
     - "24 × 36 in: 93 dpi, best from across a room"
   credits:
     - "Drawing: Luke Chrisinger"
-    - "Prompt: Claude Opus 5.6"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: sleeping-giant
   title: "Sleeping Giant"
   width: 2268
   height: 3024
-  filesize: "7.0 MB"
+  filesize: "6.6 MB"
   alt: "A giant with closed eyes in a long green hood, a pink city skyline across the chest. The tip of the hood curls over into a blue head with one open eye, tied by a green string to a red sun in a yellow sky. A plane, a flying saucer and pink clouds float on the right; two small figures walk an orange path over red hills."
   sizes:
     - "9 × 12 in: 252 dpi"
@@ -458,13 +458,13 @@
     - "18 × 24 in: 126 dpi"
   credits:
     - "Drawing: Luke Chrisinger"
-    - "Prompt: Claude Opus 5.6"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: striped-eye-bus
   title: "Striped Eye Bus"
   width: 2924
   height: 2340
-  filesize: "8.0 MB"
+  filesize: "7.7 MB"
   alt: "A huge eye striped pink, yellow and blue on a red ground. An orange bus of sleepy passengers drives down a blue road, a hooded winged figure hovers below it, and a large man with a green bag holds a child's hand. Around them are painted hedges, gravestones with yellow flowers, a sleeper on a blanket and a small orange dog."
   sizes:
     - "10 × 8 in: 292 dpi"
@@ -472,13 +472,13 @@
     - "30 × 24 in: 97 dpi, best from across a room"
   credits:
     - "Drawing: Luke Chrisinger"
-    - "Prompt: Claude Opus 5.6"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: purple-room
   title: "Purple Room"
   width: 2144
   height: 3216
-  filesize: "6.9 MB"
+  filesize: "6.5 MB"
   alt: "A purple room. A bald man in an orange sweater with three stars reads a red book at a round table, a red television glows pale green, and a figure in a pink dress stands in a doorway holding a yellow balloon. A giant blue cat sleeps across the foreground."
   sizes:
     - "8 × 12 in: 268 dpi"
@@ -487,13 +487,13 @@
     - "24 × 36 in: 89 dpi, best from across a room"
   credits:
     - "Drawing: Luke Chrisinger"
-    - "Prompt: Claude Opus 5.6"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: black-beast-purple-sky
   title: "Black Beast, Purple Sky"
   width: 2144
   height: 3216
-  filesize: "5.1 MB"
+  filesize: "4.7 MB"
   alt: "Under a purple sky, a huge black beast with one white eye stands on a green hill at the end of a red path. A bald man in a yellow sweater reads a red book on a purple rock, while a parachutist drifts down from a blue plane toward a grey city."
   sizes:
     - "8 × 12 in: 268 dpi"
@@ -502,13 +502,13 @@
     - "24 × 36 in: 89 dpi, best from across a room"
   credits:
     - "After a drawing by Luke Chrisinger"
-    - "Prompt: Claude Opus 5.6"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: black-beast
   title: "Black Beast"
   width: 2144
   height: 3216
-  filesize: "6.3 MB"
+  filesize: "5.9 MB"
   alt: "Under an orange sky, a huge black beast with one white eye stands on a green hill at the end of a red path. A bald man in a yellow sweater reads a red book on a purple rock, while a parachutist drifts down from a blue plane toward a grey city."
   sizes:
     - "8 × 12 in: 268 dpi"
@@ -517,13 +517,13 @@
     - "24 × 36 in: 89 dpi, best from across a room"
   credits:
     - "After a drawing by Luke Chrisinger"
-    - "Prompt: Claude Opus 5.6"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: pyramid-eye
   title: "Pyramid Eye"
   width: 2048
   height: 3072
-  filesize: "6.9 MB"
+  filesize: "6.6 MB"
   alt: "A bald man in a purple shirt with a wide cream collar squats with a red dumbbell in each hand beside a green cat, both with their eyes closed. Behind them a yellow path crosses blue hills to a red stepped pyramid under a giant pink eye; balloons grow from a grey bowl."
   sizes:
     - "8 × 12 in: 256 dpi"
@@ -533,4 +533,4 @@
   credits:
     - "Drawing: Luke Chrisinger"
     - "Prompt: Claude Opus 5.6"
-    - "Image: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
