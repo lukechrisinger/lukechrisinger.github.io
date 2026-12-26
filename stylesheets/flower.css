@@ -13,3 +13,28 @@
 .mast-show canvas { display: block; width: 100%; height: 100%; }
 @media (max-width: 720px) { .mast-show { margin-top: -28px; } } /* the wrapper's smaller top padding */
 @media print { .mast-show { display: none; } }
+
+/* Whole page (home, 2026-12-25): one theater behind everything, moved by the scroll (flower.js, data-theater). The header
+   and the foot are clear windows onto it; between them lies a wash of paper, thick under the text and thin beside it.
+   .th-on is set once the sheets are in, so without script or under reduced motion the page is plain paper with a still picture. */
+.foot-show, .wash { display: none; }
+.theater { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -2; pointer-events: none; }
+:root.th-on[data-tilt][data-cyber] { --wash: 86%; --wash-side: 45%; --muted: #464159; }
+.th-on body { position: relative; }
+.th-on .mast-show { background: none; }
+.th-on .foot-show { display: block; height: 56vh; min-height: 220px; pointer-events: none; }
+.th-on .wrapper { padding-bottom: 28px; }
+.th-on .wash {
+  display: block;
+  position: absolute; z-index: -1; left: 0; right: 0; pointer-events: none;
+  top: max(220px, min(36vw, 56vh)); bottom: max(220px, 56vh); /* from the header's window to the foot's */
+}
+.th-on .wash::before {
+  content: ""; position: absolute; inset: 0;
+  --in: color-mix(in srgb, var(--paper) var(--wash), transparent); --out: color-mix(in srgb, var(--paper) var(--wash-side), transparent);
+  background: linear-gradient(90deg, var(--out), var(--in) max(0px, 50% - var(--measure) / 2), var(--in) min(100%, 50% + var(--measure) / 2), var(--out));
+}
+.th-on :is(.cy, .bd) { clip-path: inset(var(--th-top, 0px) 0 var(--th-foot, 0px) 0); }
+@media (prefers-color-scheme: dark) { :root.th-on[data-tilt][data-cyber]:not([data-theme="light"]) { --wash: 80%; --wash-side: 35%; --muted: #a39cbd; } }
+:root.th-on[data-tilt][data-cyber][data-theme="dark"] { --wash: 80%; --wash-side: 35%; --muted: #a39cbd; }
+@media print { .theater, .wash, .foot-show { display: none !important; } }

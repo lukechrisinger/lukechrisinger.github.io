@@ -47,7 +47,7 @@ layout: null
 <body>
 <div class="wrapper">
 <header class="mast">
-<div class="mast-show" data-mosh aria-hidden="true"></div>
+<div class="mast-show" data-theater aria-hidden="true"></div>
 <h1 class="wordmark">Luke Chrisinger</h1>
 <div class="mast-row"><p class="meta">Catalogue {{ solo.last.cat }}–{{ solo.first.cat }}<br><span data-count="solo-table">{{ solo.size }}</span> releases · <span data-count="collab-table">{{ collab.size }}</span> collaborative</p><button type="button" class="shuffle" aria-label="Shuffle the fonts">Shuffle</button></div>
 </header>
@@ -98,6 +98,8 @@ layout: null
 <a class="cut-scene" href="/print-your-own-poster/"><span>Print Your Own Poster</span></a>
 <footer class="foot"><span>lukechrisinger.com<br>Website made with Claude</span><span class="typeset-credit">Set in ninety-one faces: a pseudo-broken display: the name and readouts in Sixtyfour Convergence, headings and labels in Workbench, three more dealt at random</span></footer>
 </div>
+<div class="foot-show" aria-hidden="true"></div>
+<div class="wash" aria-hidden="true"></div>
 <script>
 document.querySelectorAll('.filter input').forEach(function (input) {
   var table = document.getElementById(input.dataset.table);
