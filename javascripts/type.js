@@ -1,8 +1,8 @@
 /* Font deal for lukechrisinger.com.
    Each page's <head> runs window.lcDeal() before first paint. The name (--hero) is always
    The look is a pseudo-broken display: Sixtyfour Convergence always takes --hero and --pixel, Workbench
-   always takes --display and --label; the other eighty-nine faces are shuffled and three are dealt
-   into --data, --ui and --title; eighty-six sit out. Each deal also rolls bleed/scanlines (--bled/--scan). Each deal also rolls Sixtyfour's
+   always takes --display and --label; the other one hundred and five faces are shuffled and three are dealt
+   into --data, --ui and --title; one hundred and two sit out. Each deal also rolls bleed/scanlines (--bled/--scan). Each deal also rolls Sixtyfour's
    XELA/YELA divergence (--xela/--yela, ±25–100). This file wires the Shuffle button and the footer credit,
    and fits the wordmark to the full width of its column (as large as it can go), and runs the random
    decay: visible text breaks down letter by letter and rebuilds, slowly, every 5–17 s, and deals the
