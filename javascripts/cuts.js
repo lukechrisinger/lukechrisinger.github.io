@@ -3,17 +3,17 @@
    kit/posters/cuts.json, which its cutouts.py writes along with the files.
    window.lcCuts: deal() again, fly(name) sends one across the header, drop() the parachutist, place() re-measures the sitters, sit(name)
    puts that figure on the headings,
-   scene('beast'|'cat'|'green-cat'|'lime-cat'|'orange-cat') deals the scene with that animal, scene(name, true) with the mushroom cloud too, scene('shore') the seaside, scene('camp') the tent's day. */
+   scene('beast'|'cat'|'green-cat'|'lime-cat'|'orange-cat') deals the scene with that animal, scene(name, true) with the mushroom cloud too, scene('shore') the seaside, scene('camp') the tent's day, scene('sail') the sail on its scroll. */
 (function () {
   // name: [role, width, height]. sit = stands on a rule; scene = the same, but black, so only on a coloured
   // scene; fly = crosses the sky; drop = comes down the window; hang = the big eyes; rise = comes up behind the hill;
-  // set = the parts of a painted scene (the seaside, the tent's day)
+  // set = the parts of a painted scene (the seaside, the tent's day, the sail)
   var CUTS = { cat: ['sit', 560, 215], 'reader-table': ['sit', 360, 485], beast: ['scene', 560, 343], 'reader-rock': ['sit', 360, 391],
     squatter: ['sit', 400, 459], 'green-cat': ['sit', 200, 216], 'lime-cat': ['sit', 200, 293], listener: ['sit', 360, 548],
     plane: ['fly', 300, 168], 'orange-plane': ['fly', 300, 176], saucer: ['fly', 260, 112], parachutist: ['drop', 200, 329],
     'striped-eye': ['hang', 640, 338], 'speaker-eye': ['hang', 560, 568], 'pink-eye': ['hang', 480, 219],
     'orange-cat': ['sit', 360, 405], mushroom: ['rise', 280, 276],
-    rocket: ['fly', 300, 145], shore: ['set', 1100, 1258], camp: ['set', 1100, 1504] };
+    rocket: ['fly', 300, 145], shore: ['set', 1100, 1258], camp: ['set', 1100, 1504], sail: ['set', 1100, 1287] };
   // sky, hill, road (null = a flat floor), sampled from each poster
   var GROUNDS = [['#fa650e', '#91c35e', '#ec352c'], ['#4a207f', '#91c35e', '#ec352c'], ['#fcd911', '#e62222', '#f66615'],
     ['#67861f', '#2d6bbe', '#fcb917'], ['#942ac9', '#9792a9', null]];
@@ -355,6 +355,13 @@
     im.src = src;
     return cv;
   }
+  function key(a, k) { // the value at time a between [time, value] pairs, eased
+    for (var i = 0; i < k.length && k[i][0] <= a; i++);
+    if (!i) return k[0][1];
+    if (i === k.length) return k[i - 1][1];
+    var p = (a - k[i - 1][0]) / (k[i][0] - k[i - 1][0]);
+    return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * p * p * (3 - 2 * p);
+  }
   // ---- the seaside set (user, 2026-12-24: four sheets of loose parts). shore() draws one scene on one canvas out of
   // shore.webp: a turning sun, hills, a boat on two rows of waves, and on the land a tent that blinks, a tree and the
   // blue dog, put together from body, head and tail. He walks, stops, wags, and looks up when the rocket plane comes.
@@ -463,13 +470,6 @@
       raft: { l: [655, 543], r: [985, 530], top: 465, low: 605, iris: [52, 76], pupil: [18, 35], n: 8, lash: 36, line: 6 },
       raft2: { l: [377, 567], r: [552, 560], top: 517, low: 605, iris: [33, 50], pupil: [12, 24], n: 6, lash: 24, line: 6, pane: [[484, 342], [274, 773], [577, 824]] }
     };
-    function key(a, k) { // the value at time a between [time, value] pairs, eased
-      for (var i = 0; i < k.length && k[i][0] <= a; i++);
-      if (!i) return k[0][1];
-      if (i === k.length) return k[i - 1][1];
-      var p = (a - k[i - 1][0]) / (k[i][0] - k[i - 1][0]);
-      return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * p * p * (3 - 2 * p);
-    }
     function trace(p) { c.beginPath(); p.forEach(function (a) { c.lineTo(a[0], a[1]); }); c.closePath(); }
     function shape(d, fill, line) { var p = new Path2D(d); c.fillStyle = fill; c.fill(p); if (line) { c.lineWidth = line; c.strokeStyle = INK; c.lineJoin = 'round'; c.stroke(p); } }
     function flat(y, h, fill, line) { c.fillStyle = fill; c.fillRect(x0 - 9, y, x1 - x0 + 18, h); if (line) { c.fillStyle = INK; c.fillRect(x0 - 9, y - line / 2, x1 - x0 + 18, line); } }
@@ -610,6 +610,94 @@ a, [[0, 1], [4.9, 1], [5.2, 0]]), key(a, [[5.6, 0], [6.1, 0.14], [7.6, 0.14], [8
     });
   }
 
+  // ---- the sail keeps watch (user, 2026-12-25: eight sheets for a hand-cranked picture scroll). The scenery is one long painted
+  // paper that runs past behind figures that stay where they are: six strips from four pictures, every second one mirrored, so
+  // each join meets its own mirror image. A man steers a land yacht with his eyes shut; the eye on his sail looks ahead,
+  // follows the rocket and the moons, grows tired, shuts, and wakes in front of the mountain. 50 s, then round again.
+  // Everything inside the opening is in the pixels of the user's film plan: the opening is 800 high, the paper 9600 long.
+  // 12 positions a second, as cranked: 16 px of paper and 12 degrees of wheel each, so the wheels roll and don't slip.
+  function sail(el, src, cls) {
+    var PART = { hill: [0, 0, 546, 393], stage: [0, 397, 612, 344], sail: [616, 397, 359, 336], tree: [0, 745, 184, 206], open: [188, 745, 276, 177], shut: [468, 745, 276, 167], body: [748, 745, 176, 152], ship: [928, 745, 88, 139], half: [0, 955, 276, 133], head: [280, 955, 81, 119], iris: [365, 955, 114, 114], wheel: [483, 955, 112, 112], moon: [599, 955, 87, 87], sheep: [690, 955, 123, 78], hull: [0, 1092, 640, 71], hills: [0, 1167, 1088, 61], moon2: [0, 1232, 55, 55] };
+    // where each part lay on its sheet: x, y, width, height
+    var BOX = { hills: [0, 796, 2560, 144], tree: [1560, 440, 432, 484], ship: [1176, 598, 208, 326], hill: [640, 0, 1285, 924], moon: [1605, 156, 205, 205], moon2: [1643, 395, 130, 130],
+      sail: [106, 25, 1151, 1077], wheel: [1532, 200, 372, 372], sheep: [1449, 689, 558, 356], hull: [56, 1154, 2050, 229], head: [501, 89, 508, 743], body: [139, 1130, 1098, 950],
+      open: [76, 94, 920, 590], half: [1160, 226, 920, 444], shut: [77, 810, 920, 557], iris: [1431, 879, 380, 380] };
+    var STRIPS = [['tree'], ['ship'], ['hill'], ['moon', 'moon2'], ['moon', 'moon2'], ['hill']], LONG = 9600, INK = '#14100e';
+    var c, im, t = 47, last = ''; // 47: evening, and the tree is about to come in
+    // part n: the point px, py of its sheet at x, y; s = film pixels per sheet pixel
+    function put(n, px, py, x, y, s) { var p = PART[n], b = BOX[n]; c.drawImage(im, p[0], p[1], p[2], p[3], x + (b[0] - px) * s, y + (b[1] - py) * s, b[2] * s, b[3] * s); }
+    function turn(x, y, deg) { c.translate(x, y); c.rotate(deg * Math.PI / 180); c.translate(-x, -y); }
+    function wave(n) { return Math.sin(t * n * Math.PI / 25); } // n times in a round, so the round closes
+    function between(a, b) { return t >= a && t < b; }
+    function scroll(left, wide) { // the paper, from its pixel left on
+      var i, k;
+      c.fillStyle = '#005eeb'; c.fillRect(0, 0, wide, 600);
+      c.fillStyle = '#014858'; [0, LONG].forEach(function (o) { c.fillRect(4000 + o - left, 0, 4800, 600); }); // night begins and ends behind the mountain
+      c.fillStyle = '#8ff5ab'; c.fillRect(0, 578, wide, 222);
+      for (i = Math.floor(left / 1600); i * 1600 < left + wide; i++) {
+        k = i % 6; c.save(); c.translate(i * 1600 - left, 0);
+        if (k % 2) { c.translate(1600, 0); c.scale(-1, 1); }
+        c.save(); c.translate(-0.5, 0); c.scale(1601 / 1600, 1); put('hills', 0, 0, 0, 0, 0.625); c.restore(); // a hair wider, so no seam shows
+        STRIPS[k].forEach(function (n) { put(n, 0, 0, 0, 0, 0.625); });
+        c.restore();
+      }
+    }
+    // look: -1 back – 1 ahead; up: -1 high – 1 low. The iris is laid on in multiply: it shows on the white, never on ink or lid.
+    function eye(x, y, look, up) {
+      var s = 0.37, half = between(2, 2.08) || between(2.24, 2.32) || between(26.5, 36), shut = between(2.08, 2.24) || between(36, 41);
+      c.save(); c.translate(x, y); c.scale(s, s * (between(41, 41.6) ? 1.1 : 1));
+      if (shut) put('shut', 537, 1052, 0, 0, 1);
+      else {
+        if (half) put('half', 1620, 462, 0, 0, 1); else put('open', 537, 478, 0, 0, 1);
+        c.beginPath(); c.moveTo(-444, 0);
+        if (half) [[-420, -2], [-380, -12], [-320, -7], [-220, 7], [-120, 17], [0, 23], [120, 20], [230, 8], [330, -9], [400, -13], [444, -6]].forEach(function (a) { c.lineTo(a[0], a[1]); });
+        else c.quadraticCurveTo(0, -440, 444, 0);
+        c.quadraticCurveTo(0, half ? 386 : 376, -444, 0); c.clip();
+        c.globalCompositeOperation = 'multiply'; put('iris', 1621, 1069, look * 250, up * 75 - 16, 1);
+      }
+      c.restore();
+    }
+    // the wooden box: its corners stay as they are, its four sides are stretched to the opening x, y, w, h (in units)
+    function box(W, x, y, w, h) {
+      var p = PART.stage, k = 0.171, X = [0, 50.4, 562, 612], Y = [0, 44, 299.7, 344], U = [x - X[1] * k, x, x + w, x + w + 50 * k], V = [0, y, y + h, 100], i, j;
+      c.fillStyle = '#5b2417'; c.fillRect(0, 0, U[0] + 0.3, 100); c.fillRect(U[3] - 0.3, 0, W - U[3] + 1, 100);
+      for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) if (i !== 1 || j !== 1) c.drawImage(im, p[0] + X[i], p[1] + Y[j], X[i + 1] - X[i], Y[j + 1] - Y[j], U[i], V[j], U[i + 1] - U[i], V[j + 1] - V[j]);
+      if (U[0] < 8) return;
+      c.strokeStyle = INK; c.lineWidth = 0.28; c.lineCap = 'round'; // a wide scene has more wood: its grain
+      [[0.1, 6, 44, 1.4], [0.2, 52, 91, -1.6], [0.36, 14, 72, 2], [0.5, 63, 95, 1], [0.58, 5, 38, -1.4], [0.74, 30, 84, 1.8], [0.9, 9, 50, -1]].forEach(function (g) {
+        [U[0] * g[0], W - U[0] * (1 - g[0]) + 1].forEach(function (a, n) { var d = n ? 5 : 0; c.beginPath(); c.moveTo(a, g[1] + d); c.bezierCurveTo(a + g[3], g[1] + (g[2] - g[1]) * 0.3, a - g[3] * 0.6, g[1] + (g[2] - g[1]) * 0.7, a + g[3] * 0.4, g[2] - d); c.stroke(); });
+      });
+    }
+    return stage(el, src, cls, function (ctx, pic, W, dt, still) {
+      c = ctx; im = pic; t = still ? 20.75 : (t + dt) % 50;
+      var real = t, step = Math.floor(t * 12 + 1e-6), id = [step, c.canvas.width, c.canvas.height].join();
+      if (id === last) return; // between two positions nothing moves
+      last = id; t = step / 12;
+      var y = 7.5, h = 85, k = h / 800, w = Math.min(W - 17.2, h * 2.45), x = (W - w) / 2; // no wider, or both pairs of moons would show at once
+      var wide = w / k, ex = wide * 0.58, L = ex - 630, look, up, sway = wave(11);
+      if (between(4.5, 10.9)) look = (7.7 - t) / 3.2; // the rocket, from ahead to behind
+      else if (between(19.75, 26.2)) look = (22.97 - t) / 3.23; // the moons
+      else look = key(t, [[10.8, -1], [11.4, 1], [15.4, 1], [15.8, 0], [16.8, 0], [17.2, 1], [26.1, -1], [26.8, 1], [36, 1], [40, 0], [41.7, 0], [42.1, -1], [44.2, -1], [44.7, 1]]);
+      if (t < 4.5) look = 1;
+      up = key(t, [[4, 0], [4.7, 0.5], [10.7, 0.5], [11.4, 0], [19.2, 0], [19.9, -1], [26, -1], [26.8, 0.1], [41.7, 0], [42.1, 0.6], [44.2, 0.6], [44.7, 0]]);
+      c.save(); c.beginPath(); c.rect(x - 0.2, y - 0.2, w + 0.4, h + 0.4); c.clip(); c.translate(x, y); c.scale(k, k);
+      scroll((192 * t + 922 - ex + LONG) % LONG, wide + 4);
+      c.fillStyle = '#1c6334'; c.fillRect(-4, 683, L + 116, 8); // the track of the back wheel
+      c.fillStyle = INK; c.beginPath(); c.ellipse(L + 455, 692, 425, 8, 0, 0, 7); c.fill();
+      c.save(); turn(L + 260, 530, 0.8 * wave(14)); // the man: his head, then the ring over his neck
+      c.save(); turn(L + 257, 392, key(t, [[11, 0], [13, 2.5], [34, 2.5], [34.4, 6], [34.9, 2.5], [35.3, 6.5], [35.9, 3.5], [41.6, 3.5], [44, 0]]));
+      put('head', 697, 820, L + 257, 399 + key(t, [[11, 0], [13, 4], [41.6, 4], [44, 0]]), 0.165); c.restore();
+      put('body', 149, 2070, L + 170, 530, 0.165); c.restore();
+      c.save(); turn(L + 90, 527, 0.9 * wave(9)); put('sheep', 1459, 1035, L + 9, 527, 0.3); c.restore();
+      c.save(); turn(L + 865, 534, sway); put('sail', 1217, 1092, L + 865, 534, 0.458); eye(ex, 272, look, up); c.restore();
+      put('hull', 66, 1164, L, 522, 0.458);
+      [L + 112, L + 785].forEach(function (a) { c.save(); turn(a, 616, step * 12); put('wheel', 1718, 386, a, 616, 0.4347); c.restore(); });
+      c.restore();
+      box(W, x, y, w, h);
+      t = real;
+    });
+  }
+
   var ANIMALS = ['beast', 'beast', 'cat', 'green-cat', 'lime-cat', 'orange-cat', 'orange-cat']; // the scene always has one; the beast and the orange cat come twice as often
 
   // ---- the scene: a dealt poster's flat sky, hill and road, with an eye, a flyer and an animal that moves. The link's own text
@@ -621,10 +709,11 @@ a, [[0, 1], [4.9, 1], [5.2, 0]]), key(a, [[5.6, 0], [6.1, 0.14], [7.6, 0.14], [8
   function scene(el, n, boom) {
     if (!el.offsetWidth) return; // the poster page hides it
     el.querySelectorAll('.cut, svg').forEach(function (x) { x.remove(); });
-    if (!n) n = [undefined, 'shore', 'camp'][Math.floor(Math.random() * 3)]; // a third each: a dealt poster, the seaside, the tent's day
-    if (n === 'shore' || n === 'camp') {
-      el.style.setProperty('--sky', '#fc0201'); el.classList.remove('cut-left');
-      el.insertBefore((n === 'camp' ? camp : shore)(el, '/images/cuts/' + n + '.webp', 'cut cut-shore'), el.firstChild);
+    if (!n) n = [undefined, 'shore', 'camp', 'sail'][Math.floor(Math.random() * 4)]; // a quarter each: a dealt poster, the seaside, the tent's day, the sail
+    var set = { shore: shore, camp: camp, sail: sail }[n];
+    if (set) {
+      el.style.setProperty('--sky', n === 'sail' ? '#5b2417' : '#fc0201'); el.classList.remove('cut-left');
+      el.insertBefore(set(el, '/images/cuts/' + n + '.webp', 'cut cut-shore'), el.firstChild);
       return;
     }
     if (boom === undefined) boom = Math.random() < 0.5; // half the scenes have the mushroom cloud, in the flyer's place
