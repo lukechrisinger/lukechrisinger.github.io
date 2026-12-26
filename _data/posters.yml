@@ -1,6 +1,20 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: helmet
+  title: "Helmet"
+  width: 2804
+  height: 2244
+  filesize: "6.3 MB"
+  alt: "At a peach table under a lime green sky, a bald man with a tall pink head, closed eyes and a blue sweater with a big cream collar holds a yellow corn cob in both hands. Beside him on the table stands a big red space helmet, and in its lilac visor is one giant yellow eye with short black lashes, looking sideways at him. A crimson pig sleeps at the other end of the table. Behind them are turquoise hills with a small orange space capsule on three legs, and a long white cloud."
+  sizes:
+    - "10 × 8 in: 280 dpi"
+    - "20 × 16 in: 140 dpi"
+    - "30 × 24 in: 93 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6, high effort"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: mirror
   title: "Mirror"
   width: 3000
