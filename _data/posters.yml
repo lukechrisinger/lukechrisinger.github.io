@@ -1,6 +1,20 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: cannon
+  title: "Cannon"
+  width: 2804
+  height: 2604
+  filesize: "6.4 MB"
+  alt: "A big turquoise cannon with a crimson rim and one giant yellow eye, looking up, has just fired a man into a lilac sky with a puff of white smoke. He is bald, with a tall pink head, closed eyes, a white suit with a big cream collar and red shoes, and he holds three yellow tulips in both hands. Below him, on an orange plain, a brown dachshund stands with its eyes closed. A tiny cream house with a purple roof is on the horizon."
+  sizes:
+    - "7 × 6.5 in: 400 dpi"
+    - "14 × 13 in: 200 dpi"
+    - "28 × 26 in: 100 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6, high effort"
+    - "Image and image editing: GPT Image 2.6 with GPT-6.3 Astra, extra high effort"
 - id: tornado
   title: "Tornado"
   width: 2804
