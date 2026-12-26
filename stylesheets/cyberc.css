@@ -39,6 +39,13 @@
     calc(var(--split) * 2px) calc(var(--split) * 0.5px) 0 color-mix(in srgb, var(--neon-c) 35%, transparent),
     0 0 calc(28px * var(--glow)) color-mix(in srgb, var(--neon-a) calc(50% * var(--glow)), transparent);
 }
+/* the name by hand (user, 2026-12-26: "Replace header with handwriting font"): the second head script deals one of the
+   sixteen handwritten faces into --hero and sets data-hand. Written as a name, not in capitals, at the pen's own weight */
+:root[data-hand] .wordmark, :root[data-hand] .wordmark:hover {
+  text-transform: none; letter-spacing: 0; line-height: 1.2;
+  font-weight: 700; font-stretch: 100%; font-synthesis: none;
+}
+:root[data-hand] .wordmark { font-size: clamp(36px, 10.4vw, 140px); } /* first paint only, as in styles.css */
 [data-cyber~="hard"] .cat-head h2 {
   text-shadow:
     1px 0 0 color-mix(in srgb, var(--neon-a) 60%, transparent),

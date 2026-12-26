@@ -1,8 +1,9 @@
 /* Font deal for lukechrisinger.com.
-   Each page's <head> runs window.lcDeal() before first paint. The name (--hero) is always
-   The look is a pseudo-broken display: Sixtyfour Convergence always takes --hero and --pixel, Workbench
+   Each page's <head> runs window.lcDeal() before first paint. The name (--hero) is one of the sixteen
+   handwritten faces (since 2026-12-26; Sixtyfour Convergence before that, and still on /cyberg/).
+   The look is a pseudo-broken display: Sixtyfour Convergence always takes --pixel, Workbench
    always takes --display and --label; the other one hundred and five faces are shuffled and three are dealt
-   into --data, --ui and --title; one hundred and two sit out. Each deal also rolls bleed/scanlines (--bled/--scan). Each deal also rolls Sixtyfour's
+   into --data, --ui and --title; one hundred and one sit out. Each deal also rolls bleed/scanlines (--bled/--scan). Each deal also rolls Sixtyfour's
    XELA/YELA divergence (--xela/--yela, ±25–100). This file wires the Shuffle button and the footer credit,
    and fits the wordmark to the full width of its column (as large as it can go), and runs the random
    decay: visible text breaks down letter by letter and rebuilds, slowly, every 5–17 s, and deals the
@@ -29,11 +30,11 @@
         if (i) el.appendChild(document.createTextNode(' · '));
         el.appendChild(document.createTextNode(r[1] + ' '));
         el.appendChild(face(hand[r[0]]));
-        if (!i && hand.diverge) {
+        if (!i && hand.split) el.appendChild(document.createTextNode(' split ' + hand.split + 'px'));
+        if (r[0] === 'pixel' && hand.diverge) {
           el.appendChild(document.createTextNode(' diverged ' + hand.diverge.map(function (n) {
             return (n < 0 ? '−' : '+') + Math.abs(n);
           }).join(', ')));
-          if (hand.split) el.appendChild(document.createTextNode(', split ' + hand.split + 'px'));
         }
         if (r[0] === 'display' && hand.crt) {
           el.appendChild(document.createTextNode(' bleed ' + hand.crt[0] + ', scan ' + hand.crt[1]));
@@ -52,18 +53,41 @@
   }
 
   // Wordmark at maximum: measure the set line at 100px, then scale it to the column width.
-  // Measured at rest (hover only narrows it), and again after fonts load, resizes and shuffles.
+  // Measured on a hidden copy, whole and at rest, since the name itself may be in mid-decay (letters in other faces), and
+  // again after fonts load, resizes and shuffles. By hand (data-hand) the g may hang below the line: room is made for it.
   function fit() {
     document.querySelectorAll('.wordmark').forEach(function (h) {
-      h.style.fontSize = '100px';
-      var r = document.createRange();
-      r.selectNodeContents(h);
-      var w = r.getBoundingClientRect().width, avail = h.clientWidth;
-      if (w > 0 && avail > 0) h.style.fontSize = (Math.floor(100 * avail / w * 0.985 * 10) / 10) + 'px';
+      var p = h.cloneNode(false), avail = h.clientWidth, w, size, s, c, m;
+      p.textContent = h.textContent;
+      p.classList.remove('dk-on');
+      p.setAttribute('aria-hidden', 'true');
+      p.style.cssText = 'position:absolute;visibility:hidden;width:max-content;padding:0;font-size:100px;transition:none;animation:none';
+      h.parentNode.appendChild(p);
+      w = p.getBoundingClientRect().width;
+      if (w > 0 && avail > 0) {
+        size = Math.floor(100 * avail / w * 0.985 * 10) / 10;
+        h.style.fontSize = size + 'px';
+        if (document.documentElement.hasAttribute('data-hand')) {
+          s = getComputedStyle(p);
+          c = document.createElement('canvas').getContext('2d');
+          c.font = s.fontWeight + ' 100px ' + s.fontFamily;
+          m = c.measureText(p.textContent);
+          // how far the ink reaches below the line box, in hundredths of the size, plus a little air
+          m = m.actualBoundingBoxDescent + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent - parseFloat(s.lineHeight)) / 2;
+          h.style.paddingBottom = Math.max(0, Math.ceil(m * size / 100 + 8)) + 'px';
+        }
+      }
+      p.remove();
     });
   }
   var queued = 0;
   function refit() { if (!queued) queued = requestAnimationFrame(function () { queued = 0; fit(); }); }
+  // A Shuffle deals the name another face, which may still have to be fetched: fit now, and again once it is in.
+  function refitLoaded() {
+    var n = window.lcHand && window.lcHand.hero;
+    refit();
+    if (n && document.fonts) document.fonts.load('700 100px "' + n + '"', 'Luke Chrisinger').then(fit, refit);
+  }
 
   // Random decay (quarter speed, SLOW): every 5–17 s a piece of visible text breaks down letter by letter (a dealt
   // face, then block noise, then a gap) and builds itself back. Noise is drawn by ::after from
@@ -354,7 +378,7 @@
       if (window.lcDeal) window.lcDeal();
       icon();
       credit();
-      refit();
+      refitLoaded();
     });
   });
 })();
