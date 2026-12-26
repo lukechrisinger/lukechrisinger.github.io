@@ -1,6 +1,36 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: night-watchman
+  title: "Night Watchman"
+  width: 3548
+  height: 2028
+  filesize: "8.3 MB"
+  alt: "Four panels, side by side, in front of a black city with towers and wires. In each a huge turquoise robot sits in a grey chair on green ground. On purple, the robot has no head, and a bald man with a tall pink head, closed eyes, a long yellow coat and red shoes holds a light blue bulb with one giant purple eye; a small white unicorn on wheels, with a plug for a tail, stands beside him. On orange, he screws the bulb onto the robot's neck. On pink, the bulb shines yellow, the windows and a green neon mushroom light up, and he holds a red lampshade. On blue, the lamp wears the shade low over its eye, the unicorn sleeps in the robot's lap, and the man sleeps on the ground under a pink blanket."
+  sizes:
+    - "14 × 8 in: 253 dpi"
+    - "21 × 12 in: 169 dpi"
+    - "28 × 16 in: 127 dpi"
+    - "35 × 20 in: 101 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6, high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
+- id: moons-bedtime
+  title: "The Moon’s Bedtime"
+  width: 3548
+  height: 2028
+  filesize: "7.7 MB"
+  alt: "Four panels, side by side, on a green hill with a tiny cream castle with purple roofs. On pink, a big yellow moon with one wide open purple eye hangs over a bald man with a tall pink head, closed eyes, a long white robe with a cream collar and red shoes, who holds a folded turquoise blanket; a small orange dragon stands beside him. On red, he holds the blanket up to the moon, whose eye is half closed. On purple, the moon is tucked in and asleep, the man holds a red mug, and the dragon has curled up. On dark blue, the moon's blanket hangs down over the man, asleep on the hill with the dragon on top of him, and in the hill below them a giant orange eye has opened."
+  sizes:
+    - "14 × 8 in: 253 dpi"
+    - "21 × 12 in: 169 dpi"
+    - "28 × 16 in: 127 dpi"
+    - "35 × 20 in: 101 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6, high effort"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: egg
   title: "Egg"
   width: 2804
