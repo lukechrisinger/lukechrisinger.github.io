@@ -1,6 +1,20 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: put-that-light-out
+  title: "Put That Light Out"
+  width: 3240
+  height: 2592
+  filesize: "7.0 MB"
+  alt: "Under a deep purple night sky with two crossed lilac searchlight beams, a bald man with a tall pink head, closed eyes, a light blue sweater with a big cream collar, dark blue trousers and pink shoes stands on orange ground and holds a big round red reel. From it a black cable runs up to a huge grey barrage balloon with three fat fins and one giant turquoise eye with black lashes, which looks down at a row of five turquoise houses with red roofs. All their windows are black but one, which is lit yellow. Beside the man a cream cat sleeps curled up in an upturned blue steel helmet with a brown chin strap."
+  sizes:
+    - "10 × 8 in: 324 dpi"
+    - "20 × 16 in: 162 dpi"
+    - "30 × 24 in: 108 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image and image editing: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: darks-only
   title: "Darks Only"
   width: 3240
