@@ -21,6 +21,29 @@
     return s;
   }
 
+  // The faces sitting out are about a hundred font files (4 MB). Their names stand in a system face until the footer
+  // is within 600px of the window; only then does each take its own face, so the header film loads first.
+  var near = !window.IntersectionObserver;
+  function sitting(name) {
+    var s = face(name);
+    s.className = 'sits-out';
+    if (!near) s.style.fontFamily = 'ui-monospace, monospace';
+    return s;
+  }
+  function watch() {
+    var foot = document.querySelector('.typeset-credit');
+    if (near || !foot) return;
+    var io = new IntersectionObserver(function (seen) {
+      if (!seen.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      near = true;
+      document.querySelectorAll('.typeset-credit .sits-out').forEach(function (s) {
+        s.style.fontFamily = face(s.textContent).style.fontFamily;
+      });
+    }, { rootMargin: '0px 0px 600px 0px' });
+    io.observe(foot);
+  }
+
   function credit() {
     var hand = window.lcHand;
     if (!hand) return;
@@ -47,7 +70,7 @@
       el.appendChild(document.createTextNode(' — sitting out: '));
       hand.out.forEach(function (name, i) {
         if (i) el.appendChild(document.createTextNode(', '));
-        el.appendChild(face(name));
+        el.appendChild(sitting(name));
       });
     });
   }
@@ -370,6 +393,7 @@
 
   icon();
   credit();
+  watch();
   fit();
   if (document.fonts) document.fonts.ready.then(fit);
   window.addEventListener('resize', refit);
