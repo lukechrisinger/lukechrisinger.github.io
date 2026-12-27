@@ -34,9 +34,10 @@
 .cut-scene > .cut-air { height: 17%; top: 9%; }
 /* the seaside set is one canvas, the whole scene */
 .cut-scene > .cut-shore { inset: 0; width: 100%; height: 100%; }
-/* the mushroom cloud comes first in the scene, so the hill covers its foot; it stands between the eye and the animal */
-.cut-scene > .cut-boom { height: 60%; bottom: 23%; right: 35%; }
-.cut-scene.cut-left > .cut-boom { right: auto; left: 35%; }
+/* the mushroom cloud comes first in the scene, so the hill covers its foot (cuts.js sets bottom). It has an eye of its own, so
+   it takes the big eye's side, across from the animal it looks at */
+.cut-scene > .cut-boom { height: 56%; left: 15%; }
+.cut-scene.cut-left > .cut-boom { left: auto; right: 15%; }
 .cut-scene > span {
   position: absolute; z-index: 1; left: 10px; bottom: 10px; padding: 4px 9px;
   background: #111; color: #fff; font: 14px/1.3 var(--label); white-space: nowrap;
@@ -51,8 +52,8 @@
   .cut-scene > .cut-fig.cut-wide { width: 40%; }
   .cut-scene > .cut-eye { height: 38%; }
   .cut-scene > .cut-eye[data-cut="pink-eye"] { height: 32%; }
-  .cut-scene > .cut-boom { height: 46%; }
-  .cut-scene > .cut-boom ~ .cut-eye[data-cut] { height: 27%; } /* room for the cloud */
+  .cut-scene > .cut-boom { height: 48%; left: 7%; }
+  .cut-scene.cut-left > .cut-boom { right: 7%; }
   .cut-scene > span { font-size: 11px; }
   /* narrow: the flyer goes above the figure, clear of the eye */
   .cut-scene > .cut-air { height: 12%; left: auto !important; right: 10% !important; }

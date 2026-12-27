@@ -12,12 +12,12 @@
     squatter: ['sit', 400, 459], 'green-cat': ['sit', 200, 216], 'lime-cat': ['sit', 200, 293], listener: ['sit', 360, 548],
     plane: ['fly', 300, 168], 'orange-plane': ['fly', 300, 176], saucer: ['fly', 260, 112], parachutist: ['drop', 200, 329],
     'striped-eye': ['hang', 640, 338], 'speaker-eye': ['hang', 560, 568], 'pink-eye': ['hang', 480, 219],
-    'orange-cat': ['sit', 360, 405], mushroom: ['rise', 280, 276],
+    'orange-cat': ['sit', 360, 405], 'eye-cloud': ['rise', 540, 458],
     rocket: ['fly', 300, 145], shore: ['set', 1100, 1258], camp: ['set', 1100, 1504], sail: ['set', 1100, 1287] };
   // sky, hill, road (null = a flat floor), sampled from each poster
   var GROUNDS = [['#fa650e', '#91c35e', '#ec352c'], ['#4a207f', '#91c35e', '#ec352c'], ['#fcd911', '#e62222', '#f66615'],
     ['#67861f', '#2d6bbe', '#fcb917'], ['#942ac9', '#9792a9', null]];
-  var HUE = { cat: 'blue', plane: 'blue', beast: 'black', 'orange-plane': 'orange', 'green-cat': 'green', 'lime-cat': 'green', 'orange-cat': 'orange', mushroom: 'orange', rocket: 'yellow' };
+  var HUE = { cat: 'blue', plane: 'blue', beast: 'black', 'orange-plane': 'orange', 'green-cat': 'green', 'lime-cat': 'green', 'orange-cat': 'orange', 'eye-cloud': 'orange', rocket: 'yellow' };
   var TALL = { cat: 58, 'green-cat': 62, 'lime-cat': 74, 'orange-cat': 76 }; // px on a rule; the people are 96
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -98,14 +98,15 @@
   // slanted from the hip line, so they never come loose, and the stride sets his speed, so his feet don't slide.
   // The standing cats swing their tails row by row; the sleeping one breathes column by column and flicks an ear.
   // Runs only near the window, at most 30 frames a second; with reduced motion it is the plain picture.
-  // The orange cat (Doorway Visitor) swings his tail too, and sends up the three hearts of his poster; the mushroom
-  // cloud from the magazine in the same poster comes up behind the hill, billows, and sinks again.
+  // The orange cat (Doorway Visitor) swings his tail too, and sends up the three hearts of his poster. The mushroom
+  // cloud (Goldfish; user, 2026-12-27, before that the plain one from the magazine in Doorway Visitor) comes up behind the hill, opens its
+  // eye, looks at the animal and at us, billows, blinks, shuts its eye and sinks again.
   var TAIL = { 'green-cat': [145, 97, 1], 'lime-cat': [100, 107, 1], 'orange-cat': [279, 171, 1.7] }; // the tail is right of x, above y; how far it swings
   function alive(n, src, W, H, cls) {
-    var PAD = 40, UP = n === 'orange-cat' ? 110 : PAD, hearts = [], el = document.createElement('div'), cv = document.createElement('canvas'), c = cv.getContext('2d'), im = new Image();
+    var PAD = 40, UP = n === 'orange-cat' || n === 'eye-cloud' ? 110 : PAD, hearts = [], el = document.createElement('div'), cv = document.createElement('canvas'), c = cv.getContext('2d'), im = new Image();
     var raf = 0, last = 0, t = rnd(0, 9), next = t + rnd(2, 4), blink = -1;
     var tx = 0, dir = -1, face = 1, gait = 0, step = 0, graze = 0, walking = true, until = 0;
-    var M = MEN[n], q = M ? 0.5 : 1, L = {}, act = '', since = 0, reps = 0, ramp = 0; // the men are only drawn small: half size will do
+    var M = MEN[n], q = M ? 0.5 : 1, L = {}, act = '', since = 0, reps = 0, ramp = 0, lid = 0, gx = 0, gy = 0, aim = 0, turnAt = 0; // the men are only drawn small: half size will do
     el.className = cls; el.setAttribute('data-cut', n); el.setAttribute('aria-hidden', 'true');
     el.style.aspectRatio = W + ' / ' + H;
     cv.width = Math.ceil((W + 2 * PAD) * q); cv.height = Math.ceil((H + UP) * q);
@@ -184,24 +185,60 @@
       hearts = hearts.filter(function (b) { return t - b < 4; });
       hearts.forEach(function (b) { heart((t - b) / 4); });
     }
-    function cloud(dt) { // the stem slides up along its own slant; the cap opens at the top of it and never stands still
-      var J = [117, 134], k, d, s, x;
+    // the cloud, k up (0–1), its lid open (0–1), looking to gx, gy (-1 to 1), its rays at ray (0–1, none: 0). The eye is drawn here,
+    // with the poster's numbers: the lid and its lashes come down to the lower line, and the lashes turn over on the way
+    function puff(k, lid, gx, gy, ray) {
+      var J = 266, N = 378, s = 0.4 + 0.6 * k, x, d, u, top = 243 - 186 * lid, at = function (x) { return 3 + 6 * Math.sin(t * 1.5 - x * 0.024) + 3 * Math.sin(t * 0.9 + x * 0.047); };
+      function lids(a, b) { c.beginPath(); c.moveTo(126, 163); c.quadraticCurveTo(274, a, 407, 155); if (b) c.quadraticCurveTo(274, b, 126, 163); }
+      clear(); if (!k) return;
+      c.translate(0, (1 - k) * H * 1.05); c.translate(J, N); c.scale(s, 1); c.translate(-J, -N);
+      part(0, N - 1, W, H - N + 1); // the stem
+      c.translate(J, N); c.scale(1 + 0.012 * Math.sin(t * 1.1), s); c.translate(-J, -N);
+      for (x = 0; x < W; x += 2) { d = at(x); c.drawImage(im, x, 0, 2, N, x, -d, Math.min(3, W - x), N + d); } // column by column, so the bulges roll along the top; the underside stays on the stem
+      c.save(); c.translate(0, -0.58 * at(J)); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#14100e'; c.lineWidth = 4;
+      if (lid > 0.04) {
+        c.save(); lids(top, 243); c.clip(); c.fillStyle = '#f0e7e1'; c.fillRect(100, 90, 330, 130);
+        c.beginPath(); c.arc(266 + 76 * gx, 155 + 7 * gy, 55, 0, 7); c.fillStyle = '#2aac9d'; c.fill(); c.stroke();
+        c.beginPath(); c.arc(266 + 107 * gx, 155 + 25 * gy, 24, 0, 7); c.fillStyle = '#5a1b42'; c.fill(); c.stroke(); c.restore();
+      }
+      lids(top, lid > 0.04 ? 243 : 0); c.stroke();
+      c.beginPath();
+      [[0.065, -22, -20], [0.15, -20, -25], [0.235, -12, -33], [0.36, -12, -35], [0.45, -3, -37], [0.565, 4, -37], [0.67, 14, -34], [0.77, 20, -33], [0.875, 21, -31], [0.955, 25, -29]].forEach(function (l) {
+        u = l[0]; x = 126 * (1 - u) * (1 - u) + 548 * u * (1 - u) + 407 * u * u; d = 163 * (1 - u) * (1 - u) + 2 * top * u * (1 - u) + 155 * u * u;
+        c.moveTo(x, d); c.lineTo(x + l[1] * (0.6 + 0.4 * lid), d + l[2] * (1.6 * lid - 0.6));
+      });
+      c.stroke(); c.restore();
+      if (ray) { // they shoot outwards and shrink away from the inside
+        c.lineCap = 'butt'; c.lineWidth = 8; c.beginPath();
+        [[51, 80, 9, 62], [106, 22, 72, -15], [295, -18, 295, -63], [392, -1, 425, -38], [459, 40, 501, 11]].forEach(function (l) {
+          var a = Math.max(0, 2 * ray - 1), b = Math.min(1, 2.6 * ray);
+          c.moveTo(l[0] + (l[2] - l[0]) * a, l[1] + (l[3] - l[1]) * a); c.lineTo(l[0] + (l[2] - l[0]) * b, l[1] + (l[3] - l[1]) * b);
+        });
+        c.stroke();
+      }
+    }
+    function cloud(dt) {
+      var k, open, A, B, f, x = 0, y = 0;
       since += dt;
       if (!act) { act = 'wait'; until = 0.7; since = 0; }
       if (since > until) {
         act = { wait: 'up', up: 'hold', hold: 'down', down: 'wait' }[act]; since = 0;
-        until = { up: 3.4, hold: rnd(8, 13), down: 3, wait: rnd(3, 7) }[act];
+        until = { up: 2.8, hold: rnd(11, 16), down: 3, wait: rnd(2, 4) }[act];
+        if (act === 'hold') { aim = 0; turnAt = t + 1.5; next = t + rnd(3, 5); } // it wakes looking at us
       }
-      k = Math.min(1, since / until);
+      k = since / until;
       k = act === 'up' ? 1 - Math.pow(1 - k, 2.4) : act === 'hold' ? 1 : act === 'down' ? 1 - k * k * (3 - 2 * k) : 0;
-      clear(); if (!k) return;
-      d = 1 - k; s = 0.45 + 0.55 * k; c.translate(-50 * d, 210 * d);
-      c.save(); cut([[95, 130], [137, 130], [104, H], [61, H]]); part(55, 128, 90, H - 128); c.restore();
-      c.translate(J[0], J[1]); c.scale(s * (1 + 0.012 * Math.sin(t * 1.1)), s); c.translate(-J[0], -J[1]);
-      for (x = 0; x < W; x++) { // column by column, so the bulges roll along the top; the underside stays on the stem
-        d = 3 + 5 * Math.sin(t * 1.5 - x * 0.045) + 2.5 * Math.sin(t * 0.9 + x * 0.09);
-        c.drawImage(im, x, 0, 1, 137, x, -d, 1.6, 137 + d);
+      open = act === 'hold' && since > 0.3 && until - since > 1;
+      if (open && t > next) { blink = t + 0.14; next = t + rnd(2, 5); }
+      lid = ease(lid, open && t > blink ? 1 : 0, dt, open ? 0.05 : 0.16);
+      if (t > turnAt) { aim = 1 - aim; turnAt = t + (aim ? rnd(2.5, 4.5) : rnd(1.2, 2.2)); }
+      if (aim && (f = el.parentNode.querySelector('.cut-fig'))) { // the animal, wherever it has walked to
+        A = f.getBoundingClientRect(); B = el.getBoundingClientRect();
+        x = Math.max(-1, Math.min(1, (A.left + A.width / 2 - B.left - B.width / 2) / B.width)); y = 1;
       }
+      gx = ease(gx, x, dt, 0.07); gy = ease(gy, y, dt, 0.07);
+      x = act === 'hold' ? (since - 0.3) / 0.6 : -1; // three bursts of rays as it wakes
+      puff(k, lid, gx, gy, x > 0 && x < 3 ? x % 1 : 0);
     }
     // a man in layers, each a canvas the size of the cut: all but the head (and the shoe), the head, and what covers them
     function layer(draw) { var l = document.createElement('canvas'), g = l.getContext('2d'); l.width = W; l.height = H; draw(g); return l; }
@@ -301,13 +338,13 @@
       raf = 0;
       if (!el.isConnected) return;
       var dt = (now - last) / 1000;
-      if (dt > 0.03) { last = now; dt = Math.min(dt, 0.1); t += dt; if (M) man(dt); else if (n === 'beast') beast(dt); else if (n === 'mushroom') cloud(dt); else if (n === 'orange-cat') purr(); else if (TAIL[n]) tail(); else sleep(); }
+      if (dt > 0.03) { last = now; dt = Math.min(dt, 0.1); t += dt; if (M) man(dt); else if (n === 'beast') beast(dt); else if (n === 'eye-cloud') cloud(dt); else if (n === 'orange-cat') purr(); else if (TAIL[n]) tail(); else sleep(); }
       raf = requestAnimationFrame(frame);
     }
     im.onload = function () {
       clear(); part(0, 0, W, H);
-      if (calm.matches || !window.IntersectionObserver) { if (n === 'orange-cat') [0.2, 0.5, 0.8].forEach(heart); return; }
-      if (n === 'mushroom') clear(); // it is still behind the hill
+      if (calm.matches || !window.IntersectionObserver) { if (n === 'orange-cat') [0.2, 0.5, 0.8].forEach(heart); if (n === 'eye-cloud') puff(1, 1, el.parentNode.classList.contains('cut-left') ? -1 : 1, 1, 0.5); return; }
+      if (n === 'eye-cloud') clear(); // it is still behind the hill
       if (M) { apart(); man(0); } // the men start as put together again, so nothing changes when they begin to move
       var io = new IntersectionObserver(function (e) {
         if (!el.isConnected) { io.disconnect(); return; }
@@ -716,9 +753,9 @@ a, [[0, 1], [4.9, 1], [5.2, 0]]), key(a, [[5.6, 0], [6.1, 0.14], [7.6, 0.14], [8
       el.insertBefore(set(el, '/images/cuts/' + n + '.webp', 'cut cut-shore'), el.firstChild);
       return;
     }
-    if (boom === undefined) boom = Math.random() < 0.5; // half the scenes have the mushroom cloud, in the flyer's place
+    if (boom === undefined) boom = Math.random() < 0.5; // half the scenes have the mushroom cloud, in the place of the big eye and the flyer
     var fig = n || pick(ANIMALS), g = pick(GROUNDS.filter(function (g) {
-      return [fig].concat(boom ? 'mushroom' : []).every(function (f) { return HUE[f] !== tone(g[0]) && HUE[f] !== tone(g[1]); });
+      return [fig].concat(boom ? 'eye-cloud' : []).every(function (f) { return HUE[f] !== tone(g[0]) && HUE[f] !== tone(g[1]); });
     }));
     var sky = tone(g[0]), hill = tone(g[1]), left = Math.random() < 0.5, other = left ? 'right' : 'left';
     var ok = function (n) { return HUE[n] !== sky && HUE[n] !== hill; };
@@ -729,10 +766,13 @@ a, [[0, 1], [4.9, 1], [5.2, 0]]), key(a, [[5.6, 0], [6.1, 0.14], [7.6, 0.14], [8
       '<path d="' + (g[2] ? 'M-5 74 C15 60 32 58 50 63 S84 72 105 58 V105 H-5Z' : 'M-5 74 H105 V105 H-5Z') + '" fill="' + g[1] + '" ' + ink + '/>' +
       (g[2] ? '<path d="M50.5 63.2 C56 68 43 70 45 76 S62 84 50 105 H33 C46 88 33 82 38 74 S51 68 48.8 62.9Z" fill="' + g[2] + '" ' + ink + '/>' : '') + '</svg>');
     var a = alive(fig, '/images/cuts/' + fig + '.webp', CUTS[fig][1], CUTS[fig][2], 'cut cut-fig' + (CUTS[fig][1] > CUTS[fig][2] ? ' cut-wide' : ''));
-    var b = img(pick(names('hang')), 'cut-eye', true), c = boom ? null : img(pick(names('fly').filter(ok)), 'cut-air', true);
-    a.style[left ? 'left' : 'right'] = '6%'; b.style[other] = '6%'; if (c) c.style[other] = rnd(44, 48) + '%';
+    var b = boom ? null : img(pick(names('hang')), 'cut-eye', true), c = boom ? null : img(pick(names('fly').filter(ok)), 'cut-air', true);
+    a.style[left ? 'left' : 'right'] = '6%'; if (b) b.style[other] = '6%'; if (c) c.style[other] = rnd(44, 48) + '%';
     [b, c, a].forEach(function (i) { if (i) el.appendChild(i); });
-    if (boom) el.insertBefore(alive('mushroom', '/images/cuts/mushroom.webp', CUTS.mushroom[1], CUTS.mushroom[2], 'cut cut-boom'), el.firstChild); // behind the hill
+    if (boom) { // behind the hill, and as high as the hill is there
+      c = alive('eye-cloud', '/images/cuts/eye-cloud.webp', CUTS['eye-cloud'][1], CUTS['eye-cloud'][2], 'cut cut-boom');
+      c.style.bottom = (!g[2] ? 23 : left ? 28 : 34) + '%'; el.insertBefore(c, el.firstChild);
+    }
   }
 
   // ---- the flyer: every 25–70 s one crosses the header, above the glass and behind the name and the reel
