@@ -1,6 +1,34 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: next-please
+  title: "Next, Please"
+  width: 3240
+  height: 2592
+  filesize: "7.0 MB"
+  alt: "Under a deep blue sky, a bald man with a tall pink head, closed eyes, a teal sweater with a big cream collar, yellow trousers and pink shoes stands on orange ground and holds up a big round mirror with a pink frame, a red heart on top and a curling yellow arm with three hanging stars. From the left a huge grey riveted tank with black tracks looks at it with one turquoise eye and sheds a tear. On the right sits a small pink tank with a cream lace edge, a red bow, a lilac powder puff behind it, a blushing cheek and one round sparkling eye. Between them stands a small blue dog with cream wings. Behind them are a sandbag wall with turquoise cables and black towers with lit windows."
+  sizes:
+    - "10 × 8 in: 324 dpi"
+    - "20 × 16 in: 162 dpi"
+    - "30 × 24 in: 108 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
+- id: sticks-and-stones
+  title: "Sticks and Stones"
+  width: 3240
+  height: 2592
+  filesize: "8.7 MB"
+  alt: "Under a lilac sky, on a green meadow, a bald man with a round pink head, closed eyes and a teal sweater with a big cream collar sits up to his chest in a round turquoise pool with a cream rim and holds a long wooden staff with a big yellow star on top. Three cream hearts rise above his head. To the left a huge grey standing stone dips one pink corner in the water; its one yellow eye looks down at him and sheds a tear, and a turquoise cable with a plug hangs from its side. To the right a round pink stone with a red bow, an orange cheek and one round sparkling eye bathes, and in front a blue dog with a folded yellow towel on its head. Far behind stand black towers topped with green bushes and a wooden catapult with a towel hung over its arm."
+  sizes:
+    - "10 × 8 in: 324 dpi"
+    - "20 × 16 in: 162 dpi"
+    - "30 × 24 in: 108 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: feeding-time
   title: "Feeding Time"
   width: 3240
