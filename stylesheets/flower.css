@@ -1,5 +1,5 @@
 /* The header picture, "The Flower at the End" (2026-12-25, /javascripts/flower.js), "The Moon's Bedtime" (2026-12-26,
-   bedtime.js), "The Bomb in the Cabbages" (cabbage.js), "Down the River" (river.js), "The Lullaby" (lullaby.js), "The Striped Barn" (barn.js), "Put That Light Out" (balloon.js), "Feeding Time" (feeding.js), "Stay for Tea" (tea.js), "Man Overboard" (overboard.js) or "One More Chapter" (chapter.js), dealt by show.js: a full-bleed picture on top, the
+   bedtime.js), "The Bomb in the Cabbages" (cabbage.js), "Down the River" (river.js), "The Lullaby" (lullaby.js), "The Striped Barn" (barn.js), "Put That Light Out" (balloon.js), "Feeding Time" (feeding.js), "Stay for Tea" (tea.js), "Man Overboard" (overboard.js), "One More Chapter" (chapter.js) or "Is It Over Yet" (plane.js), dealt by show.js: a full-bleed picture on top, the
    name across the whole column below it. It took the place of the Sora reel and the glass behind it (styles.css
    keeps their rules, because /cyberg/ still uses them). Like the posters' figures it lies above the scanlines and the
    broken device: the page is broken and the picture is not. */
@@ -21,6 +21,7 @@
 .mast-show[data-show="tea"] { background: #bcd72e; } /* its green sky */
 .mast-show[data-show="overboard"] { background: #c58ee2; } /* its evening sky */
 .mast-show[data-show="chapter"] { background: #1134c5; } /* its night sky */
+.mast-show[data-show="plane"] { background: #027482; } /* its teal sky */
 .mast-show canvas { display: block; width: 100%; height: 100%; }
 @media (max-width: 720px) { .mast-show { margin-top: -28px; } } /* the wrapper's smaller top padding */
 @media print { .mast-show { display: none; } }
