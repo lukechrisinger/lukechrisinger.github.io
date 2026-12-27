@@ -5,7 +5,8 @@
    through it all. 20 s, and the end meets the beginning.
    Ported from the film's own script (film.py), so all numbers are the film's, in the poster's pixels: 1250 of them are the
    film's height. New here: the frame is wider than 16:9, so the dunes go on at both sides, each time as their own mirror image,
-   and the drone flies on to the edge of the frame; on a very narrow one the acacia moves in. Empty sky and ground are cropped.
+   and the drone flies on to the edge of the frame; on a very narrow one the acacia moves in. The blanket's
+   crease fades while the aeroplane is up, at Luke's word: it hung loose there. Empty sky and ground are cropped.
    Picture: /images/plane/pieces.webp, packed by make.py, which also prints AT, BLANKET and SHADOW.
    show.js deals this or another film. lcPlane.at(s) shows second s and stops there; lcPlane.play() goes on. */
 (function () {
@@ -132,7 +133,7 @@
     c.save(); about(1285, 800, 1.1 * slow + 5 * during(t, 14.7, 17.5, 0.4) * sin(3.2 * PI * (t - 14.7)) + 3 * during(t, 9.8, 10.3, 0.12)); put('fin'); c.restore();
     propeller = nose(t, r, hop);
     c.beginPath(); trace(BLANKET, r, b, up); c.closePath(); c.fillStyle = YELLOW; c.fill(); c.fillStyle = grain; c.fill(); ink(3.9);
-    c.beginPath(); trace(CREASE, r, b, 0); ink(3.5);
+    c.globalAlpha = clip(1 - r / 0.3); c.beginPath(); trace(CREASE, r, b, 0); ink(3.5); c.globalAlpha = 1; // it starts at the sandbag; once the blanket has left that, it goes
     c.save(); about(480, 950, 0, 1 + 0.004 * slow + 0.012 * hop / 16, 1 - 0.006 * slow - 0.03 * hop / 16 + 0.035 * r); put('sandbag'); c.restore();
     propeller();
     q = bent(1060, 780, r, b);
