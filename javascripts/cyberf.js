@@ -70,7 +70,7 @@
         s.querySelectorAll('img').forEach(function (im) { var o = +getComputedStyle(im).opacity; if (o > bo && im.complete && im.naturalWidth) { bo = o; best = im; } });
         if (best) tiles.push({ im: best, w: s.offsetWidth, h: s.offsetHeight });
       });
-      var pic = show && !show.lcDark && show.querySelector('canvas');
+      var pic = show && show.lcShot && show.lcShot(); // show.js
       if (pic) tiles.push({ im: pic, w: show.offsetWidth, h: show.offsetHeight });
       if (!tiles.length) return;
       var sc = W / vw, sy = Math.min(sc, 4096 / ph), H = Math.max(24, Math.round(ph * sy)), c = pv[1 - pcur], x = c.getContext('2d', { willReadFrequently: true });

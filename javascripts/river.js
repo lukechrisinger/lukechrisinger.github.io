@@ -11,6 +11,7 @@
 (function () {
   var box = document.querySelector('.mast-show');
   if (!box) return;
+  if (!box.hasAttribute('data-theater')) { box = document.createElement('div'); box.className = 'show-film'; } // show.js puts it in the header or in the strip above the footer
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var cv = document.createElement('canvas'), c = cv.getContext('2d'), im, sh, grain, under, uc, lens, lc;
   var LOOP = 40, N = 480, VIEW = 980, CX = 960; // seconds, positions; how much of the film's height (1080) shows; its middle
@@ -203,6 +204,7 @@
     if (calm.addEventListener) calm.addEventListener('change', function () { if (!on) return; if (calm.matches) { halt(); still(); } else go(); });
   }
   (window.lcShows = window.lcShows || {}).river = {
+    box: box,
     ready: function (done) {
       if (sh) return done();
       im = new Image(); im.onload = function () { if (!sh) prepare(); done(); }; im.src = '/images/river/pieces.webp';

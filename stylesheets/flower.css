@@ -1,4 +1,4 @@
-/* The header picture, "The Flower at the End" (2026-12-25, /javascripts/flower.js), "The Moon's Bedtime" (2026-12-26,
+/* The header picture (since 2026-12-27 show.js swaps it at random with the strip above the footer), "The Flower at the End" (2026-12-25, /javascripts/flower.js), "The Moon's Bedtime" (2026-12-26,
    bedtime.js), "The Bomb in the Cabbages" (cabbage.js), "Down the River" (river.js), "The Lullaby" (lullaby.js), "The Striped Barn" (barn.js), "Put That Light Out" (balloon.js), "Feeding Time" (feeding.js), "Stay for Tea" (tea.js), "Man Overboard" (overboard.js), "One More Chapter" (chapter.js) or "Is It Over Yet" (plane.js), dealt by show.js: a full-bleed picture on top, the
    name across the whole column below it. It took the place of the Sora reel and the glass behind it (styles.css
    keeps their rules, because /cyberg/ still uses them). Like the posters' figures it lies above the scanlines and the
@@ -11,18 +11,20 @@
   overflow: hidden; pointer-events: none;
   background: #4a1168; /* the leaves' violet, until the sheets are in */
 }
-.mast-show[data-show="bedtime"] { background: #f7636b; } /* its evening sky */
-.mast-show[data-show="cabbage"] { background: #8552c1; } /* its night sky */
-.mast-show[data-show="river"] { background: #105260; } /* its night sky */
-.mast-show[data-show="lullaby"] { background: #05793a; } /* its green sky */
-.mast-show[data-show="barn"] { background: #ff8c1e; } /* its evening sky */
-.mast-show[data-show="balloon"] { background: #490b76; } /* its night sky */
-.mast-show[data-show="feeding"] { background: #fddf28; } /* its morning sky */
-.mast-show[data-show="tea"] { background: #bcd72e; } /* its green sky */
-.mast-show[data-show="overboard"] { background: #c58ee2; } /* its evening sky */
-.mast-show[data-show="chapter"] { background: #1134c5; } /* its night sky */
-.mast-show[data-show="plane"] { background: #027482; } /* its teal sky */
-.mast-show canvas { display: block; width: 100%; height: 100%; }
+:is(.mast-show, .cut-scene)[data-show="bedtime"] { background: #f7636b; } /* its evening sky */
+:is(.mast-show, .cut-scene)[data-show="cabbage"] { background: #8552c1; } /* its night sky */
+:is(.mast-show, .cut-scene)[data-show="river"] { background: #105260; } /* its night sky */
+:is(.mast-show, .cut-scene)[data-show="lullaby"] { background: #05793a; } /* its green sky */
+:is(.mast-show, .cut-scene)[data-show="barn"] { background: #ff8c1e; } /* its evening sky */
+:is(.mast-show, .cut-scene)[data-show="balloon"] { background: #490b76; } /* its night sky */
+:is(.mast-show, .cut-scene)[data-show="feeding"] { background: #fddf28; } /* its morning sky */
+:is(.mast-show, .cut-scene)[data-show="tea"] { background: #bcd72e; } /* its green sky */
+:is(.mast-show, .cut-scene)[data-show="overboard"] { background: #c58ee2; } /* its evening sky */
+:is(.mast-show, .cut-scene)[data-show="chapter"] { background: #1134c5; } /* its night sky */
+:is(.mast-show, .cut-scene)[data-show="plane"] { background: #027482; } /* its teal sky */
+/* a film's holder: show.js puts it here or in the strip above the footer (.cut-scene), and the strip's scenes here (.cut-top) */
+.show-film { position: absolute; inset: 0; }
+.show-film canvas { display: block; width: 100%; height: 100%; }
 @media (max-width: 720px) { .mast-show { margin-top: -28px; } } /* the wrapper's smaller top padding */
 @media print { .mast-show { display: none; } }
 

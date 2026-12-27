@@ -46,6 +46,14 @@
 .cut-scene:is(:hover, :focus-visible) > span { background: #fff; color: #111; }
 .cut-scene:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
+/* the same scene in the header (show.js): it fills the box, which can be flatter than the strip, so the wide animals go by its height */
+.cut-scene.cut-top { position: absolute; inset: 0; z-index: auto; margin: 0; aspect-ratio: auto; }
+@media (min-width: 900px) { .cut-top > svg path { stroke-width: 3.5; } }
+@media (min-width: 561px) {
+  .cut-top > .cut-fig.cut-wide[data-cut] { width: auto; height: 64%; }
+  .cut-top > .cut-fig.cut-wide[data-cut="cat"] { height: 41%; }
+}
+
 @media (max-width: 560px) {
   .cut-scene { aspect-ratio: 3 / 2; margin-top: 56px; }
   .cut-scene > .cut-fig { height: 56%; }
@@ -58,6 +66,11 @@
   /* narrow: the flyer goes above the figure, clear of the eye */
   .cut-scene > .cut-air { height: 12%; left: auto !important; right: 10% !important; }
   .cut-scene.cut-left > .cut-air { left: 10% !important; right: auto !important; }
+}
+/* a film in the strip (show.js) has no free corner when it is small: the caption gets a bar of its own below the picture */
+@media (max-width: 800px) {
+  .cut-scene[data-show] > .show-film { bottom: 30px; }
+  .cut-scene[data-show] > span { left: 0; right: 0; bottom: 0; height: 30px; box-sizing: border-box; line-height: 22px; padding: 4px 10px; overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .cut-sky, .cut-chute { display: none; } }
 @media print { .cut-sitter, .cut-sky, .cut-chute, .cut-scene { display: none; } }

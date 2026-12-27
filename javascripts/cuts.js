@@ -342,6 +342,7 @@
       raf = requestAnimationFrame(frame);
     }
     im.onload = function () {
+      if (!el.parentNode) return; // dealt again before the picture came
       clear(); part(0, 0, W, H);
       if (calm.matches || !window.IntersectionObserver) { if (n === 'orange-cat') [0.2, 0.5, 0.8].forEach(heart); if (n === 'eye-cloud') puff(1, 1, el.parentNode.classList.contains('cut-left') ? -1 : 1, 1, 0.5); return; }
       if (n === 'eye-cloud') clear(); // it is still behind the hill
@@ -825,9 +826,17 @@ a, [[0, 1], [4.9, 1], [5.2, 0]]), key(a, [[5.6, 0], [6.1, 0.14], [7.6, 0.14], [8
   function deal() {
     order = shuffle(names('sit'));
     place();
-    document.querySelectorAll('.cut-scene').forEach(function (el) { scene(el); });
+    if (!document.querySelector('.mast-show')) document.querySelectorAll('.cut-scene').forEach(function (el) { scene(el); }); // else show.js deals it
   }
-  window.lcCuts = { deal: deal, fly: fly, drop: drop, place: place, sit: function (n) { order = [n]; place(); }, scene: function (n, boom) { document.querySelectorAll('.cut-scene').forEach(function (el) { scene(el, n, boom); }); } };
+  // for show.js: a scene in a place, which is the strip itself or the header (.mast-show); there it gets a strip of its own, .cut-top
+  function has(el) { return el.querySelector('.cut'); }
+  function wipe(el) { el.querySelectorAll('.cut-top, .cut, svg').forEach(function (x) { x.remove(); }); }
+  function paint(el, n, boom) {
+    if (el.classList.contains('cut-scene')) return scene(el, n, boom);
+    var top = el.querySelector('.cut-top') || el.appendChild(document.createElement('div'));
+    top.className = 'cut-scene cut-top'; scene(top, n, boom);
+  }
+  window.lcCuts = { deal: deal, has: has, wipe: wipe, paint: paint, fly: fly, drop: drop, place: place, sit: function (n) { order = [n]; place(); }, scene: function (n, boom) { document.querySelectorAll('.cut-scene').forEach(function (el) { scene(el, n, boom); }); } };
   deal();
   document.querySelectorAll('.shuffle').forEach(function (b) { b.addEventListener('click', function () { deal(); if (Math.random() < 0.25) drop(); }); });
   // the dealt faces change the heading's and the box's widths: measure again whenever they do

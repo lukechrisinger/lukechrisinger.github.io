@@ -10,6 +10,7 @@
 (function () {
   var box = document.querySelector('.mast-show');
   if (!box) return;
+  if (!box.hasAttribute('data-theater')) { box = document.createElement('div'); box.className = 'show-film'; } // show.js puts it in the header or in the strip above the footer
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var cv = document.createElement('canvas'), c = cv.getContext('2d'), im, grain, lens, lc;
   var LOOP = 20, FPS = 30, N = LOOP * FPS, TOP = 1, VIEW = 1087; // seconds, positions; the part of the film's height that shows (the crowns end at 0)
@@ -186,6 +187,7 @@
     if (calm.addEventListener) calm.addEventListener('change', function () { if (!on) return; if (calm.matches) { halt(); still(); } else go(); });
   }
   (window.lcShows = window.lcShows || {}).chapter = {
+    box: box,
     ready: function (done) {
       if (grain) return done();
       im = new Image(); im.onload = function () { if (!grain) prepare(); done(); }; im.src = '/images/chapter/pieces.webp';

@@ -13,6 +13,7 @@
 (function () {
   var box = document.querySelector('.mast-show');
   if (!box) return;
+  if (!box.hasAttribute('data-theater')) { box = document.createElement('div'); box.className = 'show-film'; } // show.js puts it in the header or in the strip above the footer
   var root = document.documentElement, foot = document.querySelector('.foot-show'), page = false;
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var cv = document.createElement('canvas'), c = cv.getContext('2d'), im = {}, sh = {}, left = 7;
@@ -171,6 +172,7 @@
   }
   // since 2026-12-26 show.js deals this film or the other one (bedtime.js) and starts it here
   (window.lcShows = window.lcShows || {}).flower = {
+    box: box,
     ready: function (done) {
       if (ready) return done();
       left = 7;
