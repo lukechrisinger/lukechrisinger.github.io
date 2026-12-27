@@ -1,6 +1,20 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: feeding-time
+  title: "Feeding Time"
+  width: 3240
+  height: 2592
+  filesize: "7.9 MB"
+  alt: "Under a yellow sky with orange hills and a small cream wind turbine, a bald man with a tall pink head, closed eyes, a light blue sweater with a big cream collar, dark blue trousers and pink shoes stands on green ground and holds a red bucket full of yellow corn. Around him, instead of pigeons, are four round purple drones with cream beaks, thin black bird legs and four propellers each. Two small ones peck at grains on the ground and a third lifts its beak towards the bucket. The fourth is huge and sits on a row of five grey concrete tank traps; its one giant turquoise eye with black lashes looks at the bucket. At the end of the row a white stork sleeps on one red leg."
+  sizes:
+    - "10 × 8 in: 324 dpi"
+    - "20 × 16 in: 162 dpi"
+    - "30 × 24 in: 108 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: put-that-light-out
   title: "Put That Light Out"
   width: 3240
