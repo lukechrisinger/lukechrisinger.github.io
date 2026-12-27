@@ -1,6 +1,7 @@
 # Solo releases, by LCC catalogue number.
 # One entry per release. Order in this file doesn't matter: the site lists them newest LCC number first.
 # format: EP, LP or SI (single). Add a project's link once, in _data/projects.yml.
+# Each one also needs its album link in _data/album_urls.yml, or the site won't list it.
 # Quick way to add one from the Terminal:  python3 tools/add-release.py --help
 
 - cat: "LCC343"

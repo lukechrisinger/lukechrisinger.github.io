@@ -1,6 +1,7 @@
 # Collaborative releases.
 # One entry per release. The site lists them in this file's order.
 # format: EP, LP or SI (single). Add a project's link once, in _data/projects.yml.
+# Its album link goes in _data/album_urls.yml; without one it's listed on /lost/ instead.
 # Quick way to add one from the Terminal:  python3 tools/add-release.py --help
 
 - project: "Giant Travel Avant Garde"
