@@ -5,8 +5,8 @@
    through it all. 20 s, and the end meets the beginning.
    Ported from the film's own script (film.py), so all numbers are the film's, in the poster's pixels: 1250 of them are the
    film's height. New here: the frame is wider than 16:9, so the dunes go on at both sides, each time as their own mirror image,
-   and the drone flies on to the edge of the frame; on a very narrow one the acacia moves in. The blanket's
-   crease fades while the aeroplane is up, at Luke's word: it hung loose there. Empty sky and ground are cropped.
+   and the drone flies on to the edge of the frame; on a very narrow one the acacia moves in. The drone has no
+   trail, at Luke's word: it hung loose in the sky. Empty sky and ground are cropped.
    Picture: /images/plane/pieces.webp, packed by make.py, which also prints AT, BLANKET and SHADOW.
    show.js deals this or another film. lcPlane.at(s) shows second s and stops there; lcPlane.play() goes on. */
 (function () {
@@ -27,7 +27,7 @@
     openwhite: [958, 755, 161, 83, 497, 625, 161, 83], ring: [1125, 755, 153, 80, 144.5, 539, 153, 80], half: [1284, 755, 176, 70, 493, 642, 176, 70],
     nearly: [1466, 755, 171, 61, 493, 667, 171, 61], shut: [1643, 755, 170, 61, 493, 667, 170, 61], drone: [1819, 755, 228, 57, 968.5, 116.5, 228, 57],
     lip: [2053, 755, 153, 57, 144.5, 562, 153, 57], halfwhite: [0, 888, 158, 46, 498, 662, 158, 46], hammer: [164, 888, 41, 32, 202, 617, 41, 32],
-    nearlywhite: [211, 888, 126, 25, 514, 683, 126, 25], trail: [343, 888, 139, 7, 1200, 158, 139, 7]
+    nearlywhite: [211, 888, 126, 25, 514, 683, 126, 25]
   };
   // the blanket's outline and the bed's shadow, x and y by turns, in tenths of a pixel
   var BLANKET = [
@@ -93,7 +93,7 @@
   }
   function drone(t) {
     var x = -292 * (t < 12 ? t : t - LOOP), y = 3 * turns(t, 3); // from 12 on it is the next one
-    c.save(); c.translate(x, 0.6 * y); put('trail'); c.translate(0, 0.4 * y); put('drone'); c.restore();
+    c.save(); c.translate(x, y); put('drone'); c.restore();
   }
   function bent(x, y, r, b) { // where a point of the blanket goes when the aeroplane rises (r) and breathes (b)
     var h = clip((960 - y) / 415), w = smooth((1040 - x) / 420) * h * r;
@@ -133,7 +133,7 @@
     c.save(); about(1285, 800, 1.1 * slow + 5 * during(t, 14.7, 17.5, 0.4) * sin(3.2 * PI * (t - 14.7)) + 3 * during(t, 9.8, 10.3, 0.12)); put('fin'); c.restore();
     propeller = nose(t, r, hop);
     c.beginPath(); trace(BLANKET, r, b, up); c.closePath(); c.fillStyle = YELLOW; c.fill(); c.fillStyle = grain; c.fill(); ink(3.9);
-    c.globalAlpha = clip(1 - r / 0.3); c.beginPath(); trace(CREASE, r, b, 0); ink(3.5); c.globalAlpha = 1; // it starts at the sandbag; once the blanket has left that, it goes
+    c.beginPath(); trace(CREASE, r, b, 0); ink(3.5);
     c.save(); about(480, 950, 0, 1 + 0.004 * slow + 0.012 * hop / 16, 1 - 0.006 * slow - 0.03 * hop / 16 + 0.035 * r); put('sandbag'); c.restore();
     propeller();
     q = bent(1060, 780, r, b);
