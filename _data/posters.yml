@@ -1,6 +1,90 @@
 # Posters on /print-your-own-poster/, newest first.
 # Images live in /images/posters/: <id>.png (the download), <id>-print.jpg (full size, for the Print button),
 # <id>-1200.jpg and <id>-700.jpg (on the page). dpi = pixel width / inches. Credits as printed on the poster.
+- id: darks-only
+  title: "Darks Only"
+  width: 3240
+  height: 2592
+  filesize: "6.9 MB"
+  alt: "On pale green ground, under an orange sky with low purple hills and a yellow sun with wavy rays, a clothesline hangs between two cream posts. A bald man with a tall pink head, closed eyes, a teal sweater with a big cream collar, yellow trousers and pink shoes holds an empty yellow laundry basket. Beside him, pinned up by the shoulders with two yellow pegs, his own black shadow hangs on the line, dripping black drops, and its one turquoise eye looks at him. A small blue dog sniffs the ground."
+  sizes:
+    - "10 × 8 in: 324 dpi"
+    - "20 × 16 in: 162 dpi"
+    - "30 × 24 in: 108 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
+- id: house-trained
+  title: "House-Trained"
+  width: 3240
+  height: 2592
+  filesize: "6.0 MB"
+  alt: "In a green field with dark green hills, under a lilac sky with a cream sun, a bald man with a tall pink head, closed eyes, a teal sweater with a big cream collar, yellow trousers and pink shoes holds a long red leash. On the other end is a yellow house with a red roof, wearing a red collar with a cream buckle around its chimney. It has one giant turquoise eye with black lashes and stands on yellow legs like a dog's, with its hind leg lifted against an orange tree trunk with a round blue crown. A small blue dog sits beside the man and watches."
+  sizes:
+    - "10 × 8 in: 324 dpi"
+    - "20 × 16 in: 162 dpi"
+    - "30 × 24 in: 108 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
+- id: just-a-little-off-the-top
+  title: "Just a Little off the Top"
+  width: 3240
+  height: 2592
+  filesize: "4.5 MB"
+  alt: "Under a red sky with a pale green sun, an orange hill has one giant open eye in it, white and turquoise, that looks up at a bald man with a tall pink head, closed eyes, a teal sweater with a big cream collar, yellow trousers and pink shoes on top of it. The tall black hairs that grow on the hill are its lashes, and he is cutting them with long red shears: six stand trimmed to even black stumps, five still curl up high. Cut ends lie on the ground, and a small blue dog sits by them with one in its mouth."
+  sizes:
+    - "10 × 8 in: 324 dpi"
+    - "20 × 16 in: 162 dpi"
+    - "30 × 24 in: 108 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image and image editing: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
+- id: after-lunch
+  title: "After Lunch"
+  width: 3240
+  height: 2592
+  filesize: "5.5 MB"
+  alt: "On lilac ground, in front of blue hills under a green sky with a cream moon, a long red seesaw lies across a yellow triangular block. At the low end sits a bald man with a tall pink head, closed eyes, a teal sweater with a big cream collar, yellow trousers and pink shoes, his hands on a red handlebar. High up at the other end rests a huge grey boulder with two cracks and one giant orange eye with black lashes, which looks down at him; its shadow lies on the empty ground below. A small blue dog sits behind the man and looks up at him."
+  sizes:
+    - "10 × 8 in: 324 dpi"
+    - "20 × 16 in: 162 dpi"
+    - "30 × 24 in: 108 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
+- id: nobody-ever-looks-under-there
+  title: "Nobody Ever Looks Under There"
+  width: 3240
+  height: 2592
+  filesize: "6.0 MB"
+  alt: "Under a yellow sky with an orange sun, a bald man with a tall pink head, closed eyes, a teal sweater with a big cream collar, yellow trousers and pink shoes sweeps a small grey heap of dust with a broom. The red land before the purple hills, with a small cream house and a round green tree on it, is a carpet: a small blue dog has the edge between its teeth and lifts it, and the tree tilts. In the dark purple gap underneath lies one giant turquoise eye with pink lashes, looking towards the man."
+  sizes:
+    - "10 × 8 in: 324 dpi"
+    - "20 × 16 in: 162 dpi"
+    - "30 × 24 in: 108 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
+- id: an-early-riser
+  title: "An Early Riser"
+  width: 3240
+  height: 2592
+  filesize: "4.8 MB"
+  alt: "In a purple room with an orange floor and a framed yellow square on the wall, a bald man with a tall pink head, closed eyes, a teal sweater with a big cream collar, yellow trousers and pink shoes tips a round yellow watering can over a row of five flower pots on a long red table. Each pot holds a green stem with a pink flower that is an eye. Four are shut, with their lashes down; the middle one is wide open, white and orange, with black lashes, and looks at him. A small blue dog sits at the other end of the table and watches."
+  sizes:
+    - "10 × 8 in: 324 dpi"
+    - "20 × 16 in: 162 dpi"
+    - "30 × 24 in: 108 dpi, best from across a room"
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image and image editing: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
 - id: accordion
   title: "Accordion"
   width: 3240
