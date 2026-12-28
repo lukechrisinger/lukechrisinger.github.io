@@ -1,5 +1,5 @@
 /* Which pictures play in the header and in the strip above the footer (2026-12-26). Since 2026-12-27 (user: "random swap") both
-   draw on the same two stocks: the twelve paper theater films (flower.js to plane.js) and the strip's scenes (cuts.js: seaside,
+   draw on the same two stocks: the thirteen paper theater films (flower.js to fright.js) and the strip's scenes (cuts.js: seaside,
    tent, sail, a poster's hill with an animal). Each load and each Shuffle deals one film and one scene, and a coin decides which
    of them is on top, so the page always has one of each. Loaded after them all. Only the dealt pictures are fetched, and
    the old picture stays up until the new film is ready.
