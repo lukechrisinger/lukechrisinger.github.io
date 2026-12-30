@@ -123,3 +123,77 @@
     - "Prompt: Claude Opus 5.6"
     - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
     - "Edits: GPT Image"
+- id: off-the-hook-1
+  title: "Off the Hook: 1. Wrong Number"
+  about: "A wordless comic in six pages"
+  cover_height: 2232
+  pdf: Off-the-Hook-1-Wrong-Number.pdf
+  filesize: "28.2 MB"
+  pages:
+    - "Cover: a cut through the ground, orange under a green field. The bald man leans over a round stone well, and the small blue dog holds the rope in its mouth. On the rope hangs a cream bucket with a ringing red telephone in it, its turquoise cable running back to three black towers. Below it, at the bottom of the well, stands a grey riveted rocket with one eye and a tear."
+    - "Three panels, purple sky. A red telephone rings on a post, its cable running to three black towers, next to a stone well with its wooden lid ajar and a grey tip showing. A cut through the ground shows a one-eyed rocket standing in the well, looking towards the telephone. Then the man comes with a cream bucket and the dog, and the rocket has risen out of the well with the lid on its nose."
+    - "Three panels. The man holds the ringing telephone in the bucket while the rocket, the lid on its nose, looks at it. Against yellow, the dog has the receiver in its mouth, and the rocket is a plump pink egg on stubby feet, with a blue bobble hat and a sparkle in its eye. Then the telephone rings again, the rocket is grey and tall, and the lid lies on the ground."
+    - "Three tall panels side by side. The man lets the ringing telephone down the well in the bucket, lower each time, while the dog holds the end of the rope. The rocket stands in the water at the bottom. First it looks up, then a tear falls, then it looks away."
+    - "Two panels. Close up, the rocket leans over and touches the ringing receiver with its nose. Then the sky is yellow: the receiver hangs off the hook in the water, and the plump pink rocket in its bobble hat floats next to the bucket. The man and the dog look down from the rim."
+    - "Three panels. In a black room with an empty office chair, six turquoise cables are plugged into a wall under six round lamps; five are lit yellow and one is out. At the well the man holds the bucket, the receiver hanging over its side and dripping, and the pink rocket looks out over the rim. Then they walk away from the towers, the dog in front and the pink rocket hopping behind, the cable still trailing from the bucket."
+    - "One panel. Five cables run from the black towers over the green field to five more ringing telephones, each beside a well with a grey one-eyed rocket pushing up its lid. In front stand the dog, the man with the bucket, and the pink rocket with a drop of sweat."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
+    - "Edits: GPT Image"
+- id: keep-it-warm-1
+  title: "Keep It Warm: 1. Loose Thread"
+  about: "A wordless comic in six pages"
+  cover_height: 2160
+  pdf: Keep-It-Warm-1-Loose-Thread.pdf
+  filesize: "36.0 MB"
+  pages:
+    - "Cover: three cream rockets stand in front of a black city under a red sky. Below them the bald man holds a yellow-green knitted bobble hat, and the small blue dog has its loose thread in its mouth. Beside them a big red push button with one eye, on a riveted steel post with a bent steel arm, looks at the hat."
+    - "Three panels. The three rockets stand in front of the black city. In a blue room with cables along the wall, the red button looks up at the end of its own steel arm, which hangs over it; there is a small hole in the grey wall on the right. Then the button's eye and the arm are seen close up."
+    - "Two panels. The man walks in with the knitted hat, a bit of thread hanging from it, behind the dog, and the button looks round. Then he stands behind the button and holds the hat over it, while the button looks up."
+    - "Two panels. Under the red sky the rockets have turned into three plump eggs with fins and red cheeks, asleep against each other, and the towers behind them are round and soft. Then, against light blue, the man sits on a crate with a white bowl, and the button, its post now short and pink, wears the hat down over its eye. The dog looks at the loose thread."
+    - "Three panels. A white crochet hook comes out of the hole in the wall towards the end of the thread. It catches the thread while the dog watches. Then the thread is pulled tight from the hat to the hole, over the dog's head, and the man sits on his crate with the bowl."
+    - "Three panels. The dog takes the thread in its mouth, and the hat has come up far enough to show the button's shut eye. The hat unravels until only the bobble and a small rim are left. Then, against black, the button is bare, grey-posted and wide awake, its steel arm over it."
+    - "One panel, split down the middle by a grey wall. On the left two tall rockets stand over the room where the man sits with his bowl, and the button and the dog look towards the wall. On the right two rockets are sleeping eggs, and under them an old woman with a grey bun puts the finished hat on a pink button of her own. The thread comes to her through the hole in the wall."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: ChatGPT Image"
+- id: keep-it-moving-1
+  title: "Keep It Moving: 1. Wound Up"
+  about: "A wordless comic in six pages"
+  cover_height: 2160
+  pdf: Keep-It-Moving-1-Wound-Up.pdf
+  filesize: "35.2 MB"
+  pages:
+    - "Cover: under a lilac sky the bald man runs across a green field with a big red key in his arms, the small blue dog behind him. Over them comes a grey riveted steel dragon with one eye, two horns, turquoise spikes and an open mouth. Black towers joined by turquoise pipes stand along the horizon."
+    - "Three panels. The man carries the red key towards a steel drum with a keyhole, and the dog follows. The steel dragon looks on, its mouth shut. Then it has the end of the key in its mouth, and the man pulls at the other end."
+    - "Two panels. The man runs off the edge of a green cliff, holding on to the dragon's thin black tail, with the dog behind him. Then the dragon flies up over the black towers with the key in its mouth and the man in tow, and the dog stays behind on the cliff."
+    - "Three panels. Dragon and man fly level over a row of black towers. On the ground three towers stand tall, and three more have sunk into round, squat domes. Then all the towers are domes, and in the air the man has gone short and round and the dragon is plump and pink, with a drop of sweat, a small wing and the key still in its mouth."
+    - "Three panels. The man, the pink dragon and the key fall, and there is a keyhole in the dragon's side. They sit in a row on the grass, the dragon with its eye shut, and the dog looks at them. Then, against pink, the man's hand holds the key up to the keyhole."
+    - "Two panels. The man turns the key in the pink dragon's side, and its eye is open again. Then the dragon shoots up, long, grey and riveted, with the key in its mouth. The man, still short and round, and the dog stay on the ground."
+    - "One panel. The black towers stand tall again, with green roofs, and on the biggest one sits a steel drum with the red key in it. The dragon hovers in front of them, its mouth shut, and looks down. The man stands with his back to us, still short and round, and there is a keyhole in the back of his sweater. The dog looks up at him."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: ChatGPT Image"
+- id: off-the-hook-2
+  title: "Off the Hook: 2. Hold the Line"
+  about: "A wordless comic in six pages"
+  cover_height: 2232
+  pdf: Off-the-Hook-2-Hold-the-Line.pdf
+  filesize: "36.9 MB"
+  pages:
+    - "Cover: a tall grey riveted rocket with one eye and a tear rises out of a stone well, its wooden lid on its nose and the small blue dog on the lid. Next to it a red telephone rings on a high post, its turquoise cable running to the black towers behind. In front stands the bald man with a second red telephone in a cream bucket, its receiver hanging out."
+    - "Three panels. The dog looks up at the ringing telephone, and the rocket under its lid has a tear. Against yellow, the dog has the receiver in its mouth, and the rocket is a plump pink egg in a blue bobble hat, with a sparkle in its eye. Then the man with the bucket and the dog walk on to the next ringing telephone, and two pink rockets hop along behind."
+    - "One panel. On the green field below the black towers four telephones hang off the hook by four empty wells, and five pink rockets in bobble hats stand in a line behind the man. At the fifth well the telephone still rings, and the last grey rocket, the lid on its nose, looks at it with a tear while the dog looks up."
+    - "Three panels. In the black room with the empty chair, one of the six lamps over the cables is lit yellow and five are out. The man stands by the ringing telephone with his bucket, and the rocket has sunk down until only its eye shows over the rim of the well. Close up, the dog opens its mouth, the telephone rings, and the rocket sweats three drops."
+    - "Three panels. Against yellow, the receiver hangs down, and the rocket is pink and plump but still has the lid on its head and three drops of sweat. Then it hops up and lifts the receiver on the edge of its lid, above the telephone, while the dog watches. Then the telephone rings again, and the rocket is back in its well, grey and tall, looking straight at us."
+    - "One panel. The grey rocket stands high in its well, wearing a blue bobble hat, next to the ringing telephone. The dog stands on the wooden lid on the ground, and the man holds his bucket. In front the five pink rockets sleep side by side; the one in the middle has no hat."
+    - "One panel. The man and the dog walk away towards another ringing telephone, and the grey rocket in the bobble hat looks after them from its well with a tear, the black towers behind it. Under the grass, in the orange ground, six turquoise cables sag in a deep curve; one of them comes up to the telephone."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
+    - "Edits: GPT Image"
