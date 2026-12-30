@@ -197,6 +197,24 @@
     - "Prompt: Claude Opus 5.6"
     - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
     - "Edits: GPT Image"
+- id: hung-out-to-dry-1-v1
+  title: "Hung Out to Dry: 1. Sunshield (first version)"
+  about: "A wordless comic in six pages"
+  cover_height: 2160
+  pdf: Hung-Out-to-Dry-1-Sunshield-v1.pdf
+  filesize: "33.6 MB"
+  pages:
+    - "Cover: on white, a bald man with closed eyes, in black with a white collar, holds a yellow tub of laundry. Behind him stands a tall blue cover on tracks with a great red eye in its slot, and a small blue dog waits at his side. A washing line with yellow pegs runs back to a blue town with striped towers."
+    - "Three panels. The man carries his empty tub up to three blue covers in a row; the last stands on tracks and has an eye in its slot. He takes the first cover off, leaving a bare red wooden frame, and folds it into the tub. Then he tugs at the cloth of the third one, and its eye sheds a tear."
+    - "Two panels. The man walks off with the folded cloths, followed by a round pink one-eyed creature on tracks, with a tear, and the dog. Then the blue cloths hang on the line beside a white sheet, the dog sleeps, the creature peeps out from behind a cloth and the man stands with his empty tub."
+    - "One panel. Far up, a small white shape trails a thread to the corner of the page. Below, the creature looks at the three blue cloths on the line, and the man sits on his upturned tub with a cup."
+    - "Three panels. The man drinks on his tub while the creature hides behind a blue cloth, and between them the white shape comes closer along its thread. In each panel it is larger and the creature sheds more tears."
+    - "Two panels. The man holds up a white sheet between the creature and the dog. Then the sheet hangs on the line beside the blue cloths, the creature and the dog sleep against each other, and the man drinks on his tub."
+    - "One panel. The man pulls back the corner of a huge white sheet on the line, with the blue town across it. Its lining is pink, and behind it, in the black, a great red eye looks out. His tub, with a peg on it, and the dog stand beside him."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
 - id: hung-out-to-dry-1
   title: "Hung Out to Dry: 1. Sunshield"
   about: "A wordless comic in six pages"
