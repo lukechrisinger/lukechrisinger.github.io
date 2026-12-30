@@ -86,3 +86,40 @@
     - "After drawings by Luke Chrisinger"
     - "Prompt: Claude Opus 5.6"
     - "Images and edits: ChatGPT Image"
+- id: end-of-the-line-1
+  title: "End of the Line: 1. Taking Up the Slack"
+  about: "A wordless comic in six pages"
+  cover_height: 2160
+  pdf: Taking-Up-the-Slack.pdf
+  filesize: "29.8 MB"
+  pages:
+    - "Cover: under a deep blue sky a huge steel telegraph pole stands on two legs like a pair of compasses. The bald man walks out between them with a big brown reel of turquoise cable. The small blue dog is on his right, and on his left a pink lamp with one big eye hops in the air under the plug at the cable's end. Two more poles behind them each lift a foot."
+    - "Three panels. The man walks with the reel from three poles to a grey lamp on three legs, which has one eye, a visor and the cable plugged into its front. The cable pulls tight and the lamp tips, one leg in the air. Against yellow the plug is out, and the lamp is small, round and pink, with a drop of sweat and a sparkle in its eye."
+    - "Three panels. A pole on the line steps over a wall of sandbags behind the man, the dog and the pink lamp. Then three poles come after them in step, and the dog and the lamp run. A great steel foot comes down over the lamp, which ducks flat."
+    - "One panel. A pole stands astride a trench, with two more behind it. The man climbs down wooden steps into the trench with the reel, the cable trailing up to the pole. The dog is already at the bottom, and the pink lamp jumps away from the plug."
+    - "Three panels. They walk through the trench under a row of steel feet, the plug hanging over the lamp. The lamp backs up against a wall of boards while the plug points at its empty socket. Against yellow, the dog has the plug in its mouth and the lamp looks at it."
+    - "Three panels. A pole on the line trips and falls forward behind the man, the lamp and the dog with the plug. Against yellow, the lamp looks at a pole that has turned small, plump and pink and is fast asleep. Then three of them sleep leaning on each other beside the lamp, the man with a full reel, and the dog."
+    - "Two panels. The cable is stretched tight out of the picture, and the man, the lamp and the dog look round. At its other end it is wound round the top of a black tower with lit windows, which leans over, pulled halfway out of the ground on a bundle of grey roots. The other towers on the horizon lean the same way."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Images and model sheet edits via ChatGPT Image"
+- id: end-of-the-line-2
+  title: "End of the Line: 2. Pulled Up Short"
+  about: "A wordless comic in six pages"
+  cover_height: 2160
+  pdf: End-of-the-Line-2-Pulled-Up-Short.pdf
+  filesize: "34.3 MB"
+  pages:
+    - "Cover: a tall black tower with six lit windows walks on thick grey roots, one of them lifted, with the turquoise cable tied round its top. In front of it the bald man carries the reel, the small blue dog trots along, and the pink one-eyed lamp jumps with a drop of sweat."
+    - "Three panels. The tight cable lifts the black tower right out of its hole, and the pink lamp looks on. The cable goes slack and lies in loops round the lamp, the man and the dog. Then the tower stands on its roots behind them, still on the line, as they walk away."
+    - "Three panels. A second tower follows on the same cable, tied to the first. One of the towers lifts a root at the lamp, which sweats, while the dog sits and watches. Then three towers walk in a row behind the man and the dog, and the lamp jumps ahead."
+    - "One panel. The biggest tower holds a root in the air above three small pink telegraph poles, asleep side by side. The lamp stands in front of them and looks up with a tear. The man and the dog stand to one side, and more towers come up behind on the line."
+    - "Two panels. The tower leans over, two roots in the air, above the three sleeping poles, the lamp and the man. Then the big tower is gone: three small pink towers with shut eyes hop in the air, and the cable hangs cut from the man's reel."
+    - "Three panels. The dog holds up one cut end of the cable, and the other hangs from the reel. Against yellow, the two ends are tied in a big bow. Then the line pulls tight and the man flies through the air behind his reel, while the lamp and the dog look up."
+    - "One panel. The world is a small round ball, cut open. The cable, with its bow, runs straight through the middle. The man, the dog and the pink lamp stand on top. Upside down at the bottom stand a second man with a reel, a second blue dog and the grey lamp on three legs, holding the other end."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
+    - "Edits: GPT Image"
