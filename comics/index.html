@@ -1,0 +1,79 @@
+---
+layout: lost
+title: Comics
+meta: four of them, no words
+description: Luke Chrisinger — wordless comics to read here or download as PDF.
+main: comics-page
+stylesheet: /stylesheets/comics.css
+image: /images/comics/comics-og.jpg
+image_alt: The covers of four comics side by side, Mushroom Season, Taking Root, Keep It Dark 1 and Keep It Dark 2
+---
+{% for c in site.data.comics %}<section class="comic" id="{{ c.id }}" aria-labelledby="h-{{ c.id }}">
+<div class="comic-head">
+<h2 id="h-{{ c.id }}">{{ c.title }}</h2>
+<p>{{ c.about }}</p>
+<p class="comic-do"><button type="button" class="comic-read" aria-label="Read {{ c.title }}" hidden>Read</button> <a href="/comics/{{ c.pdf }}" download="{{ c.pdf }}" aria-label="Download PDF of {{ c.title }}, {{ c.filesize }}">Download PDF</a></p>
+<p>PDF, {{ c.filesize }}</p>
+<ul class="comic-credits">
+{% for k in c.credits %}<li>{{ k }}</li>
+{% endfor %}</ul>
+</div>
+{% for p in c.pages %}<a class="comic-page{% if forloop.first %} comic-cover{% endif %}" href="/images/comics/{{ c.id }}-{{ forloop.index }}.jpg"><img src="/images/comics/{{ c.id }}-{{ forloop.index }}-720.jpg" srcset="/images/comics/{{ c.id }}-{{ forloop.index }}-720.jpg 720w, /images/comics/{{ c.id }}-{{ forloop.index }}.jpg 1440w" sizes="(max-width: 720px) calc(100vw - 32px), {% if forloop.first %}500px{% else %}330px{% endif %}" width="1440" height="{% if forloop.first %}{{ c.cover_height }}{% else %}2160{% endif %}" loading="lazy" alt="{{ p }}"></a>
+{% endfor %}</section>
+{% endfor %}<dialog class="reader" aria-label="Comic reader">
+<img class="reader-art" alt="">
+<div class="reader-bar"><button type="button" data-go="-1" aria-label="Previous page"><span aria-hidden="true">←</span></button><output class="reader-at"></output><button type="button" data-go="1" aria-label="Next page" autofocus><span aria-hidden="true">→</span></button><button type="button" class="reader-close">Close</button></div>
+</dialog>
+<script>
+// The reader: one page at a time, as large as the window allows. Arrow keys, the two buttons, or a click on the
+// page (left third goes back). Without script every page still links to its full-size picture.
+(function () {
+  var box = document.querySelector('.reader');
+  if (!box.showModal) return;
+  var art = box.querySelector('.reader-art'), at = box.querySelector('.reader-at'), go = box.querySelectorAll('[data-go]');
+  var pages = [], n = 0;
+  function show(i) {
+    if (i < 0 || i >= pages.length) return;
+    n = i;
+    art.src = pages[n].href;
+    art.alt = pages[n].firstElementChild.alt;
+    at.textContent = n ? 'Page ' + n + ' of ' + (pages.length - 1) : 'Cover';
+    // aria-disabled, not disabled: a button that switches itself off would drop the keyboard focus
+    go[0].setAttribute('aria-disabled', n === 0);
+    go[1].setAttribute('aria-disabled', n === pages.length - 1);
+    if (pages[n + 1]) new Image().src = pages[n + 1].href;
+  }
+  function open(comic, i) {
+    pages = comic.querySelectorAll('.comic-page');
+    art.removeAttribute('src'); // or the last comic's page shows until this one is in
+    show(i);
+    box.showModal();
+  }
+  document.querySelectorAll('.comic').forEach(function (comic) {
+    var read = comic.querySelector('.comic-read');
+    read.hidden = false;
+    read.addEventListener('click', function () { open(comic, 0); });
+    comic.querySelectorAll('.comic-page').forEach(function (a, i) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        open(comic, i);
+      });
+    });
+  });
+  go.forEach(function (b) { b.addEventListener('click', function () { show(n + +b.dataset.go); }); });
+  art.addEventListener('click', function (e) { show(n + (e.offsetX < art.clientWidth / 3 ? -1 : 1)); });
+  box.querySelector('.reader-close').addEventListener('click', function () { box.close(); });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(n - 1);
+    else if (e.key === 'ArrowRight') show(n + 1);
+    else return;
+    e.preventDefault();
+  });
+  box.addEventListener('close', function () {
+    if (box.open) return; // the event comes late: another comic may be open already
+    pages[n].focus({ preventScroll: true });
+    pages[n].scrollIntoView({ block: 'nearest' });
+  });
+})();
+</script>

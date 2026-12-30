@@ -1,0 +1,70 @@
+# Comics on /comics/, oldest first, so a series reads in order.
+# Files live in /images/comics/: <id>-1.jpg is the cover, <id>-2.jpg … the pages (1440 px wide, the PDF's own size),
+# <id>-N-720.jpg the small copies on the page. The PDF is /comics/<pdf>. cover_height: the height of the cover at 1440 px wide.
+# pages: one description per page, the cover first (the comics have no words, so this is their text). Credits as printed on the cover.
+- id: mushroom-season
+  title: "Mushroom Season"
+  about: "A wordless comic in three pages"
+  cover_height: 2248
+  pdf: Mushroom-Season-v1.pdf
+  filesize: "19.3 MB"
+  pages:
+    - "Cover: a bald man with a tall pink head, closed eyes, a teal sweater with a big cream collar, yellow trousers and pink shoes holds a bowl of small lilac mushrooms. Behind him stands a mushroom cloud, lilac on a pale blue stem, with one giant yellow eye. A small blue dog looks up, and a red siren stands on a pole by two grey shelter domes."
+    - "Three panels, green sky, orange ground. The man walks off with an empty bowl behind the blue dog, past the red siren and three closed shelter domes. A white trail falls across the sky while he stands with a full bowl and the dog sniffs at mushrooms by three blue trees. Then they stop in front of a mushroom as big as a cloud, and its yellow eye looks down at them."
+    - "Three panels. The man looks something up in a red book while the giant mushroom reads along. The dog pulls the mushroom home on a cart and the man walks behind. At his house small mushrooms already hang on a line to dry, and the giant looks at them."
+    - "Two panels, the sky now yellow. The man kneels by the mushrooms he has planted in a row, next to a bird asleep in its nest on the siren. Then he sits on a stool under the giant mushroom, in a ring of small ones, with a pot of carrot soup. The dog looks up, the shelter domes stand open and the drying line is empty."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
+- id: taking-root
+  title: "Taking Root"
+  about: "A wordless comic in three pages"
+  cover_height: 2256
+  pdf: Taking-Root.pdf
+  filesize: "20.3 MB"
+  pages:
+    - "Cover: a tall tower of riveted grey steel plates with one yellow-green eye, two stub arms and pink and turquoise hoses for roots stands between a bald man with a red bucket and a small blue dog. All three are mirrored upside down in a turquoise pool, where the tower's eye looks straight at us."
+    - "Three panels. The man and the dog walk up to the steel tower between two sandbag posts, where periscopes watch from both sides. He waters its hoses with the red bucket. Against a yellow sky a green leaf has sprouted on top, and a tear hangs from the tower's eye."
+    - "Three panels. A small black biplane flies over the tower and its leaf. The man climbs on a sandbag and puts the bucket over the leaf like a hat. By the third panel leaves and light bulbs grow from under the bucket and out of both arms, and the dog has a leaf in its mouth."
+    - "Two panels, lilac sky. A white dove sits on the bucket, and the pink hose and the turquoise hose, both in leaf, are tied in a knot in front of the tower. Then the tower is a great green tree hung with light bulbs. The periscopes have sprouted, the dove sleeps on the parked biplane, and the man sits with a seedling in his bucket that has an eye of its own, while the dog sniffs at it."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, extra high effort"
+- id: keep-it-dark-1
+  title: "Keep It Dark: 1. Lights Out"
+  about: "A wordless comic in six pages"
+  cover_height: 2160
+  pdf: Keep-It-Dark-1-Lights-Out.pdf
+  filesize: "30.8 MB"
+  pages:
+    - "Cover: at night, in front of a row of dark purple houses, a grey riveted street lamp with one turquoise eye bends over a bald man who holds a red hatbox. A small blue dog looks up. The lamp's cable runs into a hole in the ground."
+    - "Three panels. The street lamp sleeps, unlit, over the dark houses. The man comes out of his door with the red hatbox and the dog. As they walk past, the lamp opens its eye."
+    - "Three panels. The lamp watches the man and the dog walk on. It hops after them, its cable stretching behind it. When the dog turns round, the lamp stands still with its eye shut."
+    - "Three panels. A grey propeller plane flies over the dark town. The man's hatbox opens a crack and a yellow beam shoots into the sky; the lamp looks up with a tear. Then it bends down and covers the box with its hood."
+    - "Two panels. The lamp waits outside a brown door while the dog looks out of the window. Then it is indoors, bent over the man at his table with the hatbox. Its cable comes in through the black curtain, which no longer quite closes."
+    - "Two panels. The man's hands lift the lid under the lamp's eye. Everything turns yellow: out of the box came a small pink lamp with a frilled shade, a shining eye and a bulb. The dog sits in the empty box and the man holds the lid."
+    - "One panel. From above, the plane dives over rows of dark houses. In one window a strip of yellow light shows through the curtain, where the lamp's cable goes in."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Images and edits: ChatGPT Image"
+- id: keep-it-dark-2
+  title: "Keep It Dark: 2. Leaky Lights"
+  about: "A wordless comic in six pages"
+  cover_height: 2160
+  pdf: Keep-It-Dark-2-Leaky-Lights.pdf
+  filesize: "28.6 MB"
+  pages:
+    - "Cover: on pale ground, far from the town, the grey street lamp looks up at a propeller plane. Under it stands the bald man with the red hatbox, and the small blue dog holds the lamp's plug in its mouth."
+    - "Three panels. The plane flies over the house with the strip of light in its window. Indoors the man has shut the box, and the lamp stands before the closed curtain. Outside the window is black, but the plane turns back over the roof."
+    - "Three panels. The man, the dog and the lamp leave town under the plane. At the edge of the pale ground the lamp's cable is stretched tight. It pulls, the plug comes out, and the lamp hops along after them."
+    - "Two panels. They come to a row of small purple houses alone on the plain. From behind, the houses are flat boards held up by props."
+    - "Two panels. Behind the boards the man sets the hatbox on a crate, and the lamp looks at us. In front, all the painted windows are lit yellow, and the plane dives towards them."
+    - "Two panels. The plane lands by the lit houses. Everything turns yellow: a small round plane with red cheeks sleeps in the hatbox, between the man, who holds the lid, and the little pink lamp. The dog stands in front."
+    - "One panel. The grey lamp looks up from beside the lit houses, its plug on the ground. Three more planes are coming down, one behind the other."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Images and edits: ChatGPT Image"
