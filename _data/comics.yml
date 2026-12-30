@@ -197,3 +197,21 @@
     - "Prompt: Claude Opus 5.6"
     - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
     - "Edits: GPT Image"
+- id: hung-out-to-dry-1
+  title: "Hung Out to Dry: 1. Sunshield"
+  about: "A wordless comic in six pages"
+  cover_height: 2160
+  pdf: Hung-Out-to-Dry-1-Sunshield.pdf
+  filesize: "35.5 MB"
+  pages:
+    - "Cover: on orange ground under a turquoise sky, a bald man with closed eyes sits in a yellow-green tub and holds a cup, under three slotted purple cloths pegged to a washing line. A round pink one-eyed creature on tracks, one pole of the line standing on its head, rolls in with puffs of dust. A black forked shadow reaches in from the corner, and a lilac town with tall towers lies far off."
+    - "Three panels. The man carries his empty yellow tub up to three purple covers in a row; the last stands on tracks and has an eye in its slot. He takes the first cover off, leaving a bare wooden frame, and folds it into the tub. Then he tugs at the cloth of the third one, and its eye sheds a tear."
+    - "Two panels. The man walks off with the folded cloths, followed by the pink creature, bare now and with a tear, and a small blue dog. Then the purple cloths hang on the line beside a white sheet, the man sits in his tub with a cup, the dog sleeps next to him and the creature holds up the far pole."
+    - "One panel. The pink creature speeds off in puffs of dust and pulls the line along, the cloths streaming and the man in his tub lifted off the ground. Far behind lies the lilac town, and a small white shape comes in from the left, leaving a trail of puffs."
+    - "Three panels. The man drinks in his tub while the creature waits, and the white shape is small on the horizon. Then tub and creature float in the air above their shadows, the creature with a tear and the white shape up on a hill. Then they are down again, the creature sweats and the shape has grown large."
+    - "Three panels. The white shape stands beside the man, and a great lilac cloth painted with houses and doors billows over the creature. Then the man holds up the white sheet in front of the creature and the dog. Then the creature sleeps under the sheet with the dog against it, and the man drinks in his tub."
+    - "One panel. A tiny man, his tub and the dog beside him, pulls back the corner of a huge curtain pegged to a line, with the town hanging in front of it. Its lining is pink, and behind it, in the black, a great red eye looks out."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
