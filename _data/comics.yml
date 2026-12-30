@@ -233,3 +233,21 @@
     - "After drawings by Luke Chrisinger"
     - "Prompt: Claude Opus 5.6"
     - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
+- id: down-to-earth-1
+  title: "Down to Earth: 1. Staging Post"
+  about: "A wordless comic in six pages"
+  cover_height: 2160
+  pdf: Down-to-Earth-1-Staging-Post.pdf
+  filesize: "33.3 MB"
+  pages:
+    - "Cover: in a lilac sky a bald man with closed eyes rides in a purple aeroplane with one great eye and holds a yellow-green tub full of small cream balls. Three blue aeroplanes follow him down a trail of the balls. Below, on the orange ground, stand a cream post with pink rings and two long black shadows."
+    - "Three panels. By a turquoise sea with a black ship, the man stands with his tub between three closed cream boxes and the purple aeroplane, which is round and runs on wheels. Then the boxes are open and three small blue aeroplanes eat the balls off the ground. Then they all follow the man in a line, and the tip of a black shadow shows behind them."
+    - "Two panels. The man takes off in the purple aeroplane, now long, and one blue aeroplane flies after it while two still stand on the ground above their shadows. Then all three blue ones follow below a trail of balls, and a new pointed shadow has joined the row."
+    - "One tall panel. Over orange land with a turquoise river and the ringed post, the four aeroplanes fly in a line and the purple one sheds a tear. Far below, their shadows cross the ground with the large forked shadow close behind them."
+    - "Three panels. The forked shadow comes up behind the flight. Then the purple aeroplane dives with a tear, balls flying from the tub and the blue ones tipping down after it. Then it flies low and level with three drops of sweat, and two red bird feet hang just above the man."
+    - "Three panels. A white stork with black wing tips flies in over the man, the purple aeroplane and the three blue ones. Then it eats from the tub on the ground while the man looks on. Then the stork and the aeroplanes sleep in a row and the man sits against the purple one with his tub."
+    - "One panel. A huge black winged shadow spreads over the orange ground, its point ending just above the man's head, between the ringed post and a small domed town with a tower. Under it the stork looks up, the three blue aeroplanes wait, the man holds his full tub and the purple aeroplane sweats."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
