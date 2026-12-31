@@ -371,3 +371,36 @@
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
     - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
+- id: mind-the-gap
+  title: "Mind the Gap"
+  about: "A wordless comic in three parts: Choke Point, Blowback and Flexible Response"
+  cover_height: 2301
+  page_height: 2301
+  pdf: Mind-the-Gap.pdf
+  filesize: "8.4 MB"
+  pages:
+    - "Cover: a man with a flying cream scarf sits on an orange cushion in front of a narrow yellow gap between two violet walls. An eye looks out of the gap above a falling blue drop. The parts are listed: 1, Choke Point, 2, Blowback, and 3, Flexible Response."
+    - "Choke Point, a grid of small panels. The man carries an orange cushion to the gap and sits in it under a dripping pipe. A grey one-eyed radiator with a hose puffs him off his stool, he rides the cushion along blue pipes over a city, wraps the dripping nozzle in his scarf, and the radiator turns pink and sleeps beside him."
+    - "Blowback, a grid of small panels. The gap pinches shut on the cushion and blows it out in a cloud, scattering black buildings and pipes. The man wears the cushion as a hat, walks into a huge pipe, pulls down the violet wall and tucks it round the radiators like a blanket. A drop hangs from his nose and he begins to turn grey."
+    - "Flexible Response, a grid of small panels. The man, now grey, swells, stretches long and thin and comes apart in puffs. Small pink radiators wrap, dry and tend him. He joins the broken blue pipe with his own hands, the pipe turns pink, his colours come back, and he sits on his stool beside the sleeping radiators."
+    - "Back page: between a dark green wall and a yellow one, the man stands holding the two ends of a pink pipe, with a sleeping pink radiator on each side, beside the printed credits."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
+- id: ironed-out
+  title: "Ironed Out"
+  about: "A wordless comic in two parts: Fold Belt and Laugh Lines"
+  cover_height: 2301
+  page_height: 2301
+  pdf: Ironed-Out.pdf
+  filesize: "6.4 MB"
+  pages:
+    - "Cover: on pink, a man with closed eyes pushes a yellow iron against a red fold in the ground, where a blue zigzag creature with one big eye stands. The word Out is creased into points. The parts are listed: 1, Fold Belt, and 2, Laugh Lines."
+    - "Fold Belt, a grid of small panels. The man's black cup slides down a slope, and he sets out with the yellow iron to press the folds flat, over red hills, across the sea and between black towers. The ground turns out to be a face whose eyes open and close, and he ends up with his cup again."
+    - "Laugh Lines, a grid of small panels. The face laughs and the folds come back. The man climbs its lashes, rides the iron down its tears, drops into its mouth past the teeth and is washed out again. At last he lies down to sleep with his cup, and everything tumbles as the face turns on its side."
+    - "Back page: under two large closed eyes the man sleeps on the yellow iron beside his black cup, above the printed credits."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
