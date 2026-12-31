@@ -1,12 +1,12 @@
 ---
 layout: lost
 title: Comics
-meta: nineteen of them, no words
+meta: twenty-one of them, no words
 description: Luke Chrisinger — wordless comics to read here or download as PDF.
 main: comics-page
 stylesheet: /stylesheets/comics.css
 image: /images/comics/comics-og.jpg
-image_alt: The covers of nineteen comics, Mushroom Season, Taking Root, Keep It Dark 1, 2 and 3, End of the Line 1 and 2, Off the Hook 1, Keep It Warm 1 and 1½, Keep It Moving 1, Off the Hook 2, both versions of Hung Out to Dry 1, Down to Earth 1, Crystal Clear 1, Down the Drain 1, Moving House 1 and Up in the Air
+image_alt: The covers of twenty-one comics, Mushroom Season, Taking Root, Keep It Dark 1, 2 and 3, End of the Line 1 and 2, Off the Hook 1, Keep It Warm 1 and 1½, Keep It Moving 1, Off the Hook 2, both versions of Hung Out to Dry 1, Down to Earth 1, Crystal Clear 1, Down the Drain 1, Moving House 1, Up in the Air, Under the Weather and Pins and Needles
 ---
 {% for c in site.data.comics %}<section class="comic{% if c.coverless %} coverless{% endif %}" id="{{ c.id }}" aria-labelledby="h-{{ c.id }}">
 <div class="comic-head">
@@ -18,7 +18,7 @@ image_alt: The covers of nineteen comics, Mushroom Season, Taking Root, Keep It 
 {% for k in c.credits %}<li>{{ k }}</li>
 {% endfor %}</ul>
 </div>
-{% for p in c.pages %}<a class="comic-page{% if forloop.first and c.coverless != true %} comic-cover{% endif %}" href="/images/comics/{{ c.id }}-{{ forloop.index }}.jpg"><img src="/images/comics/{{ c.id }}-{{ forloop.index }}-720.jpg" srcset="/images/comics/{{ c.id }}-{{ forloop.index }}-720.jpg 720w, /images/comics/{{ c.id }}-{{ forloop.index }}.jpg 1440w" sizes="(max-width: 720px) calc(100vw - 32px), {% if forloop.first and c.coverless != true %}500px{% else %}330px{% endif %}" width="1440" height="{% if forloop.first or c.coverless %}{{ c.cover_height }}{% else %}2160{% endif %}" loading="lazy" alt="{{ p }}"></a>
+{% for p in c.pages %}<a class="comic-page{% if forloop.first and c.coverless != true %} comic-cover{% endif %}" href="/images/comics/{{ c.id }}-{{ forloop.index }}.jpg"><img src="/images/comics/{{ c.id }}-{{ forloop.index }}-720.jpg" srcset="/images/comics/{{ c.id }}-{{ forloop.index }}-720.jpg 720w, /images/comics/{{ c.id }}-{{ forloop.index }}.jpg 1440w" sizes="(max-width: 720px) calc(100vw - 32px), {% if forloop.first and c.coverless != true %}500px{% else %}330px{% endif %}" width="1440" height="{% if forloop.first or c.coverless %}{{ c.cover_height }}{% else %}{{ c.page_height | default: 2160 }}{% endif %}" loading="lazy" alt="{{ p }}"></a>
 {% endfor %}</section>
 {% endfor %}<dialog class="reader" aria-label="Comic reader">
 <img class="reader-art" alt="">

@@ -1,6 +1,7 @@
 # Comics on /comics/, oldest first, so a series reads in order.
 # Files live in /images/comics/: <id>-1.jpg is the cover, <id>-2.jpg … the pages (1440 px wide, the PDF's own size),
 # <id>-N-720.jpg the small copies on the page. The PDF is /comics/<pdf>. cover_height: the height of the cover at 1440 px wide.
+# page_height: the height of the other pages at 1440 px wide, when it is not 2160.
 # pages: one description per page, the cover first (the comics have no words, so this is their text). Credits as printed on the cover.
 # coverless: true for a comic with no cover page: <id>-1 is then page 1 and cover_height is the height of every page.
 - id: mushroom-season
@@ -334,6 +335,38 @@
     - "Page 1, Free Lift, six panels. A man with closed eyes carries an orange samovar over snow to a teal bus buried to its windows. He sits on its roof with a glass of tea while a grey one-eyed airship tied to the bus comes down, hung with icicles. Warmed by the samovar's steam it turns pink and dozes, then lifts the bus into a violet sky above a ladder, with more buses below."
     - "Page 2, Ceiling, six panels. The airship carries the bus up to a ceiling of ice hung with icicles, turning grey with cold. An icicle points at its eye, then one hangs over the man. He holds it while his glass stands empty. He sets it in the samovar, the steam melts a round hole, the airship is pink again, and it pokes up through the ice beside another bus."
     - "Page 3, Ballast, six panels. The man walks on the ice with the samovar. Above him is black earth with white roots, which cracks. Drooping grey flowers surround the bus, then turn into yellow sunflowers as the samovar steams. Last, under a pale sky, the man sits on the bus in a field of sunflowers with a thatched house, and the airship floats off carrying the samovar."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
+- id: under-the-weather
+  title: "Under the Weather"
+  about: "A wordless comic in two parts: Cloud Car and Cold Front"
+  cover_height: 1553
+  page_height: 1553
+  pdf: Under-the-Weather-1-2.pdf
+  filesize: "4.5 MB"
+  pages:
+    - "Cover: under a turquoise sky a man with closed eyes sits with a cup in a red armchair on a white cloud. A black cord runs up from the top of his head. The parts are listed: 1, Cloud Car, and 2, Cold Front."
+    - "Cloud Car, a grid of thirty-six small panels. The man in his armchair hangs on a cord from a pink one-eyed airship and is lowered through the cloud into a violet city. A grey eye on a telescopic pole wakes, rises and turns pink above the cloud. The airship turns grey below, the chair comes to rest in a black bowl on a pole, and in the end three pink eyes stand in the cloud with the man on the middle one."
+    - "Cold Front, a grid of thirty-six small panels. The man is tossed from bowl to bowl. A black cloud comes over, the eyes turn grey in the rain and a drop falls towards his cup. He rides the black cloud, a grey airship rises on the cord, and at last the pink airship lies across the three bowls with the man in his chair on top."
+    - "Back page: a large grey airship with a black nose and three tail fins hangs on a cord from a white cloud into a violet sky, above the printed credits."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
+- id: pins-and-needles
+  title: "Pins and Needles"
+  about: "A wordless comic in two parts: Running Fix and Dead Reckoning"
+  cover_height: 2301
+  page_height: 2301
+  pdf: Pins-and-Needles.pdf
+  filesize: "7.2 MB"
+  pages:
+    - "Cover: on violet, a sleeping pink bulb-shaped creature with a white bow sits in a red cushion between two black towers. A white thread runs from the bow and turns into a line of stitches. The parts are listed: 1, Running Fix, and 2, Dead Reckoning."
+    - "Running Fix, a grid of small panels. A man with closed eyes pulls a pin with a yellow-green head from the orange ground and carries it off. A one-eyed needle trailing white thread follows him, stitching through sand, pipes and towers, until a pink creature from the red cushion sits on the head of his pin. The ground folds up and over, and two needles hang above him."
+    - "Dead Reckoning, a grid of small panels. The man walks with the pin and its sleeping passenger up the folding ground, along its wall and ceiling, with needles close behind. He carries the red cushion back on his head and sets the creatures in it. The ground unfolds, and at the end two of him sit back to back by two pins under a needle."
+    - "Back page: the sleeping pink creature with its white bow sits on the yellow-green head of a tall pin that stands in a hole in the orange ground, above the printed credits."
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
