@@ -6,6 +6,8 @@
 .comic-cover { grid-column: 1 / span 3; grid-row: 1; }
 .comic-head { grid-column: 4 / span 3; grid-row: 1; align-self: end; padding-left: 16px; font-size: 13px; line-height: 1.6; }
 .comic-page:not(.comic-cover) { grid-column: span 2; }
+/* no cover (`coverless`): the text on its own row, then every page alike */
+.coverless .comic-head { grid-column: 1 / -1; padding-left: 0; }
 /* above the scanlines (.cy) and the broken device (.bd), like the posters: the colours are the file's own */
 .comic-page { position: relative; z-index: 2147483001; display: block; }
 .comic-page img { display: block; width: 100%; height: auto; }

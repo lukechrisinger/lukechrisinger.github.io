@@ -2,6 +2,7 @@
 # Files live in /images/comics/: <id>-1.jpg is the cover, <id>-2.jpg … the pages (1440 px wide, the PDF's own size),
 # <id>-N-720.jpg the small copies on the page. The PDF is /comics/<pdf>. cover_height: the height of the cover at 1440 px wide.
 # pages: one description per page, the cover first (the comics have no words, so this is their text). Credits as printed on the cover.
+# coverless: true for a comic with no cover page: <id>-1 is then page 1 and cover_height is the height of every page.
 - id: mushroom-season
   title: "Mushroom Season"
   about: "A wordless comic in three pages"
@@ -321,4 +322,19 @@
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
+- id: up-in-the-air
+  title: "Up in the Air"
+  about: "A wordless comic in three pages: Free Lift, Ceiling and Ballast"
+  coverless: true
+  cover_height: 2462
+  pdf: Up-in-the-Air-1-3.pdf
+  filesize: "5.5 MB"
+  pages:
+    - "Page 1, Free Lift, six panels. A man with closed eyes carries an orange samovar over snow to a teal bus buried to its windows. He sits on its roof with a glass of tea while a grey one-eyed airship tied to the bus comes down, hung with icicles. Warmed by the samovar's steam it turns pink and dozes, then lifts the bus into a violet sky above a ladder, with more buses below."
+    - "Page 2, Ceiling, six panels. The airship carries the bus up to a ceiling of ice hung with icicles, turning grey with cold. An icicle points at its eye, then one hangs over the man. He holds it while his glass stands empty. He sets it in the samovar, the steam melts a round hole, the airship is pink again, and it pokes up through the ice beside another bus."
+    - "Page 3, Ballast, six panels. The man walks on the ice with the samovar. Above him is black earth with white roots, which cracks. Drooping grey flowers surround the bus, then turn into yellow sunflowers as the samovar steams. Last, under a pale sky, the man sits on the bus in a field of sunflowers with a thatched house, and the airship floats off carrying the samovar."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
     - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
