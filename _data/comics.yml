@@ -287,3 +287,21 @@
     - "After drawings by Luke Chrisinger"
     - "Prompt: Claude Opus 5.6"
     - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
+- id: moving-house-1
+  title: "Moving House: 1. Footings"
+  about: "A wordless comic in six pages"
+  cover_height: 2160
+  pdf: Moving-House-1-Footings.pdf
+  filesize: "23.5 MB"
+  pages:
+    - "Cover: a bald man with closed eyes, in black with a white collar, holds a wide yellow cushion. Behind him a tall black house with one eye and red stripes stands on four long violet legs. A round violet hole lies in the white ground."
+    - "Three panels, white ground. The man walks up to a round pink house with a violet roof, asleep, the yellow cushion as its doorstep; three small black houses on carts wait behind. He kneels and lifts the cushion while the house watches. Then the house is gone, two violet holes are left, and he walks away with the cushion."
+    - "Two panels. The man stands with the cushion by a trail of round violet holes that leads to the tall black house on its four legs. In the second the house is much nearer, and he walks off along the holes."
+    - "One panel. The man, very small, stands with the cushion in the middle of a great ring of violet holes. The tall house steps along the ring. A row of black houses with one violet dome sits on the horizon under a pink sun."
+    - "Three panels. The man stands with the cushion between the four legs of the house. Close up, its great eye looks down with a violet tear beside it. Then he kneels and lays the cushion on the ground while one huge violet foot hangs over him."
+    - "Three panels. The man kneels and sets the cushion before the door of the round pink house, which watches him. Then he sits in the doorway with a white cup, his red shoes left on the cushion, and the house sleeps. Last, five black houses on thin legs stand along the horizon behind them."
+    - "One tall panel. The man sits with his cup in the doorway of the sleeping pink house. A long line of tall black houses runs back to the horizon, all with their eyes shut but the nearest, which looks down at him and lifts one foot."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
