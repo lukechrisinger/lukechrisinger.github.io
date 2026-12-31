@@ -160,6 +160,23 @@
     - "After drawings by Luke Chrisinger"
     - "Prompt: Claude Opus 5.6"
     - "Image: ChatGPT Image"
+- id: keep-it-warm-1b
+  title: "Keep It Warm: 1½. Dry Run"
+  about: "A wordless comic in six pages"
+  cover_height: 2160
+  pdf: Keep-It-Warm-ch1b-Dry-Run.pdf
+  filesize: "29.6 MB"
+  pages:
+    - "Cover: under a blue sky the bald man holds a ball of yellow-green yarn in a white bowl. Its thread runs across the orange ground into a hole, which the small blue dog sniffs. Behind them stands a tall grey riveted beast with a long neck and a big red one-eyed button on its back, and far off are two rockets."
+    - "Three panels. The red button sits alone on its post in a blue room with an empty crate and a small hole in the wall. The man follows a loose thread with an empty bowl behind the dog, past two rockets that are sleeping eggs. The thread leads to a pink animal lying down with the knitted bobble hat on its back."
+    - "Two panels. The man sits on the pink animal and winds the thread into a ball in his bowl. The hat grows smaller and shows the red button, its eye shut."
+    - "One tall panel. The man rides on the grey riveted beast beside the red button, with the ball in his bowl. The thread drops straight from the ball into a hole in the ground, and the dog watches."
+    - "Three panels. The beast bends its head over the red button while the man sits with his bowl. The head and the eye are seen close up. Then the man sets the bowl aside and holds the ball up to the button."
+    - "Three panels. The pink animal curls its neck over the ball, which rests on the button's shut eye, and the man sits beside them with his empty bowl. Seen from further off, the dog, the animal, the man and the two rockets are all asleep. Then the dog looks at the thread going into the ground."
+    - "One panel, cut through the ground. Above, the dog, the pink animal with the ball and the man with his bowl sit on the orange ground. The thread runs down into the blue room, where the small top of the bobble hat hangs over the red button and an old woman with a grey bun waits with a white bowl."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt: Claude Opus 5.6"
 - id: keep-it-moving-1
   title: "Keep It Moving: 1. Wound Up"
   about: "A wordless comic in six pages"
