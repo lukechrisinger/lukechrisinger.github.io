@@ -404,3 +404,20 @@
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
     - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
+- id: falling-into-place
+  title: "Falling Into Place"
+  about: "A wordless comic in three parts: Keyhole, Soft Dock and Edge Piece"
+  cover_height: 2301
+  page_height: 2301
+  pdf: Falling-Into-Place.pdf
+  filesize: "7.5 MB"
+  pages:
+    - "Cover: on pink, a man with closed eyes holds a yellow jigsaw piece in front of a big yellow sun. In the sun is a pink piece-shaped hole with black towers in it, and two red pins stand on the ground line. The parts are listed: 1, Keyhole, 2, Soft Dock, and 3, Edge Piece."
+    - "Keyhole, a grid of small panels. Among black towers the man picks up a yellow jigsaw piece, and one-eyed violet machines follow him. He gets away up a rope, across a giant button and through the dark to a yellow sun with piece-shaped holes, where he fits piece after piece."
+    - "Soft Dock, a grid of small panels. With yellow pieces stacked on his head the man climbs red stairs, rides a cushion over violet waves, goes down a whirlpool into the dark and returns with a red piece. The pieces go home to the sun, and a violet machine sheds a tear over a small one."
+    - "Edge Piece, a grid of small panels. The machine sets the small piece into a giant jigsaw. The man rides in its hooked arm, climbs the seams and fills the last gaps, until he meets his own black shape. Back among the towers he finds a yellow piece with an eye under it, and walks off toward a rising sun."
+    - "Back page: seen from behind, the man sits facing a yellow sun between black towers joined by a wire, with a yellow jigsaw piece lying nearer to us, above the printed credits."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
