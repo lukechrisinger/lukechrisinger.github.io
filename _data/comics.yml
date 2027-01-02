@@ -3,6 +3,7 @@
 # <id>-N-720.jpg the small copies on the page. The PDF is /comics/<pdf>. cover_height: the height of the cover at 1440 px wide.
 # page_height: the height of the other pages at 1440 px wide, when it is not 2160.
 # pages: one description per page, the cover first (the comics have no words, so this is their text). Credits as printed on the cover.
+# page_heights: a list with every page's height (cover first), for a comic whose pages differ among themselves.
 # coverless: true for a comic with no cover page: <id>-1 is then page 1 and cover_height is the height of every page.
 - id: mushroom-season
   title: "Mushroom Season"
@@ -417,6 +418,40 @@
     - "Soft Dock, a grid of small panels. With yellow pieces stacked on his head the man climbs red stairs, rides a cushion over violet waves, goes down a whirlpool into the dark and returns with a red piece. The pieces go home to the sun, and a violet machine sheds a tear over a small one."
     - "Edge Piece, a grid of small panels. The machine sets the small piece into a giant jigsaw. The man rides in its hooked arm, climbs the seams and fills the last gaps, until he meets his own black shape. Back among the towers he finds a yellow piece with an eye under it, and walks off toward a rising sun."
     - "Back page: seen from behind, the man sits facing a yellow sun between black towers joined by a wire, with a yellow jigsaw piece lying nearer to us, above the printed credits."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
+- id: armed-to-the-teeth
+  title: "Armed to the Teeth"
+  about: "A wordless comic in three parts: Root Canal, Wisdom Tooth and Crown and Bridge"
+  cover_height: 2301
+  page_height: 2301
+  pdf: Armed-to-the-Teeth.pdf
+  filesize: "8.4 MB"
+  pages:
+    - "Cover: under a huge eye, a man with closed eyes sits on a yellow tooth that fills the gap in a row of big white teeth. The parts are listed: 1, Root Canal, 2, Wisdom Tooth, and 3, Crown and Bridge."
+    - "Root Canal, a grid of small panels. The man finds a yellow tooth and carries it home. A grey one-eyed jaw on metal legs bites the hills, reaches in at his door, swallows his house and sheds a tear. He climbs into its mouth and sets the tooth in the gap, the jaw turns pink and sleeps, and he walks off between giant teeth."
+    - "Wisdom Tooth, a grid of small panels. A new tooth pushes up under the man and lifts him high with a cup, his table and a sleeping pink creature. He drops down a hole, pulls red cords, and rides the grey jaw while it bites. He puts on a white crown cut like a tooth, and in the dark three jaws close round him."
+    - "Crown and Bridge, a grid of small panels. The man in the crown walks a narrow white bridge through the dark, fits missing teeth into it and rides a pink creature past a great turquoise eye. He leaves the crown in a gap among the sleeping pink creatures, and comes home to his cup and his house."
+    - "Back page: a row of white teeth stands on green ground, and the man sits with a cup on a big sleeping pink creature, below the printed credits."
+  credits:
+    - "After drawings by Luke Chrisinger"
+    - "Prompt and image editing: Claude Opus 5.6"
+    - "Image: GPT Image 2.6 (gpt-image-2.6-sunburst) with GPT-6.3 Astra, medium effort"
+- id: clean-getaway
+  title: "Clean Getaway"
+  about: "A wordless comic in three parts: Mislaid, Ringleader and Come Clean"
+  cover_height: 2301
+  page_heights: [2301, 2061, 2301, 2699, 2301]
+  pdf: Clean-Getaway.pdf
+  filesize: "6.1 MB"
+  pages:
+    - "Cover: a man with closed eyes sits on the rim of a white bathtub holding a yellow bar of soap, while a grey one-eyed figure looks in at the window. The parts are listed: 1, Mislaid, 2, Ringleader, and 3, Come Clean."
+    - "Mislaid, a grid of small panels. A grey hand takes the man's soap from the bath. He follows footprints through a purple town, climbs a wall, takes the soap back and flees on it, then in the bathtub, from one-eyed figures in black capes. Bubbles and foam carry him home with three sleeping pink creatures."
+    - "Ringleader, a grid of small panels. A black ring with one eye rises from the bath and leads the man across town, through a great round door to a giant bar of soap. Foam floods the houses and turns the ring pink. Back home he climbs into a white space where the town lies in a basin and a huge eye looks at him."
+    - "Come Clean, a grid of many small panels. The man scrubs the black ring, which weeps, squeezes the town and slithers over the bath. He turns on the tap and floods the houses, washes the black away with soap until it is pink and asleep, drains the water, dries everything and tucks the pink creatures in."
+    - "Back page: under a pink window with its eye shut, the man sits on a white sheet above three sleeping pink creatures, and the printed credits are below."
   credits:
     - "After drawings by Luke Chrisinger"
     - "Prompt and image editing: Claude Opus 5.6"
